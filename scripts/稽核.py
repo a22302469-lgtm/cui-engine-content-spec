@@ -1,0 +1,74 @@
+# 每日稽核＋發文履歷。用法：
+#   python3 -I 稽核.py <成效快照.json> [今天日期 YYYY-MM-DD]
+# 成效快照＝每天由 Claude 用 M 的 get_top_posts（days=8, limit=50, metric=views）讀每個帳號，存成
+#   {"抓取時間": "...Z", "accounts": {"@帳號": [M 回傳的 posts...]}}
+# 這支程式做三件事（都不靠 AI 判斷）：
+#   1. 發文履歷：每篇文一筆，記下 24 小時、7 天的成效（第一次看到它滿 24h／7d 時的數字）。
+#   2. 稽核：產線帳號發出的文，有沒有對到「產線紀錄」裡擋稿過關的稿；對不到或對到沒過關的就標紅。
+#   3. 沒爆檢討（L-07）：每篇滿 24h 的文，跟帳號最近 10 篇瀏覽中位數比，判定 爆／正常／文章問題／帳號問題／帳號未暖。
+# 產線帳號清單在 紀錄/產線帳號.json（只有清單裡的帳號才要求每篇都走產線；其他帳號只記成效）。
+import json,sys,os,re,statistics,datetime as dt
+D=os.path.dirname(os.path.abspath(__file__)); L=os.path.join(os.path.dirname(D),'紀錄')
+os.makedirs(os.path.join(L,'日報'),exist_ok=True)
+norm=lambda t:re.sub(r'\s+','',t or '')
+def load(p,default):
+    return json.load(open(p,encoding='utf-8')) if os.path.exists(p) else default
+def T(s): return dt.datetime.fromisoformat(s.replace('Z','+00:00'))
+
+def main():
+    snap=json.load(open(sys.argv[1],encoding='utf-8'))
+    now=T(snap["抓取時間"]); day=sys.argv[2] if len(sys.argv)>2 else now.astimezone(dt.timezone(dt.timedelta(hours=8))).date().isoformat()
+    ledger_p=os.path.join(L,'發文履歷.json'); ledger=load(ledger_p,{})
+    pipeline_accts=set(load(os.path.join(L,'產線帳號.json'),[]))
+    # 產線紀錄：正規化文字 → 是否過擋稿、寫手、時間
+    made={}
+    lp=os.path.join(L,'產線紀錄.jsonl')
+    if os.path.exists(lp):
+        for line in open(lp,encoding='utf-8'):
+            r=json.loads(line)
+            for x in r.get("results",[]):
+                if x.get("post"): made[norm(x["post"])]={"pass":x.get("pass"),"writer":x.get("writer"),"time":r["time"],"source":r.get("source","")[:60]}
+    alarms=[]; rows=[]
+    for acct,posts in snap["accounts"].items():
+        for p in posts:
+            pid=p["post_id"]; age=(now-T(p["published_at"])).total_seconds()/3600
+            e=ledger.setdefault(pid,{"account":acct,"published_at":p["published_at"],"text":p["text"]})
+            m=made.get(norm(p["text"]))
+            e["產線"]= "過擋稿" if m and m["pass"] else ("沒過擋稿" if m else "沒走產線")
+            if m: e["寫手"]=m["writer"]
+            met={k:p.get(k,0) for k in ("views","likes","replies","reposts","quotes")}
+            e["最新"]=dict(met,抓取=snap["抓取時間"],小時=round(age,1))
+            if age>=24 and "24h" not in e: e["24h"]=dict(met,小時=round(age,1))
+            if age>=168 and "7d" not in e: e["7d"]=dict(met,小時=round(age,1))
+            if acct in pipeline_accts and e["產線"]!="過擋稿" and not e.get("已警報"):
+                alarms.append(f"{acct} {p['published_at'][:16]}「{norm(p['text'])[:20]}…」：{e['產線']}"); e["已警報"]=True
+    # 沒爆檢討（L-07）
+    by={}
+    for pid,e in ledger.items(): by.setdefault(e["account"],[]).append(e)
+    for acct,es in by.items():
+        es.sort(key=lambda e:e["published_at"])
+        for i,e in enumerate(es):
+            if "24h" not in e or "判定" in e: continue
+            prev=[x["24h"]["views"] for x in es[:i] if "24h" in x][-10:]
+            v=e["24h"]["views"]
+            if len(prev)<3: e["判定"]="樣本不足（帳號前 3 篇不判定）"
+            elif max(prev+[v])<20: e["判定"]="帳號未暖（不評文章好壞，只看互動率）"
+            else:
+                base=statistics.median(prev); last3=[x["24h"]["views"] for x in es[max(0,i-2):i+1] if "24h" in x]
+                if v>=2*base: e["判定"]="爆了（以這個帳號來說）→ 進範本候選"
+                elif len(last3)==3 and all(x<base/2 for x in last3): e["判定"]="帳號問題（連 3 篇低於基準一半）→ 停新寫法，請 Josh 看帳號狀態"
+                elif v<base/2: e["判定"]="文章問題 → 進反例庫，記原因"
+                else: e["判定"]="正常"
+                e["帳號基準"]=base
+            rows.append((acct,e))
+    json.dump(ledger,open(ledger_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    # 日報
+    out=[f"# 日報 {day}（台北）\n",f"成效抓取時間：{snap['抓取時間']}（M 成效每 30 分鐘更新）\n"]
+    out.append("## 稽核\n"+("\n".join("- 🔴 "+a for a in alarms) if alarms else "- 產線帳號沒有發現沒走產線或沒過擋稿的文")+"\n")
+    out.append("## 今天新判定的文（滿 24 小時）\n| 帳號 | 發文 | 開頭 | 瀏覽 | 讚 | 留言 | 量測時已發幾小時 | 判定 | 產線 |\n|---|---|---|---|---|---|---|---|---|")
+    for acct,e in rows:
+        h=e["24h"]; out.append(f"| {acct} | {e['published_at'][5:16]} | {norm(e['text'])[:14]} | {h['views']} | {h['likes']} | {h['replies']} | {h['小時']} | {e['判定']} | {e['產線']} |")
+    if not rows: out.append("| — | — | 今天沒有新滿 24 小時的文 | | | | | | |")
+    open(os.path.join(L,'日報',f'{day}.md'),'w',encoding='utf-8').write("\n".join(out)+"\n")
+    print("\n".join(out))
+if __name__=="__main__": main()
