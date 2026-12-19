@@ -1,4 +1,5 @@
-# 固定流程：Gemini 改寫 2 版＋Claude 本人寫 1 版 → 擋稿層兩個評審 → 排名由 Claude 本人盲選（不在程式裡）。用法：
+# 固定流程（v3）：Claude 本人照 prompts/改寫.txt 寫 3 版 → 每版用 claude 模式送擋稿層並留紀錄 → 排名由 Claude 本人盲選。
+# rewrite 模式只在模型配置.json 列了外部模型時才會寫稿（目前沒有）。用法：
 #   python3 -I run.py rewrite <帳號代號> <素材檔> <原文讚數>            # Gemini 寫並送擋稿層
 #   python3 -I run.py claude  <帳號代號> <素材檔> <原文讚數> <稿件檔>   # Claude 本人寫好的稿，送擋稿層並留紀錄
 # Claude 本人寫稿前，要先讀 prompts/改寫.txt 照著寫，不能自己另訂寫法。

@@ -1,11 +1,9 @@
 {
- "version": "v2 2026-12-20（評審考試後，待 Josh 核准）",
- "note": "換模型只改這個檔。長考一律設最低（有些模型不能完全關掉）；輸出上限要包含思考用量，所以寫手給 2000，避免盲測那種被截斷。",
- "writer_main": "google/gemini-4-carbon",
- "writer_second": "claude-in-session（Claude 本人，run.py claude 模式）",
+ "version": "v3 2026-12-20（Claude 本人主寫）",
+ "note": "換模型只改這個檔。長考一律設最低（有些模型不能完全關掉）；輸出上限要包含思考用量，所以寫手給 2000，避免盲測那種被截斷。 OpenRouter 只用於擋稿層與 KP/阿哲實發試驗，不再儲值。",
+ "writer_main": "claude-in-session",
  "versions": {
-  "google/gemini-4-carbon": 2,
-  "claude-in-session": 1
+  "claude-in-session": 3
  },
  "image": "google/gemini-4-carbon",
  "writer_settings": {
