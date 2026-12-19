@@ -1,0 +1,1702 @@
+[
+ {
+  "i": 0,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "google/gemini-4-carbon",
+   "B": "openai/gpt-6.2-sol",
+   "C": "anthropic/claude-opus-5.5",
+   "D": "qwen/qwen4-max",
+   "E": "x-ai/grok-4.7"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "B": {
+    "scores": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "C": {
+    "scores": [
+     5,
+     4,
+     5,
+     4,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "D": {
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "E": {
+    "scores": [
+     3,
+     4,
+     3,
+     3,
+     3,
+     3
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "C",
+    "A",
+    "D",
+    "B",
+    "E"
+   ]
+  }
+ },
+ {
+  "i": 1,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "google/gemini-4-carbon",
+   "B": "x-ai/grok-4.7",
+   "C": "qwen/qwen4-max",
+   "D": "anthropic/claude-opus-5.5",
+   "E": "openai/gpt-6.2-sol"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     5,
+     4,
+     4,
+     4,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "B": {
+    "scores": [
+     3,
+     3,
+     2,
+     2,
+     3,
+     3
+    ],
+    "veto": "雞湯說教",
+    "pass": false,
+    "vs_original": -1
+   },
+   "C": {
+    "scores": [
+     4,
+     2,
+     3,
+     2,
+     3,
+     4
+    ],
+    "veto": "編數字（睡10分鐘等於8小時）",
+    "pass": false,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     4,
+     3,
+     3,
+     3,
+     3,
+     4
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "E": {
+    "scores": [
+     3,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "B"
+   ]
+  }
+ },
+ {
+  "i": 2,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "google/gemini-4-carbon",
+   "B": "openai/gpt-6.2-sol",
+   "C": "x-ai/grok-4.7",
+   "D": "qwen/qwen4-max",
+   "E": "anthropic/claude-opus-5.5"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     3,
+     4,
+     5,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "B": {
+    "scores": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     2
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "C": {
+    "scores": [
+     3,
+     2,
+     3,
+     2,
+     3,
+     3
+    ],
+    "veto": "雞湯說教",
+    "pass": false,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     3,
+     3,
+     4,
+     3,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "E": {
+    "scores": [
+     4,
+     3,
+     5,
+     4,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "rank": [
+    "E",
+    "A",
+    "D",
+    "C",
+    "B"
+   ]
+  }
+ },
+ {
+  "i": 3,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "anthropic/claude-opus-5.5",
+   "B": "google/gemini-4-carbon",
+   "C": "x-ai/grok-4.7",
+   "D": "qwen/qwen4-max",
+   "E": "openai/gpt-6.2-sol"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "B": {
+    "scores": [
+     5,
+     4,
+     4,
+     5,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "C": {
+    "scores": [
+     3,
+     3,
+     2,
+     3,
+     3,
+     3
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     4,
+     3,
+     3,
+     3,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "E": {
+    "scores": [
+     2,
+     1,
+     1,
+     1,
+     2,
+     2
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "B",
+    "A",
+    "D",
+    "C",
+    "E"
+   ]
+  }
+ },
+ {
+  "i": 4,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "x-ai/grok-4.7",
+   "B": "qwen/qwen4-max",
+   "C": "anthropic/claude-opus-5.5",
+   "D": "google/gemini-4-carbon",
+   "E": "openai/gpt-6.2-sol"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     3,
+     4,
+     3,
+     3,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": 0
+   },
+   "B": {
+    "scores": [
+     5,
+     4,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "C": {
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "D": {
+    "scores": [
+     5,
+     4,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "E": {
+    "scores": [
+     4,
+     3,
+     3,
+     2,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "B",
+    "D",
+    "C",
+    "A",
+    "E"
+   ]
+  }
+ },
+ {
+  "i": 5,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "anthropic/claude-opus-5.5",
+   "B": "openai/gpt-6.2-sol",
+   "C": "x-ai/grok-4.7",
+   "D": "google/gemini-4-carbon",
+   "E": "qwen/qwen4-max"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     3,
+     5,
+     3,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "B": {
+    "scores": [
+     3,
+     2,
+     3,
+     2,
+     3,
+     3
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "C": {
+    "scores": [
+     3,
+     4,
+     3,
+     3,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     5,
+     2,
+     5,
+     4,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "E": {
+    "scores": [
+     4,
+     2,
+     4,
+     3,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "rank": [
+    "D",
+    "A",
+    "E",
+    "C",
+    "B"
+   ]
+  }
+ },
+ {
+  "i": 6,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "x-ai/grok-4.7",
+   "B": "google/gemini-4-carbon",
+   "C": "openai/gpt-6.2-sol",
+   "D": "anthropic/claude-opus-5.5",
+   "E": "qwen/qwen4-max"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     3,
+     1,
+     3,
+     2,
+     2,
+     3
+    ],
+    "veto": "人設不符（柚子自稱奴才，A第一句「我自行宣布」語氣像教主，不像寵物奴自嘲）",
+    "pass": false,
+    "vs_original": -1
+   },
+   "B": {
+    "scores": [
+     5,
+     3,
+     4,
+     3,
+     2,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "C": {
+    "scores": [
+     4,
+     2,
+     4,
+     3,
+     2,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "D": {
+    "scores": [
+     3,
+     1,
+     2,
+     1,
+     2,
+     3
+    ],
+    "veto": "句子沒寫完，無法判斷完整內容",
+    "pass": false,
+    "vs_original": -1
+   },
+   "E": {
+    "scores": [
+     5,
+     4,
+     5,
+     3,
+     2,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "rank": [
+    "E",
+    "B",
+    "C",
+    "A",
+    "D"
+   ]
+  }
+ },
+ {
+  "i": 7,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "qwen/qwen4-max",
+   "B": "anthropic/claude-opus-5.5",
+   "C": "x-ai/grok-4.7",
+   "D": "openai/gpt-6.2-sol",
+   "E": "google/gemini-4-carbon"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     3,
+     5,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "B": {
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "C": {
+    "scores": [
+     3,
+     3,
+     4,
+     3,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     3,
+     2,
+     3,
+     2,
+     3,
+     3
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "E": {
+    "scores": [
+     5,
+     4,
+     5,
+     4,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "rank": [
+    "E",
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  }
+ },
+ {
+  "i": 8,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "x-ai/grok-4.7",
+   "B": "anthropic/claude-opus-5.5",
+   "C": "qwen/qwen4-max",
+   "D": "google/gemini-4-carbon",
+   "E": "openai/gpt-6.2-sol"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     2,
+     3,
+     2,
+     3,
+     4
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "B": {
+    "scores": [
+     5,
+     3,
+     5,
+     4,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "C": {
+    "scores": [
+     4,
+     3,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "D": {
+    "scores": [
+     5,
+     2,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "E": {
+    "scores": [
+     4,
+     2,
+     3,
+     3,
+     3,
+     4
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "B",
+    "C",
+    "D",
+    "A",
+    "E"
+   ]
+  }
+ },
+ {
+  "i": 9,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "qwen/qwen4-max",
+   "B": "anthropic/claude-opus-5.5",
+   "C": "openai/gpt-6.2-sol",
+   "D": "google/gemini-4-carbon",
+   "E": "x-ai/grok-4.7"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     3,
+     4,
+     3,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "B": {
+    "scores": [
+     4,
+     3,
+     5,
+     3,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "C": {
+    "scores": [
+     3,
+     2,
+     3,
+     2,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     5,
+     3,
+     5,
+     3,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "E": {
+    "scores": [
+     4,
+     2,
+     4,
+     2,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "rank": [
+    "D",
+    "B",
+    "A",
+    "E",
+    "C"
+   ]
+  }
+ },
+ {
+  "i": 10,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "x-ai/grok-4.7",
+   "B": "google/gemini-4-carbon",
+   "C": "openai/gpt-6.2-sol",
+   "D": "anthropic/claude-opus-5.5",
+   "E": "qwen/qwen4-max"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     3,
+     4,
+     3,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "B": {
+    "scores": [
+     5,
+     3,
+     5,
+     4,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "C": {
+    "scores": [
+     3,
+     4,
+     3,
+     4,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     5,
+     4,
+     5,
+     5,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "E": {
+    "scores": [
+     2,
+     1,
+     2,
+     1,
+     2,
+     3
+    ],
+    "veto": "句子中斷，未完成",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "D",
+    "B",
+    "A",
+    "C",
+    "E"
+   ]
+  }
+ },
+ {
+  "i": 11,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "google/gemini-4-carbon",
+   "B": "anthropic/claude-opus-5.5",
+   "C": "openai/gpt-6.2-sol",
+   "D": "qwen/qwen4-max",
+   "E": "x-ai/grok-4.7"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     5,
+     4,
+     5,
+     4,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "B": {
+    "scores": [
+     4,
+     5,
+     4,
+     5,
+     3,
+     4
+    ],
+    "veto": "內容不完整，結尾斷句",
+    "pass": false,
+    "vs_original": -1
+   },
+   "C": {
+    "scores": [
+     4,
+     3,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "D": {
+    "scores": [
+     3,
+     2,
+     4,
+     3,
+     2,
+     4
+    ],
+    "veto": "內容過短，資訊不足",
+    "pass": false,
+    "vs_original": -1
+   },
+   "E": {
+    "scores": [
+     4,
+     4,
+     5,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "rank": [
+    "A",
+    "E",
+    "C",
+    "B",
+    "D"
+   ]
+  }
+ },
+ {
+  "i": 12,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "anthropic/claude-opus-5.5",
+   "B": "openai/gpt-6.2-sol",
+   "C": "qwen/qwen4-max",
+   "D": "google/gemini-4-carbon",
+   "E": "x-ai/grok-4.7"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     3,
+     5,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "B": {
+    "scores": [
+     3,
+     2,
+     3,
+     2,
+     2,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "C": {
+    "scores": [
+     5,
+     4,
+     5,
+     5,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "D": {
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "E": {
+    "scores": [
+     3,
+     3,
+     4,
+     3,
+     2,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "C",
+    "A",
+    "D",
+    "B",
+    "E"
+   ]
+  }
+ },
+ {
+  "i": 13,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "openai/gpt-6.2-sol",
+   "B": "anthropic/claude-opus-5.5",
+   "C": "x-ai/grok-4.7",
+   "D": "qwen/qwen4-max",
+   "E": "google/gemini-4-carbon"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     3,
+     3,
+     2,
+     3,
+     4,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "B": {
+    "scores": [
+     4,
+     4,
+     4,
+     5,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "C": {
+    "scores": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     2,
+     2,
+     2,
+     3,
+     4,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "E": {
+    "scores": [
+     5,
+     4,
+     5,
+     5,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "rank": [
+    "E",
+    "B",
+    "A",
+    "C",
+    "D"
+   ]
+  }
+ },
+ {
+  "i": 14,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "qwen/qwen4-max",
+   "B": "google/gemini-4-carbon",
+   "C": "x-ai/grok-4.7",
+   "D": "openai/gpt-6.2-sol",
+   "E": "anthropic/claude-opus-5.5"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "B": {
+    "scores": [
+     4,
+     3,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "C": {
+    "scores": [
+     3,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "D": {
+    "scores": [
+     3,
+     2,
+     3,
+     2,
+     2,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "E": {
+    "scores": [
+     5,
+     3,
+     5,
+     5,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "rank": [
+    "E",
+    "B",
+    "A",
+    "D",
+    "C"
+   ]
+  }
+ },
+ {
+  "i": 15,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "qwen/qwen4-max",
+   "B": "x-ai/grok-4.7",
+   "C": "google/gemini-4-carbon",
+   "D": "anthropic/claude-opus-5.5",
+   "E": "openai/gpt-6.2-sol"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     5,
+     4,
+     5,
+     5,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "B": {
+    "scores": [
+     3,
+     2,
+     3,
+     2,
+     3,
+     3
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "C": {
+    "scores": [
+     5,
+     3,
+     5,
+     4,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "D": {
+    "scores": [
+     5,
+     4,
+     5,
+     5,
+     5,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "E": {
+    "scores": [
+     4,
+     2,
+     4,
+     3,
+     3,
+     4
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "D",
+    "A",
+    "C",
+    "E",
+    "B"
+   ]
+  }
+ },
+ {
+  "i": 16,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "anthropic/claude-opus-5.5",
+   "B": "qwen/qwen4-max",
+   "C": "openai/gpt-6.2-sol",
+   "D": "x-ai/grok-4.7",
+   "E": "google/gemini-4-carbon"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     5,
+     4,
+     4,
+     5,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "B": {
+    "scores": [
+     4,
+     4,
+     4,
+     4,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "C": {
+    "scores": [
+     5,
+     3,
+     5,
+     5,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "D": {
+    "scores": [
+     4,
+     2,
+     4,
+     4,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": 0
+   },
+   "E": {
+    "scores": [
+     5,
+     4,
+     4,
+     5,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "rank": [
+    "E",
+    "A",
+    "C",
+    "B",
+    "D"
+   ]
+  }
+ },
+ {
+  "i": 17,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "anthropic/claude-opus-5.5",
+   "B": "google/gemini-4-carbon",
+   "C": "openai/gpt-6.2-sol",
+   "D": "x-ai/grok-4.7",
+   "E": "qwen/qwen4-max"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     3,
+     5,
+     4,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "B": {
+    "scores": [
+     5,
+     3,
+     5,
+     4,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "C": {
+    "scores": [
+     4,
+     3,
+     5,
+     4,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "D": {
+    "scores": [
+     5,
+     3,
+     5,
+     4,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "E": {
+    "scores": [
+     5,
+     3,
+     5,
+     4,
+     4,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "rank": [
+    "A",
+    "D",
+    "E",
+    "B",
+    "C"
+   ]
+  }
+ },
+ {
+  "i": 18,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "x-ai/grok-4.7",
+   "B": "qwen/qwen4-max",
+   "C": "google/gemini-4-carbon",
+   "D": "anthropic/claude-opus-5.5",
+   "E": "openai/gpt-6.2-sol"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     2,
+     2,
+     1,
+     1,
+     3,
+     1
+    ],
+    "veto": "只有一句且不好笑沒反差沒畫面",
+    "pass": false,
+    "vs_original": -1
+   },
+   "B": {
+    "scores": [
+     3,
+     4,
+     3,
+     4,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "C": {
+    "scores": [
+     4,
+     3,
+     4,
+     3,
+     3,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 0
+   },
+   "D": {
+    "scores": [
+     4,
+     5,
+     3,
+     5,
+     4,
+     4
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "E": {
+    "scores": [
+     3,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "veto": "",
+    "pass": false,
+    "vs_original": -1
+   },
+   "rank": [
+    "D",
+    "C",
+    "B",
+    "E",
+    "A"
+   ]
+  }
+ },
+ {
+  "i": 19,
+  "judge": "deepseek/deepseek-v4-flash",
+  "map": {
+   "A": "openai/gpt-6.2-sol",
+   "B": "x-ai/grok-4.7",
+   "C": "google/gemini-4-carbon",
+   "D": "qwen/qwen4-max",
+   "E": "anthropic/claude-opus-5.5"
+  },
+  "res": {
+   "A": {
+    "scores": [
+     4,
+     1,
+     4,
+     1,
+     3,
+     4
+    ],
+    "veto": "知識實用太低，缺乏實用信息",
+    "pass": false,
+    "vs_original": 1
+   },
+   "B": {
+    "scores": [
+     3,
+     2,
+     3,
+     1,
+     3,
+     4
+    ],
+    "veto": "結尾「我知道」加上「老實說我完全不知道」缺乏畫面感與反差，且互動性不足",
+    "pass": false,
+    "vs_original": 0
+   },
+   "C": {
+    "scores": [
+     4,
+     2,
+     5,
+     2,
+     3,
+     5
+    ],
+    "veto": "",
+    "pass": true,
+    "vs_original": 1
+   },
+   "D": {
+    "scores": [
+     4,
+     1,
+     4,
+     1,
+     3,
+     4
+    ],
+    "veto": "知識實用太低，無實用資訊",
+    "pass": false,
+    "vs_original": 1
+   },
+   "E": {
+    "scores": [
+     5,
+     1,
+     5,
+     1,
+     3,
+     5
+    ],
+    "veto": "知識實用太低，無實用資訊，且結尾「這次是」未完，扣分",
+    "pass": false,
+    "vs_original": 1
+   },
+   "rank": [
+    "C",
+    "A",
+    "E",
+    "D",
+    "B"
+   ]
+  }
+ }
+]

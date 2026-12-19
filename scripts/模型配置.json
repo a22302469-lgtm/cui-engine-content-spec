@@ -1,0 +1,30 @@
+{
+ "version": "v1 2026-12-20（AI-01～AI-06，待 Josh 核准）",
+ "note": "換模型只改這個檔。長考一律設最低（有些模型不能完全關掉）；輸出上限要包含思考用量，所以寫手給 2000，避免盲測那種被截斷。",
+ "writer_main": "google/gemini-4-carbon",
+ "writer_second": "anthropic/claude-opus-5.5",
+ "versions": {
+  "google/gemini-4-carbon": 2,
+  "anthropic/claude-opus-5.5": 1
+ },
+ "judges": [
+  "deepseek/deepseek-v4-flash",
+  "qwen/qwen4-max"
+ ],
+ "image": "google/gemini-4-carbon",
+ "writer_settings": {
+  "temperature": 0.8,
+  "max_tokens": 2000,
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "judge_settings": {
+  "temperature": 0,
+  "max_tokens": 1200,
+  "reasoning": {
+   "effort": "low"
+  }
+ },
+ "judge_fallback": "anthropic/claude-sonnet-5.5"
+}

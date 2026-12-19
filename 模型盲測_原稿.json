@@ -1,0 +1,2902 @@
+[
+ {
+  "i": 0,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "CE",
+  "text": "冷知識：\n視訊的時候\n女生只會露出半張臉，或一個額頭\n男生會把手機直接放在胸口\n從下往上拍\n大方展示雙下巴加兩個鼻孔\n同一個鏡頭，兩種物種",
+  "usage": {
+   "prompt_tokens": 638,
+   "completion_tokens": 302,
+   "total_tokens": 940,
+   "cost": 0.008592,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.008592,
+    "upstream_inference_prompt_cost": 0.002552,
+    "upstream_inference_completions_cost": 0.00604
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 215,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 0,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "CE",
+  "text": "視訊一接通，女生那格像在拍神祕預告。\n男生那格，雙下巴比本人更早打招呼。",
+  "usage": {
+   "prompt_tokens": 472,
+   "completion_tokens": 38,
+   "total_tokens": 510,
+   "cost": 0.001324,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001324,
+    "upstream_inference_prompt_cost": 0.000944,
+    "upstream_inference_completions_cost": 0.00038
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 0,
+  "model": "google/gemini-4-carbon",
+  "acct": "CE",
+  "text": "冷知識：情侶打視訊電話的時候。\n女生畫面永遠只會出現半張臉，或直接切到天花板。\n男生永遠是手機擺在胸口，直接高清展示雙下巴跟鼻孔 👃\n我自行宣布這是人類視訊的不成文規定。",
+  "usage": {
+   "prompt_tokens": 432,
+   "completion_tokens": 64,
+   "total_tokens": 496,
+   "cost": 0.003008,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003008,
+    "upstream_inference_prompt_cost": 0.001728,
+    "upstream_inference_completions_cost": 0.00128
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 0,
+  "model": "x-ai/grok-4.7",
+  "acct": "CE",
+  "text": "冷知識：視訊一開，女生的臉會變得很神秘。\n男生則很大方，把雙下巴正對鏡頭。\n鏡頭低於下巴，秘密就結束了。",
+  "usage": {
+   "prompt_tokens": 1670,
+   "completion_tokens": 1835,
+   "total_tokens": 3505,
+   "cost": 0.012622,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.012622,
+    "upstream_inference_prompt_cost": 0.001612,
+    "upstream_inference_completions_cost": 0.01101
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1795,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 0,
+  "model": "qwen/qwen4-max",
+  "acct": "CE",
+  "text": "冷知識：視訊鏡頭會自動分性別。\n女生那格只剩額頭跟天花板，神秘到像證人保護計畫。\n男生那格是鼻孔特寫加雙下巴，大方到像在發傳單。\n沒有中間值。",
+  "usage": {
+   "prompt_tokens": 415,
+   "completion_tokens": 392,
+   "total_tokens": 807,
+   "cost": 0.002267175,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002267175,
+    "upstream_inference_prompt_cost": 0.000591375,
+    "upstream_inference_completions_cost": 0.0016758
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 338,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 1,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "CE",
+  "text": "冷知識：power nap 翻成中文叫「高效小睡」\n但 power 也可以翻成「雷霆」\n所以午休趴桌上",
+  "usage": {
+   "prompt_tokens": 613,
+   "completion_tokens": 600,
+   "total_tokens": 1213,
+   "cost": 0.014452,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.014452,
+    "upstream_inference_prompt_cost": 0.002452,
+    "upstream_inference_completions_cost": 0.012
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 550,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 1,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "CE",
+  "text": "高效小睡是對外說法。\n雷霆大睡才是內部代號。",
+  "usage": {
+   "prompt_tokens": 451,
+   "completion_tokens": 151,
+   "total_tokens": 602,
+   "cost": 0.002412,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002412,
+    "upstream_inference_prompt_cost": 0.000902,
+    "upstream_inference_completions_cost": 0.00151
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 123,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 1,
+  "model": "google/gemini-4-carbon",
+  "acct": "CE",
+  "text": "冷知識：「高效小睡」的英文其實叫 Power Nap\n專指還沒進深層睡眠就醒來的補眠\n但趴著瞇一下就瞬間充飽電的爽度 ⚡️\n翻成高效真的太沒氣勢了\n我自行宣布以後中文統一叫「雷霆大睡」",
+  "usage": {
+   "prompt_tokens": 418,
+   "completion_tokens": 3432,
+   "total_tokens": 3850,
+   "cost": 0.070312,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.070312,
+    "upstream_inference_prompt_cost": 0.001672,
+    "upstream_inference_completions_cost": 0.06864
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3365,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 1,
+  "model": "x-ai/grok-4.7",
+  "acct": "CE",
+  "text": "冷知識\n高效小睡等於雷霆大睡\n你以為閉眼只是在充電\n身體已經把這筆帳記成睡飽\n別再騙自己只是躺一下",
+  "usage": {
+   "prompt_tokens": 1653,
+   "completion_tokens": 2527,
+   "total_tokens": 4180,
+   "cost": 0.01674,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01674,
+    "upstream_inference_prompt_cost": 0.001578,
+    "upstream_inference_completions_cost": 0.015162
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2487,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 1,
+  "model": "qwen/qwen4-max",
+  "acct": "CE",
+  "text": "我自行宣布：趴睡 10 分鐘的爽度，等於晚上睡 8 小時。\n判斷標準是醒來那秒不知道自己在哪、現在民國幾年。\n晚上睡滿根本不會茫成這樣。",
+  "usage": {
+   "prompt_tokens": 401,
+   "completion_tokens": 474,
+   "total_tokens": 875,
+   "cost": 0.002597775,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002597775,
+    "upstream_inference_prompt_cost": 0.000571425,
+    "upstream_inference_completions_cost": 0.00202635
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 423,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 2,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "CE",
+  "text": "冷知識：\n一年有 12 個月\n你已經用掉 11 個了\n年初說要瘦的那 5 公斤\n到現在都還沒動過\n我自行宣布 12 月 31 號之前都還算年初",
+  "usage": {
+   "prompt_tokens": 610,
+   "completion_tokens": 471,
+   "total_tokens": 1081,
+   "cost": 0.01186,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01186,
+    "upstream_inference_prompt_cost": 0.00244,
+    "upstream_inference_completions_cost": 0.00942
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 395,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 2,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "CE",
+  "text": "冷知識：今年再過一個月就結束了。\n我的年度計畫目前進度：取好檔名。",
+  "usage": {
+   "prompt_tokens": 450,
+   "completion_tokens": 33,
+   "total_tokens": 483,
+   "cost": 0.00123,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00123,
+    "upstream_inference_prompt_cost": 0.0009,
+    "upstream_inference_completions_cost": 0.00033
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 2,
+  "model": "google/gemini-4-carbon",
+  "acct": "CE",
+  "text": "冷知識：每天過得太重複，大腦就會自動少存一點記憶。\n這就是為什麼你覺得時間過超快。\n白話文就是今年又差不多白活了🙃\n年初寫的新年新希望還記得幾個？",
+  "usage": {
+   "prompt_tokens": 418,
+   "completion_tokens": 2225,
+   "total_tokens": 2643,
+   "cost": 0.046172,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.046172,
+    "upstream_inference_prompt_cost": 0.001672,
+    "upstream_inference_completions_cost": 0.0445
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2172,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 2,
+  "model": "x-ai/grok-4.7",
+  "acct": "CE",
+  "text": "冷知識\n再過一個月，今年就要被結算了\n你真正做完的事，可能還停在一月\n沒交差的，直接算白活",
+  "usage": {
+   "prompt_tokens": 1654,
+   "completion_tokens": 1913,
+   "total_tokens": 3567,
+   "cost": 0.013058,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.013058,
+    "upstream_inference_prompt_cost": 0.00158,
+    "upstream_inference_completions_cost": 0.011478
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1877,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 2,
+  "model": "qwen/qwen4-max",
+  "acct": "CE",
+  "text": "冷知識：再過一個月，今年就白活了。\n年初買的筆記本只寫了第一頁，後面全新，剛好當明年的。\n我自行宣布這叫資源再利用。",
+  "usage": {
+   "prompt_tokens": 401,
+   "completion_tokens": 477,
+   "total_tokens": 878,
+   "cost": 0.0026106,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0026106,
+    "upstream_inference_prompt_cost": 0.000571425,
+    "upstream_inference_completions_cost": 0.002039175
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 436,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 3,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "CE",
+  "text": "冷知識\n人的脂肪是黃色的\n豬的脂肪大多是白的\n人體脂肪偏黃，跟吃進去的胡蘿蔔素存在脂肪裡有關\n所以豬油白得那麼漂亮，是豬天生的\n我身上這層，應該是奶茶色 🧋",
+  "usage": {
+   "prompt_tokens": 642,
+   "completion_tokens": 566,
+   "total_tokens": 1208,
+   "cost": 0.013888,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.013888,
+    "upstream_inference_prompt_cost": 0.002568,
+    "upstream_inference_completions_cost": 0.01132
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 456,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 3,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "CE",
+  "text": "冷知識：人的脂肪常偏黃，豬油通常偏白。\n但光看顏色分不出是人還是豬，脂肪不是身分證。",
+  "usage": {
+   "prompt_tokens": 472,
+   "completion_tokens": 83,
+   "total_tokens": 555,
+   "cost": 0.001774,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001774,
+    "upstream_inference_prompt_cost": 0.000944,
+    "upstream_inference_completions_cost": 0.00083
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 34,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 3,
+  "model": "google/gemini-4-carbon",
+  "acct": "CE",
+  "text": "冷知識\n一眼分出肉塊切片是豬還是人的方法\n豬的脂肪大部分是白色的\n但人類的脂肪其實是鮮黃色的\n外科醫生開刀時每天都在看這種黃色油花\n這輩子最不想用到的辨別技巧又增加了🫠",
+  "usage": {
+   "prompt_tokens": 431,
+   "completion_tokens": 496,
+   "total_tokens": 927,
+   "cost": 0.011644,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.011644,
+    "upstream_inference_prompt_cost": 0.001724,
+    "upstream_inference_completions_cost": 0.00992
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 437,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 3,
+  "model": "x-ai/grok-4.7",
+  "acct": "CE",
+  "text": "冷知識\n人的脂肪是黃的\n豬的大多是白的\n法醫靠這個看切片\n一眼就分得出來\n黃的那個不一定比較香",
+  "usage": {
+   "prompt_tokens": 1669,
+   "completion_tokens": 2014,
+   "total_tokens": 3683,
+   "cost": 0.013118,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.013118,
+    "upstream_inference_prompt_cost": 0.001034,
+    "upstream_inference_completions_cost": 0.012084
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1979,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 3,
+  "model": "qwen/qwen4-max",
+  "acct": "CE",
+  "text": "冷知識\n人的脂肪是黃色的，豬的脂肪大部分是白的。\n所以肉塊切片擺在眼前，法醫先看顏色再說。\n我自行宣布豬油從此看起來很清白 🐖",
+  "usage": {
+   "prompt_tokens": 415,
+   "completion_tokens": 485,
+   "total_tokens": 900,
+   "cost": 0.00231819,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 256,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00231819,
+    "upstream_inference_prompt_cost": 0.000244815,
+    "upstream_inference_completions_cost": 0.002073375
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 438,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 4,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "CE",
+  "text": "冷知識：當你覺得「飽」，其實已經吃太多了\n大腦收到「飽了」的訊號，大約要晚20分鐘\n吃很快的人，訊號還沒到，第二碗已經見底\n沖繩人有句話叫「腹八分」，只吃八分飽\n我決定以後吃到「好像還能再一口」就放下筷子",
+  "usage": {
+   "prompt_tokens": 620,
+   "completion_tokens": 483,
+   "total_tokens": 1103,
+   "cost": 0.01214,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01214,
+    "upstream_inference_prompt_cost": 0.00248,
+    "upstream_inference_completions_cost": 0.00966
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 358,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 4,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "CE",
+  "text": "冷知識：吃太快，有時候飽的感覺還沒跟上，你就已經吃過頭了。\n嘴巴說再一口，褲頭說你剛剛就該停了。",
+  "usage": {
+   "prompt_tokens": 458,
+   "completion_tokens": 117,
+   "total_tokens": 575,
+   "cost": 0.002086,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002086,
+    "upstream_inference_prompt_cost": 0.000916,
+    "upstream_inference_completions_cost": 0.00117
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 60,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 4,
+  "model": "google/gemini-4-carbon",
+  "acct": "CE",
+  "text": "冷知識：大腦接收到「我飽了」的訊號需要 20 分鐘。\n所以當你覺得「剛好飽」的瞬間，其實早就吃太多了。\n難怪每次吃完火鍋站起來結帳，才突然覺得肚子快炸開 🫃",
+  "usage": {
+   "prompt_tokens": 422,
+   "completion_tokens": 1936,
+   "total_tokens": 2358,
+   "cost": 0.040408,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.040408,
+    "upstream_inference_prompt_cost": 0.001688,
+    "upstream_inference_completions_cost": 0.03872
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1873,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 4,
+  "model": "x-ai/grok-4.7",
+  "acct": "CE",
+  "text": "冷知識：\n你感覺到飽的時候，飯其實已經吃過頭了。\n大腦收到「夠了」會慢一拍，大概晚二十分鐘。\n還想再夾一口就放下筷子，那才是剛剛好。",
+  "usage": {
+   "prompt_tokens": 1659,
+   "completion_tokens": 1973,
+   "total_tokens": 3632,
+   "cost": 0.012852,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.012852,
+    "upstream_inference_prompt_cost": 0.001014,
+    "upstream_inference_completions_cost": 0.011838
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1922,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 4,
+  "model": "qwen/qwen4-max",
+  "acct": "CE",
+  "text": "冷知識：等你感覺到「飽」，通常已經吃超標了。\n\n飽足訊號傳到大腦大約慢 20 分鐘，你現在覺得的剛好，其實是 20 分鐘前的進度。\n\n所以我停筷的標準改成「還能再吃兩口」，那兩口是留給訊號追上來的。",
+  "usage": {
+   "prompt_tokens": 404,
+   "completion_tokens": 575,
+   "total_tokens": 979,
+   "cost": 0.002687265,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 256,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002687265,
+    "upstream_inference_prompt_cost": 0.00022914,
+    "upstream_inference_completions_cost": 0.002458125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 500,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 5,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "柚子",
+  "text": "我家貓每天對我喵大概 30 次。\n我每次都回「好啦，我知道」。\n其實我一次都沒聽懂。\n她講完還滿意地走掉，像在說「很好，記得辦」。\n辦什麼啊。\n狗在旁邊看我，一臉「你又答應她什麼了」。\n這個家，是靠我裝懂在維持的。",
+  "usage": {
+   "prompt_tokens": 640,
+   "completion_tokens": 378,
+   "total_tokens": 1018,
+   "cost": 0.01012,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01012,
+    "upstream_inference_prompt_cost": 0.00256,
+    "upstream_inference_completions_cost": 0.00756
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 250,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 5,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "柚子",
+  "text": "我家貓每次喵兩聲，我都點頭說「我知道」。\n其實一句都沒聽懂。\n但主管在講話，態度要有。",
+  "usage": {
+   "prompt_tokens": 485,
+   "completion_tokens": 44,
+   "total_tokens": 529,
+   "cost": 0.00141,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00141,
+    "upstream_inference_prompt_cost": 0.00097,
+    "upstream_inference_completions_cost": 0.00044
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 5,
+  "model": "google/gemini-4-carbon",
+  "acct": "柚子",
+  "text": "我自行宣布這是奴才界最大謊言。\n貓主管每次走過來對我喵喵叫。\n我都會誠懇點頭回：「好，我知道。」\n老實說，我根本不知道她在供三小 😂\n各位奴才平常都怎麼敷衍你家那隻？",
+  "usage": {
+   "prompt_tokens": 438,
+   "completion_tokens": 542,
+   "total_tokens": 980,
+   "cost": 0.012592,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.012592,
+    "upstream_inference_prompt_cost": 0.001752,
+    "upstream_inference_completions_cost": 0.01084
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 478,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 5,
+  "model": "x-ai/grok-4.7",
+  "acct": "柚子",
+  "text": "當你對貓說「我知道」。\n她其實在催晚五分鐘的罐罐。\n我點頭點得很誠懇。\n老實說，我完全不知道。\n各位奴才，這叫雙向溝通。",
+  "usage": {
+   "prompt_tokens": 1670,
+   "completion_tokens": 2113,
+   "total_tokens": 3783,
+   "cost": 0.01429,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01429,
+    "upstream_inference_prompt_cost": 0.001612,
+    "upstream_inference_completions_cost": 0.012678
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2065,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 5,
+  "model": "qwen/qwen4-max",
+  "acct": "柚子",
+  "text": "我貓每次喵喵叫，我都回「我知道」。\n三年了，翻譯準確率 0%。\n她剛剛又喵一次，我還是「我知道」。\n我們家的溝通全靠演技。",
+  "usage": {
+   "prompt_tokens": 413,
+   "completion_tokens": 322,
+   "total_tokens": 735,
+   "cost": 0.001965075,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001965075,
+    "upstream_inference_prompt_cost": 0.000588525,
+    "upstream_inference_completions_cost": 0.00137655
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 279,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 6,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "柚子",
+  "text": "男友的貓以前叫起來像防空警報，又大又淒厲。\n搬來跟我住後，她喵一",
+  "usage": {
+   "prompt_tokens": 745,
+   "completion_tokens": 600,
+   "total_tokens": 1345,
+   "cost": 0.01498,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01498,
+    "upstream_inference_prompt_cost": 0.00298,
+    "upstream_inference_completions_cost": 0.012
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 560,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 6,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "柚子",
+  "text": "我家貓以前一開口，像在樓下討債。\n跟我住之後，她小小喵一聲，我就知道要開罐還是開門。\n原來她不是嗓門大。\n是她爸每次都要喊到第三遍。",
+  "usage": {
+   "prompt_tokens": 570,
+   "completion_tokens": 66,
+   "total_tokens": 636,
+   "cost": 0.0018,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0018,
+    "upstream_inference_prompt_cost": 0.00114,
+    "upstream_inference_completions_cost": 0.00066
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 6,
+  "model": "google/gemini-4-carbon",
+  "acct": "柚子",
+  "text": "冷知識：貓咪會根據人類智商調整音量。\n主子對別人喵都超溫柔。\n對我就淒厲得像被欠幾百萬。\n後來才懂不是牠嗓門破，是嫌我耳背又聽不懂貓話。\n你家那隻對誰叫最大聲？😂",
+  "usage": {
+   "prompt_tokens": 499,
+   "completion_tokens": 70,
+   "total_tokens": 569,
+   "cost": 0.003396,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003396,
+    "upstream_inference_prompt_cost": 0.001996,
+    "upstream_inference_completions_cost": 0.0014
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 6,
+  "model": "x-ai/grok-4.7",
+  "acct": "柚子",
+  "text": "我自行宣布，難聽的貓叫是奴才練出來的。\n我家那隻以前對我爸叫，又大聲又淒厲。\n像全世界都欠她一罐罐。\n我聽得懂之後，音量就變正常。\n不是她變溫柔。\n是我爸太糙，她只好喊。",
+  "usage": {
+   "prompt_tokens": 1733,
+   "completion_tokens": 3294,
+   "total_tokens": 5027,
+   "cost": 0.021502,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.021502,
+    "upstream_inference_prompt_cost": 0.001738,
+    "upstream_inference_completions_cost": 0.019764
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3221,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 6,
+  "model": "qwen/qwen4-max",
+  "acct": "柚子",
+  "text": "冷知識：貓的音量是奴才的聽力決定的。\n對我叫是「嗯」，對我爸叫是防空警報。\n同一隻貓，同一個喉嚨。\n因為我爸要牠喵到第8聲才會抬頭。\n牠不是脾氣差，是被活活訓練成擴音器。",
+  "usage": {
+   "prompt_tokens": 469,
+   "completion_tokens": 402,
+   "total_tokens": 871,
+   "cost": 0.002040315,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 256,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002040315,
+    "upstream_inference_prompt_cost": 0.000321765,
+    "upstream_inference_completions_cost": 0.00171855
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 329,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 7,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "柚子",
+  "text": "冷知識：\n貓聽得懂「醫院」兩個字。\n我才從櫃子拿出外出籠，\n牠 0.5 秒消失在床底。\n狗搖尾巴以為要出去玩，\n到醫院門口才開始發抖。\n這年頭連毛孩都知道，看醫生是牙敗的事。",
+  "usage": {
+   "prompt_tokens": 621,
+   "completion_tokens": 562,
+   "total_tokens": 1183,
+   "cost": 0.013724,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.013724,
+    "upstream_inference_prompt_cost": 0.002484,
+    "upstream_inference_completions_cost": 0.01124
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 448,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 7,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "柚子",
+  "text": "我家貓一看到外出籠，耳朵直接切飛機模式。\n我還沒說要去看醫生，牠就已經一臉「牙敗」。",
+  "usage": {
+   "prompt_tokens": 470,
+   "completion_tokens": 46,
+   "total_tokens": 516,
+   "cost": 0.0014,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0014,
+    "upstream_inference_prompt_cost": 0.00094,
+    "upstream_inference_completions_cost": 0.00046
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 7,
+  "model": "google/gemini-4-carbon",
+  "acct": "柚子",
+  "text": "當你手剛碰到外出籠 0.5 秒。\n我家貓直接瞬移到床底深處。\n這年頭連貓都知道去醫院超牙敗。\n平常叫名字都裝聾。\n聽拉鍊聲倒是比誰都靈敏🙃\n你家那隻看到什麼就知道大勢已去？",
+  "usage": {
+   "prompt_tokens": 426,
+   "completion_tokens": 2065,
+   "total_tokens": 2491,
+   "cost": 0.043004,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.043004,
+    "upstream_inference_prompt_cost": 0.001704,
+    "upstream_inference_completions_cost": 0.0413
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1993,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 7,
+  "model": "x-ai/grok-4.7",
+  "acct": "柚子",
+  "text": "當你拿出外出籠，\n你家那隻先你一步認輸。\n我都還沒開口。\n人已經鑽進沙發最裡面。\n這年頭連貓都知道，\n去醫院是牙敗的事。",
+  "usage": {
+   "prompt_tokens": 1659,
+   "completion_tokens": 2373,
+   "total_tokens": 4032,
+   "cost": 0.015828,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.015828,
+    "upstream_inference_prompt_cost": 0.00159,
+    "upstream_inference_completions_cost": 0.014238
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2324,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 7,
+  "model": "qwen/qwen4-max",
+  "acct": "柚子",
+  "text": "我自行宣布，外出籠一出現，我家貓智商飆到 180。\n平常叫名字裝死，籠子才拖出 30 公分，牠已經消失在床底。\n狗還在旁邊搖尾巴，以為要去公園。\n同一個屋簷，兩種智商。",
+  "usage": {
+   "prompt_tokens": 403,
+   "completion_tokens": 445,
+   "total_tokens": 848,
+   "cost": 0.00213009,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 256,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00213009,
+    "upstream_inference_prompt_cost": 0.000227715,
+    "upstream_inference_completions_cost": 0.001902375
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 378,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 8,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "柚子",
+  "text": "POV：只是剪個指甲\n我家那隻叫得像我要她的命\n才剪兩根，已經演完一齣八點檔\n只好出動包貓布\n三秒變成一捲委屈的貓壽司\n剪完放開，她瞪了我一整晚\n各位奴才，包貓布是剪指甲第一神器，不接受反駁",
+  "usage": {
+   "prompt_tokens": 636,
+   "completion_tokens": 422,
+   "total_tokens": 1058,
+   "cost": 0.010984,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.010984,
+    "upstream_inference_prompt_cost": 0.002544,
+    "upstream_inference_completions_cost": 0.00844
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 303,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 8,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "柚子",
+  "text": "我才剪一根指甲，貓就叫得像我要剪牠的遺產。\n浴巾一裹，變成一捲很不爽的貓壽司。\n只露一隻手，還在罵。",
+  "usage": {
+   "prompt_tokens": 488,
+   "completion_tokens": 61,
+   "total_tokens": 549,
+   "cost": 0.001586,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001586,
+    "upstream_inference_prompt_cost": 0.000976,
+    "upstream_inference_completions_cost": 0.00061
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 8,
+  "model": "google/gemini-4-carbon",
+  "acct": "柚子",
+  "text": "當你只是想剪個指甲，主子卻叫得像在拍命案現場。\n最後只能出動包貓布，封印成一條憤怒的春捲🌯\n我每次剪完都像打了一場硬仗。\n各位奴才一次最多能成功剪幾根？",
+  "usage": {
+   "prompt_tokens": 438,
+   "completion_tokens": 64,
+   "total_tokens": 502,
+   "cost": 0.003032,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003032,
+    "upstream_inference_prompt_cost": 0.001752,
+    "upstream_inference_completions_cost": 0.00128
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 8,
+  "model": "x-ai/grok-4.7",
+  "acct": "柚子",
+  "text": "POV：剪指甲\n你家那隻都像要我償命\n只好出動包貓布布\n那三秒，是奴才全年唯一的勝場",
+  "usage": {
+   "prompt_tokens": 1665,
+   "completion_tokens": 2274,
+   "total_tokens": 3939,
+   "cost": 0.015246,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.015246,
+    "upstream_inference_prompt_cost": 0.001602,
+    "upstream_inference_completions_cost": 0.013644
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2240,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 8,
+  "model": "qwen/qwen4-max",
+  "acct": "柚子",
+  "text": "剪個指甲，我家那隻叫得像我在拆她房子。\n只好出動包貓布，捲成一條貓壽司。\n四隻腳依序出貨，20 秒剪完 10 爪。\n她一臉被背叛，但我的手還在。",
+  "usage": {
+   "prompt_tokens": 411,
+   "completion_tokens": 380,
+   "total_tokens": 791,
+   "cost": 0.001863615,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 256,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001863615,
+    "upstream_inference_prompt_cost": 0.000239115,
+    "upstream_inference_completions_cost": 0.0016245
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 319,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 9,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "柚子",
+  "text": "冷知識：\n地瓜（黑冠麻鷺）可以輕鬆跳過跟自己一樣高的障礙物。\n我家貓也行，前提是障礙物是熟睡的我。\n我家狗遇到 5 公分的門檻，會坐下來等我抱。\n一隻鳥的運動神經贏過我家狗，我認了。",
+  "usage": {
+   "prompt_tokens": 636,
+   "completion_tokens": 596,
+   "total_tokens": 1232,
+   "cost": 0.014464,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.014464,
+    "upstream_inference_prompt_cost": 0.002544,
+    "upstream_inference_completions_cost": 0.01192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 474,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 9,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "柚子",
+  "text": "冷知識：地瓜（黑冠麻鷺）遇到跟自己一樣高的障礙，輕輕一跳就過去了。\n我家狗遇到門檻，回頭叫我抱。",
+  "usage": {
+   "prompt_tokens": 482,
+   "completion_tokens": 54,
+   "total_tokens": 536,
+   "cost": 0.001504,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001504,
+    "upstream_inference_prompt_cost": 0.000964,
+    "upstream_inference_completions_cost": 0.00054
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 9,
+  "model": "google/gemini-4-carbon",
+  "acct": "柚子",
+  "text": "冷知識：公園地瓜（黑冠麻鷺）能輕鬆跳過跟自己一樣高的障礙物。\n足足有 47 公分高。\n反觀我家狗主子連 15 公分門檻都要嘆氣等我抱 🙄\n你家那隻彈跳力有贏過地瓜嗎？",
+  "usage": {
+   "prompt_tokens": 435,
+   "completion_tokens": 2031,
+   "total_tokens": 2466,
+   "cost": 0.04236,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.04236,
+    "upstream_inference_prompt_cost": 0.00174,
+    "upstream_inference_completions_cost": 0.04062
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1959,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 9,
+  "model": "x-ai/grok-4.7",
+  "acct": "柚子",
+  "text": "冷知識：地瓜可以輕易跳過跟自己一樣高的障礙\n黑冠麻鷺，圓得像真的地瓜\n各位奴才，我家狗連自己的肚皮都跨不過去",
+  "usage": {
+   "prompt_tokens": 1665,
+   "completion_tokens": 2362,
+   "total_tokens": 4027,
+   "cost": 0.015198,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1536,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.015198,
+    "upstream_inference_prompt_cost": 0.001026,
+    "upstream_inference_completions_cost": 0.014172
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2317,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 9,
+  "model": "qwen/qwen4-max",
+  "acct": "柚子",
+  "text": "冷知識：地瓜（黑冠麻鷺）能跳過跟自己一樣高的障礙物。\n牠約 50 公分，等於我原地跳過一個我。\n我家那隻連 10 公分紙箱都要繞路。\n被一隻鳥比下去，我服。",
+  "usage": {
+   "prompt_tokens": 410,
+   "completion_tokens": 489,
+   "total_tokens": 899,
+   "cost": 0.002328165,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 256,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002328165,
+    "upstream_inference_prompt_cost": 0.00023769,
+    "upstream_inference_completions_cost": 0.002090475
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 424,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 10,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "李欣妍",
+  "text": "在台北租屋第五年\n終於有一棵自己的聖誕樹🎄\n60公分，蝦皮299\n卡在床尾跟電鍋中間剛剛好\n燈串跟除濕機搶同一條延長線\n8坪也有過聖誕節的資格",
+  "usage": {
+   "prompt_tokens": 623,
+   "completion_tokens": 456,
+   "total_tokens": 1079,
+   "cost": 0.011612,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.011612,
+    "upstream_inference_prompt_cost": 0.002492,
+    "upstream_inference_completions_cost": 0.00912
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 362,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 10,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "李欣妍",
+  "text": "在台北租屋第5年，我終於有自己的聖誕樹了。\n30公分，放電鍋旁邊剛剛好。\n8坪套房的聖誕節，連樹都要走小家電路線。",
+  "usage": {
+   "prompt_tokens": 474,
+   "completion_tokens": 65,
+   "total_tokens": 539,
+   "cost": 0.001598,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001598,
+    "upstream_inference_prompt_cost": 0.000948,
+    "upstream_inference_completions_cost": 0.00065
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 10,
+  "model": "google/gemini-4-carbon",
+  "acct": "李欣妍",
+  "text": "我自行宣布脫離租屋難民身分🎄\n在台北租屋五年終於有自己的聖誕樹\n雖然8坪套房塞完這棵120公分的樹\n廁所門只能開一半每天都要螃蟹走路\n為了儀式感犧牲動線很合理吧？",
+  "usage": {
+   "prompt_tokens": 432,
+   "completion_tokens": 1548,
+   "total_tokens": 1980,
+   "cost": 0.032688,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.032688,
+    "upstream_inference_prompt_cost": 0.001728,
+    "upstream_inference_completions_cost": 0.03096
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1485,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 10,
+  "model": "x-ai/grok-4.7",
+  "acct": "李欣妍",
+  "text": "租台北五年，聖誕樹今年才第一次進門。\n8坪只塞得下45公分，角落還有除濕機。\n房東不准釘牆，鞋盒就是它的腳架。\n明年要搬也帶走，這棵今年算我的。",
+  "usage": {
+   "prompt_tokens": 1668,
+   "completion_tokens": 2086,
+   "total_tokens": 3754,
+   "cost": 0.014124,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.014124,
+    "upstream_inference_prompt_cost": 0.001608,
+    "upstream_inference_completions_cost": 0.012516
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2029,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 10,
+  "model": "qwen/qwen4-max",
+  "acct": "李欣妍",
+  "text": "租屋五年，今年終於敢買聖誕樹。\n60公分399元，房東不准",
+  "usage": {
+   "prompt_tokens": 413,
+   "completion_tokens": 600,
+   "total_tokens": 1013,
+   "cost": 0.003153525,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003153525,
+    "upstream_inference_prompt_cost": 0.000588525,
+    "upstream_inference_completions_cost": 0.002565
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 576,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 11,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "李欣妍",
+  "text": "冷知識：窗型冷氣貴的不是窗型，是它的年紀。\n我房間那台是房東阿嬤年代的定頻機。\n一天開 8 小時，一個月吃掉快 200 度。\n房東一度收",
+  "usage": {
+   "prompt_tokens": 625,
+   "completion_tokens": 600,
+   "total_tokens": 1225,
+   "cost": 0.0145,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0145,
+    "upstream_inference_prompt_cost": 0.0025,
+    "upstream_inference_completions_cost": 0.012
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 520,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 11,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "李欣妍",
+  "text": "我租的８坪套房是窗型冷氣，房東說「很省啦」。\n但電費一度收６塊，省的是誰的錢？\n窗型每天吹８小時，一個月真的會比變頻貴很多嗎？",
+  "usage": {
+   "prompt_tokens": 472,
+   "completion_tokens": 63,
+   "total_tokens": 535,
+   "cost": 0.001574,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001574,
+    "upstream_inference_prompt_cost": 0.000944,
+    "upstream_inference_completions_cost": 0.00063
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 11,
+  "model": "google/gemini-4-carbon",
+  "acct": "李欣妍",
+  "text": "當你租屋看到泛黃的窗型冷氣，錢包先涼一半。\n房東都說不貴，但配一度5塊根本薪水小偷💸\n運轉還吵得像戰車開進8坪房間。\n租過窗型的苦主，夏天電費最高噴過幾千？",
+  "usage": {
+   "prompt_tokens": 435,
+   "completion_tokens": 1246,
+   "total_tokens": 1681,
+   "cost": 0.02666,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.02666,
+    "upstream_inference_prompt_cost": 0.00174,
+    "upstream_inference_completions_cost": 0.02492
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1175,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 11,
+  "model": "x-ai/grok-4.7",
+  "acct": "李欣妍",
+  "text": "租屋冷氣是窗型的。\n我上月電費 2100，8 坪小套房付到想跟電錶吵架。\n不會只貴一點，貴到便當要改吃空氣。",
+  "usage": {
+   "prompt_tokens": 1671,
+   "completion_tokens": 3948,
+   "total_tokens": 5619,
+   "cost": 0.025302,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.025302,
+    "upstream_inference_prompt_cost": 0.001614,
+    "upstream_inference_completions_cost": 0.023688
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3900,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 11,
+  "model": "qwen/qwen4-max",
+  "acct": "李欣妍",
+  "text": "房東說窗型冷氣很省，我信了。\n上月電費 2,400，我一天只開 6 小時",
+  "usage": {
+   "prompt_tokens": 416,
+   "completion_tokens": 600,
+   "total_tokens": 1016,
+   "cost": 0.00281124,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 256,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00281124,
+    "upstream_inference_prompt_cost": 0.00024624,
+    "upstream_inference_completions_cost": 0.002565
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 567,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 12,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "李欣妍",
+  "text": "男友第一次來我 8 坪套房過夜\n他要幫我開熱水器\n我：不用 我都洗冷水\n房東電一度收 6 塊欸\n洗完他問：你真的洗冷水？\n我：對啊 還好啊\n他：你是山豬嗎？\n這是他第三次用山豬形容我！！！\n一個月省 200",
+  "usage": {
+   "prompt_tokens": 719,
+   "completion_tokens": 600,
+   "total_tokens": 1319,
+   "cost": 0.014876,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.014876,
+    "upstream_inference_prompt_cost": 0.002876,
+    "upstream_inference_completions_cost": 0.012
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 482,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 12,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "李欣妍",
+  "text": "第一次去男友的套房過夜，他說要幫我開熱水器。\n我：不用啦，我洗冷水就好。\n洗完出來他看著我：妳是山豬嗎？\n這是他第三次叫我山豬，我開始懷疑他在養不是在交往。",
+  "usage": {
+   "prompt_tokens": 543,
+   "completion_tokens": 75,
+   "total_tokens": 618,
+   "cost": 0.001836,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001836,
+    "upstream_inference_prompt_cost": 0.001086,
+    "upstream_inference_completions_cost": 0.00075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 12,
+  "model": "google/gemini-4-carbon",
+  "acct": "李欣妍",
+  "text": "當你為了省那一度6塊的電費練出一身好功夫。\n昨天去男友家住，他要幫我開熱水器，我直接說不用我洗冷水就好。\n洗完出來他一臉驚恐問我：妳是山豬嗎？🐗\n這已經是他第三次叫我山豬了，他根本不懂儲熱式電熱水器有多吃電好嗎！",
+  "usage": {
+   "prompt_tokens": 498,
+   "completion_tokens": 87,
+   "total_tokens": 585,
+   "cost": 0.003732,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003732,
+    "upstream_inference_prompt_cost": 0.001992,
+    "upstream_inference_completions_cost": 0.00174
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 12,
+  "model": "x-ai/grok-4.7",
+  "acct": "李欣妍",
+  "text": "昨天第一次去男友租屋處住。\n他要幫我放熱水，我說冷水就好。\n洗完他問：你真的洗冷水？\n我：對啊，電費一個月才三百。\n他：是山豬嗎？\n第三次了，我還覺得他比較誇張。",
+  "usage": {
+   "prompt_tokens": 1738,
+   "completion_tokens": 3598,
+   "total_tokens": 5336,
+   "cost": 0.023336,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.023336,
+    "upstream_inference_prompt_cost": 0.001748,
+    "upstream_inference_completions_cost": 0.021588
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3528,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 12,
+  "model": "qwen/qwen4-max",
+  "acct": "李欣妍",
+  "text": "男友要幫我放熱水，我說不用，我洗冷水就好。\n洗完他盯著我：你是山豬嗎？\n第三次了。\n但我把電熱水器保溫關掉，一期電費少 380。\n山豬不用繳電費，我當得很甘願。",
+  "usage": {
+   "prompt_tokens": 478,
+   "completion_tokens": 435,
+   "total_tokens": 913,
+   "cost": 0.002540775,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002540775,
+    "upstream_inference_prompt_cost": 0.00068115,
+    "upstream_inference_completions_cost": 0.001859625
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 369,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 13,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "佳妍",
+  "text": "冷知識：無印年末全館3折起，但他們完全不宣傳。\n針織毛毯原本7百多，我看到剩2百出頭。\n休閒鞋、多用途靠枕也掉到400左右。\n我照樣開Excel算，毛毯蓋一年，一晚不到1塊。\n無印的行銷部應該也在放年假。\n（價格以門市、頁面為準）",
+  "usage": {
+   "prompt_tokens": 683,
+   "completion_tokens": 443,
+   "total_tokens": 1126,
+   "cost": 0.011592,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.011592,
+    "upstream_inference_prompt_cost": 0.002732,
+    "upstream_inference_completions_cost": 0.00886
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 308,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 13,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "佳妍",
+  "text": "冷知識：無印連年末特價都走極簡風，低調到差點沒看到全館 3 折起。\n針織毛毯 700→200，休閒鞋、多用途靠枕各 400。\n價格以頁面為準，這次不用開 Excel。",
+  "usage": {
+   "prompt_tokens": 518,
+   "completion_tokens": 138,
+   "total_tokens": 656,
+   "cost": 0.002416,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002416,
+    "upstream_inference_prompt_cost": 0.001036,
+    "upstream_inference_completions_cost": 0.00138
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 62,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 13,
+  "model": "google/gemini-4-carbon",
+  "acct": "佳妍",
+  "text": "以防你沒看過無印良品低調到像在清庫存。\n年末特價直接殺到 3 折起，實際價格以門市標示為準。\n原價 700 的針織毛毯變 200。\n休閒鞋跟靠枕也直接砍到 400。\n平常為了省 20 塊算半天，這波不買真的對不起我的 Excel 表😌\n無印的行銷部是不是已經先放年假去了？",
+  "usage": {
+   "prompt_tokens": 475,
+   "completion_tokens": 112,
+   "total_tokens": 587,
+   "cost": 0.00414,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00414,
+    "upstream_inference_prompt_cost": 0.0019,
+    "upstream_inference_completions_cost": 0.00224
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 13,
+  "model": "x-ai/grok-4.7",
+  "acct": "佳妍",
+  "text": "冷知識\n無印年末全館3折起，自己幾乎不講。\n毛毯700變200，休閒鞋、靠枕也落到400。\n我核完單價才敢講，價格以頁面為準。\n這種折扣靠路人傳，無印真的太安靜。",
+  "usage": {
+   "prompt_tokens": 1710,
+   "completion_tokens": 2644,
+   "total_tokens": 4354,
+   "cost": 0.017556,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.017556,
+    "upstream_inference_prompt_cost": 0.001692,
+    "upstream_inference_completions_cost": 0.015864
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2578,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 13,
+  "model": "qwen/qwen4-max",
+  "acct": "佳妍",
+  "text": "冷知識 無印年末特價低調得像怕被發現。\n700的針織毛毯變200，我按計算機確認不到3折。",
+  "usage": {
+   "prompt_tokens": 453,
+   "completion_tokens": 600,
+   "total_tokens": 1053,
+   "cost": 0.003210525,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003210525,
+    "upstream_inference_prompt_cost": 0.000645525,
+    "upstream_inference_completions_cost": 0.002565
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 562,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 14,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "佳妍",
+  "text": "冷知識：明天是國際請行政喝飲料日\n規定好同事要請，不能 AA\n我已經開好 Excel 了\n大杯微糖去冰，50 塊以內就好\n我很好養\n沒請的人，我會記在另一個分頁",
+  "usage": {
+   "prompt_tokens": 638,
+   "completion_tokens": 490,
+   "total_tokens": 1128,
+   "cost": 0.012352,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.012352,
+    "upstream_inference_prompt_cost": 0.002552,
+    "upstream_inference_completions_cost": 0.0098
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 402,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 14,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "佳妍",
+  "text": "冷知識：明天是我自行宣布的國際蛋糕日。\n好朋友會突然買蛋糕給我吃。\n友情不用量化，但蛋糕可以算片。",
+  "usage": {
+   "prompt_tokens": 478,
+   "completion_tokens": 72,
+   "total_tokens": 550,
+   "cost": 0.001676,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001676,
+    "upstream_inference_prompt_cost": 0.000956,
+    "upstream_inference_completions_cost": 0.00072
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 27,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 14,
+  "model": "google/gemini-4-carbon",
+  "acct": "佳妍",
+  "text": "冷知識：明天是國際蛋糕日。\n好朋友會突然買很多蛋糕請妳吃。\n不用比價半小時就能 0 元入手下午茶，這投報率簡直完美。\n我已經把叉子洗好放辦公桌上了🍰",
+  "usage": {
+   "prompt_tokens": 439,
+   "completion_tokens": 2319,
+   "total_tokens": 2758,
+   "cost": 0.048136,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.048136,
+    "upstream_inference_prompt_cost": 0.001756,
+    "upstream_inference_completions_cost": 0.04638
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2262,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 14,
+  "model": "x-ai/grok-4.7",
+  "acct": "佳妍",
+  "text": "冷知識：明天是國際蛋糕日\n好朋友會突然買很多蛋糕給你吃\n這單不用比價，我直接收",
+  "usage": {
+   "prompt_tokens": 1673,
+   "completion_tokens": 1551,
+   "total_tokens": 3224,
+   "cost": 0.010924,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.010924,
+    "upstream_inference_prompt_cost": 0.001618,
+    "upstream_inference_completions_cost": 0.009306
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1522,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 14,
+  "model": "qwen/qwen4-max",
+  "acct": "佳妍",
+  "text": "冷知識：明天是國際蛋糕日。\n習俗是好朋友會突然買很多蛋糕給妳吃。\n我算過，8 吋切 8 片最不會吵架。",
+  "usage": {
+   "prompt_tokens": 418,
+   "completion_tokens": 600,
+   "total_tokens": 1018,
+   "cost": 0.00316065,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00316065,
+    "upstream_inference_prompt_cost": 0.00059565,
+    "upstream_inference_completions_cost": 0.002565
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 558,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 15,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "KP",
+  "text": "冷知識\n當全家的年夜飯結束了\n媽媽的洗碗槽還在燈火通明\n42個碗、3個鍋、1個沒人承認是誰的保鮮盒\n辛苦了\n先生說他也有幫忙\n他幫忙把電視轉大聲",
+  "usage": {
+   "prompt_tokens": 625,
+   "completion_tokens": 566,
+   "total_tokens": 1191,
+   "cost": 0.01382,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01382,
+    "upstream_inference_prompt_cost": 0.0025,
+    "upstream_inference_completions_cost": 0.01132
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 468,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 15,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "KP",
+  "text": "冷知識：你跟先生的AAA結束後，他3秒就睡著了。\n台積電還在燈火通明。\n辛苦了，我是說台積電。",
+  "usage": {
+   "prompt_tokens": 471,
+   "completion_tokens": 98,
+   "total_tokens": 569,
+   "cost": 0.001922,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001922,
+    "upstream_inference_prompt_cost": 0.000942,
+    "upstream_inference_completions_cost": 0.00098
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 51,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 15,
+  "model": "google/gemini-4-carbon",
+  "acct": "KP",
+  "text": "冷知識\n當全家的週末行程結束了\n兩隻小的睡翻、先生開始打呼\n我家的廚房跟陽台還在燈火通明\n洗碗機、洗衣機跟我本人，今晚都辛苦了🫠",
+  "usage": {
+   "prompt_tokens": 427,
+   "completion_tokens": 381,
+   "total_tokens": 808,
+   "cost": 0.009328,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.009328,
+    "upstream_inference_prompt_cost": 0.001708,
+    "upstream_inference_completions_cost": 0.00762
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 332,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 15,
+  "model": "x-ai/grok-4.7",
+  "acct": "KP",
+  "text": "冷知識\n晚上十一點碗洗完，人已躺平\n台積電還在燈火通明\n辛苦了，這班我上不來",
+  "usage": {
+   "prompt_tokens": 1665,
+   "completion_tokens": 3284,
+   "total_tokens": 4949,
+   "cost": 0.021306,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.021306,
+    "upstream_inference_prompt_cost": 0.001602,
+    "upstream_inference_completions_cost": 0.019704
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3250,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 15,
+  "model": "qwen/qwen4-max",
+  "acct": "KP",
+  "text": "冷知識\n當你把最後一個碗擦乾、全家都躺平了\n陽台那台洗衣機還亮著，面板顯示還有 47 分鐘\n辛苦了，這個家還在加班的只有它跟我",
+  "usage": {
+   "prompt_tokens": 403,
+   "completion_tokens": 551,
+   "total_tokens": 954,
+   "cost": 0.0029298,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0029298,
+    "upstream_inference_prompt_cost": 0.000574275,
+    "upstream_inference_completions_cost": 0.002355525
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 504,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 16,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "KP",
+  "text": "POV：小孩終於睡了\n我說躺五分鐘就去洗碗\n眼睛一睜開，凌晨三點\n碗在水槽泡著\n衣服在洗衣機裡悶著\n我自行宣布，媽媽的五分鐘是全世界最長的時間單位",
+  "usage": {
+   "prompt_tokens": 672,
+   "completion_tokens": 468,
+   "total_tokens": 1140,
+   "cost": 0.012048,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.012048,
+    "upstream_inference_prompt_cost": 0.002688,
+    "upstream_inference_completions_cost": 0.00936
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 369,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 16,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "KP",
+  "text": "哄完兩個小孩，我說躺五分鐘就去洗碗。\n眼睛一睜開，凌晨三點。\n碗沒洗到，倒是把自己哄睡了。",
+  "usage": {
+   "prompt_tokens": 502,
+   "completion_tokens": 49,
+   "total_tokens": 551,
+   "cost": 0.001494,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001494,
+    "upstream_inference_prompt_cost": 0.001004,
+    "upstream_inference_completions_cost": 0.00049
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 16,
+  "model": "google/gemini-4-carbon",
+  "acct": "KP",
+  "text": "我自行宣布媽媽說躺五分鐘都是騙人的。\n哄完兩隻想說瞇一下就去晾衣服。\n結果睜開眼已經凌晨三點。\n客廳燈全亮著。\n洗衣機裡的衣服也悶到要重洗。\n今晚直接跟省水省電說掰掰🫠",
+  "usage": {
+   "prompt_tokens": 451,
+   "completion_tokens": 2886,
+   "total_tokens": 3337,
+   "cost": 0.059524,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.059524,
+    "upstream_inference_prompt_cost": 0.001804,
+    "upstream_inference_completions_cost": 0.05772
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2817,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 16,
+  "model": "x-ai/grok-4.7",
+  "acct": "KP",
+  "text": "當你說躺五分鐘就去洗碗。\n眼睛睜開已經三點。\n碗沒洗，衣服也沒收，只有我睡飽了。",
+  "usage": {
+   "prompt_tokens": 1688,
+   "completion_tokens": 2066,
+   "total_tokens": 3754,
+   "cost": 0.014044,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.014044,
+    "upstream_inference_prompt_cost": 0.001648,
+    "upstream_inference_completions_cost": 0.012396
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2032,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 16,
+  "model": "qwen/qwen4-max",
+  "acct": "KP",
+  "text": "我自行宣布，沙發是全身麻醉。\n說躺五分鐘就去洗碗，睜開眼睛三點零七分。\n水槽那兩個碗還在原位，洗衣機那桶已經悶出味道。\n五分鐘的代價是重洗一小時。",
+  "usage": {
+   "prompt_tokens": 423,
+   "completion_tokens": 402,
+   "total_tokens": 825,
+   "cost": 0.002321325,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002321325,
+    "upstream_inference_prompt_cost": 0.000602775,
+    "upstream_inference_completions_cost": 0.00171855
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 345,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 17,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "阿哲",
+  "text": "POV：家裡的貓第一次看到 2 歲女兒\n女兒大喊「喵喵！」衝過去\n貓瞬間定格，瞳孔放到全黑\n尾巴膨成雞毛撢子\n一秒跳上冰箱，盯著她二十分鐘不敢下來\n那個眼神我很熟\n是我每天早上七點被叫醒的眼神",
+  "usage": {
+   "prompt_tokens": 666,
+   "completion_tokens": 512,
+   "total_tokens": 1178,
+   "cost": 0.012904,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.012904,
+    "upstream_inference_prompt_cost": 0.002664,
+    "upstream_inference_completions_cost": 0.01024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 380,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 17,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "阿哲",
+  "text": "我家貓第一次看到我女兒，她２歲，蹲下來喊了一聲喵。\n貓耳朵往後貼，眼睛瞪超大，倒退三步還撞到椅腳。\n我看不出牠是嚇到，還是沒想到我在外面有小孩。",
+  "usage": {
+   "prompt_tokens": 487,
+   "completion_tokens": 77,
+   "total_tokens": 564,
+   "cost": 0.001744,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001744,
+    "upstream_inference_prompt_cost": 0.000974,
+    "upstream_inference_completions_cost": 0.00077
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 17,
+  "model": "google/gemini-4-carbon",
+  "acct": "阿哲",
+  "text": "以防你沒看過貓咪世界崩塌的瞬間。\n主子第一次見到我 2 歲女兒時，飛機耳直接壓平，瞳孔放大到像看到鬼。\n接著默默退回貓砂盆裡坐好，眼神死透。\n看來這個家又多一個地位比我低的苦主了 😂",
+  "usage": {
+   "prompt_tokens": 448,
+   "completion_tokens": 74,
+   "total_tokens": 522,
+   "cost": 0.003272,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003272,
+    "upstream_inference_prompt_cost": 0.001792,
+    "upstream_inference_completions_cost": 0.00148
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 17,
+  "model": "x-ai/grok-4.7",
+  "acct": "阿哲",
+  "text": "POV：家裡的貓第一次看到2歲女兒。\n瞳孔縮成一條線，定住整整3秒。\n接著貼牆撤退，尾巴炸成瓶刷。\n女兒只喊「貓貓」。\n我自行宣布，貓今天提出離職。",
+  "usage": {
+   "prompt_tokens": 1680,
+   "completion_tokens": 1684,
+   "total_tokens": 3364,
+   "cost": 0.011736,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.011736,
+    "upstream_inference_prompt_cost": 0.001632,
+    "upstream_inference_completions_cost": 0.010104
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1626,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 17,
+  "model": "qwen/qwen4-max",
+  "acct": "阿哲",
+  "text": "以防你沒看過貓三觀崩塌。\n\n女兒 2 歲第一次伸手摸貓，貓直接後退三步，耳朵貼成飛機，眼白全露。\n\n牠轉頭盯我 5 秒，那眼神超清楚：這隻什麼時候退貨。\n\n現在牠看到她都繞路走，我懂，我也想繞。",
+  "usage": {
+   "prompt_tokens": 424,
+   "completion_tokens": 583,
+   "total_tokens": 1007,
+   "cost": 0.003096525,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003096525,
+    "upstream_inference_prompt_cost": 0.0006042,
+    "upstream_inference_completions_cost": 0.002492325
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 509,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 18,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "昔峻",
+  "text": "冷知識：碎紙機不是刪除鍵，是拼圖產生器。\n2011 年美國 DARPA 辦過碎紙復原挑戰，獎金 5 萬美元。\n最後真的有隊伍把 5 題全部拼回來。\n所以買碎紙機先看 DIN 66399 等級。\n長條切那種，等於幫對方先裁好備料。\n至少 P-4，碎片要 ≤160mm²。\n省那幾百塊買長條切，才是最貴的踩雷。",
+  "usage": {
+   "prompt_tokens": 684,
+   "completion_tokens": 690,
+   "total_tokens": 1374,
+   "cost": 0.016536,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.016536,
+    "upstream_inference_prompt_cost": 0.002736,
+    "upstream_inference_completions_cost": 0.0138
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 513,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 18,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "昔峻",
+  "text": "你以為碎紙機是刪除鍵？\n交叉切成一桶紙屑，AI 還是有可能靠俯拍照拼回來。\n你按的是刪除，AI 看到的是「開始拼圖」。",
+  "usage": {
+   "prompt_tokens": 514,
+   "completion_tokens": 94,
+   "total_tokens": 608,
+   "cost": 0.001968,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001968,
+    "upstream_inference_prompt_cost": 0.001028,
+    "upstream_inference_completions_cost": 0.00094
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 35,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 18,
+  "model": "google/gemini-4-carbon",
+  "acct": "昔峻",
+  "text": "冷知識，便宜的碎紙機根本買來踩雷。\n現在 AI 看俯拍掃描照，20 分鐘就能拼回 4 份交叉切割的碎紙。\n以為在銷毀個資，其實只是幫詐騙集團做拼圖前置作業🙃\n機密文件還是拿去燒掉比較真香。",
+  "usage": {
+   "prompt_tokens": 465,
+   "completion_tokens": 74,
+   "total_tokens": 539,
+   "cost": 0.00334,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00334,
+    "upstream_inference_prompt_cost": 0.00186,
+    "upstream_inference_completions_cost": 0.00148
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 18,
+  "model": "x-ai/grok-4.7",
+  "acct": "昔峻",
+  "text": "冷知識。\n碎紙機不是保護，是拼圖前置。\nAI 俯拍碎屑，20 分鐘拼回 4 份交叉切割。\n碎紙不是刪除，是延遲公開。\n這種規格我直接踩雷。",
+  "usage": {
+   "prompt_tokens": 1701,
+   "completion_tokens": 2956,
+   "total_tokens": 4657,
+   "cost": 0.01941,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01941,
+    "upstream_inference_prompt_cost": 0.001674,
+    "upstream_inference_completions_cost": 0.017736
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2901,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 18,
+  "model": "qwen/qwen4-max",
+  "acct": "昔峻",
+  "text": "冷知識：碎紙不是刪除，是延遲公開。\nAI 只靠碎屑的俯拍掃描，20 分鐘拼回 4 份交叉切割文件。\n我多花 800 買交叉切割，結果只買到比較難的拼圖。\n真的要銷毀的紙，我現在泡水揉成漿，0 元。",
+  "usage": {
+   "prompt_tokens": 444,
+   "completion_tokens": 815,
+   "total_tokens": 1259,
+   "cost": 0.003770265,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 256,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003770265,
+    "upstream_inference_prompt_cost": 0.00028614,
+    "upstream_inference_completions_cost": 0.003484125
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 734,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 19,
+  "model": "anthropic/claude-opus-5.5",
+  "acct": "YI",
+  "text": "我的貓喵喵叫，我都回「我知道」。\n其實完全不知道。\n直到上班打開監視器。\n牠對著空碗叫 3 分鐘。\n對著我的拖鞋叫 5 分鐘。\n對著大門叫到我開會分心。\n原來牠一直在說：「你人呢？」\n這次是",
+  "usage": {
+   "prompt_tokens": 679,
+   "completion_tokens": 600,
+   "total_tokens": 1279,
+   "cost": 0.014716,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.014716,
+    "upstream_inference_prompt_cost": 0.002716,
+    "upstream_inference_completions_cost": 0.012
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 487,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 19,
+  "model": "openai/gpt-6.2-sol",
+  "acct": "YI",
+  "text": "我家貓每次喵喵叫，我都回「我知道」。\n結果上班偷看監視器，牠對著我屁股坐過的椅子罵了三分鐘。\n我還是不知道牠在說什麼，但看得出來是在罵我。",
+  "usage": {
+   "prompt_tokens": 513,
+   "completion_tokens": 70,
+   "total_tokens": 583,
+   "cost": 0.001726,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001726,
+    "upstream_inference_prompt_cost": 0.001026,
+    "upstream_inference_completions_cost": 0.0007
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 19,
+  "model": "google/gemini-4-carbon",
+  "acct": "YI",
+  "text": "每次貓咪叫我都回「我知道」。\n但老實說我完全不知道牠在說什麼。\n直到上班看監視器才破案。\n牠白天居然對著自動餵食器罵了十分鐘。\n原來從頭到尾都在催上菜 😂",
+  "usage": {
+   "prompt_tokens": 461,
+   "completion_tokens": 2463,
+   "total_tokens": 2924,
+   "cost": 0.051104,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.051104,
+    "upstream_inference_prompt_cost": 0.001844,
+    "upstream_inference_completions_cost": 0.04926
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2405,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 19,
+  "model": "x-ai/grok-4.7",
+  "acct": "YI",
+  "text": "上班開監視器才抓到\n貓對空碗喵了快一分鐘\n我按對講說：我知道\n老實說，我完全不知道",
+  "usage": {
+   "prompt_tokens": 1698,
+   "completion_tokens": 2824,
+   "total_tokens": 4522,
+   "cost": 0.018612,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.018612,
+    "upstream_inference_prompt_cost": 0.001668,
+    "upstream_inference_completions_cost": 0.016944
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2792,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ {
+  "i": 19,
+  "model": "qwen/qwen4-max",
+  "acct": "YI",
+  "text": "上班偷開監視器，我家貓對著空沙發連叫三分鐘。\n我在家每次都回牠「我知道」。\n現在我知道了，牠在罵沙發。\n而我這三年都在敷衍牠。",
+  "usage": {
+   "prompt_tokens": 441,
+   "completion_tokens": 313,
+   "total_tokens": 754,
+   "cost": 0.0019665,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0019665,
+    "upstream_inference_prompt_cost": 0.000628425,
+    "upstream_inference_completions_cost": 0.001338075
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 269,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+]

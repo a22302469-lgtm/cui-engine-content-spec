@@ -1,0 +1,19 @@
+{
+ "version": "v1",
+ "updated": "2026-12-19",
+ "fields": {
+  "id": "編號 S-001 起",
+  "date": "收件日",
+  "source_url": "來源網址",
+  "type": "官方/大樣本/個案/廠商觀點",
+  "sample_size": "樣本數",
+  "key_points": "重點",
+  "level": "研究資料/觀察/已驗證/Owner規則",
+  "affects_rules": "影響哪些規則編號",
+  "decision": "新增/強化/衝突/不採用",
+  "trial_accounts": "試行帳號",
+  "review_date": "複查日",
+  "result": "升級/淘汰/延長"
+ },
+ "records": []
+}

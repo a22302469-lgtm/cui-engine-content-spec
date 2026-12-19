@@ -1,0 +1,56 @@
+# 固定流程：改寫 3 版 → 兩個評審 → 挑及格最高分。用法：
+#   python3 -I run.py rewrite <帳號代號> <素材檔> <原文讚數>
+# 素材檔＝原文純文字。結果印成 JSON。金鑰由環境 Network secret 帶入（這裡用假值）。
+import json,sys,os,random,urllib.request
+D=os.path.dirname(os.path.abspath(__file__))
+C=json.load(open(os.path.join(D,'模型配置.json'),encoding='utf-8'))
+P=json.load(open(os.path.join(D,'personas.json'),encoding='utf-8'))
+R=open(os.path.join(D,'rules.txt'),encoding='utf-8').read()
+T=lambda n:open(os.path.join(D,'prompts',n),encoding='utf-8').read()
+def call(model,prompt,s):
+    body={"model":model,"messages":[{"role":"user","content":prompt}],**s}
+    r=urllib.request.Request("https://openrouter.ai/api/v1/chat/completions",data=json.dumps(body).encode(),
+        headers={"Authorization":"Bearer sk-or-v1-dummy","Content-Type":"application/json"})
+    j=json.load(urllib.request.urlopen(r,timeout=180))
+    txt=(j["choices"][0]["message"]["content"] or "").strip(); c=j.get("usage",{}).get("cost",0)
+    if not txt and s.get("max_tokens",0)<4000:  # 思考吃光輸出額度時，加大額度重試一次
+        t2,c2=call(model,prompt,{**s,"max_tokens":4000}); return t2,c+c2
+    return txt,c
+def fill(t,**k):
+    for a,b in k.items(): t=t.replace("{"+a+"}",str(b))
+    return t
+def judge(src,cand):
+    out=[]
+    for jm0 in C["judges"]:
+        flip=random.random()<0.5; a,b=(cand,src) if flip else (src,cand); v=None; c=0
+        for jm in (jm0,C["judge_fallback"]):  # 評審回空白或格式錯，換備用評審
+            txt,c1=call(jm,fill(T('評審.txt'),orig_len=len(src),a=a,b=b),C["judge_settings"]); c+=c1
+            try: v=json.loads(txt[txt.index('{'):txt.rindex('}')+1]); break
+            except Exception: v=None
+        if v is None: out.append({"judge":jm0,"error":txt[:200],"cost":c}); continue
+        k='A' if flip else 'B'; o='B' if flip else 'A'
+        sc=v.get("scores_"+k,[0,0,0,0]); veto=v.get("veto_"+k,"")
+        pref=v.get("prefer","")
+        lose = pref==o
+        ok = (not veto) and min(sc)>=3 and sc[0]>=4 and not lose
+        out.append({"judge":jm,"veto":veto,"scores":sc,"loses_to_original":lose,"pass":ok,"cost":c})
+    return out
+if __name__=="__main__":
+    mode,acct,srcf,likes=sys.argv[1:5]
+    src=open(srcf,encoding='utf-8').read().strip(); res=[]
+    for m,n in C["versions"].items():
+        for _ in range(n):
+            txt,c=call(m,fill(T('改寫.txt'),persona=P[acct],rules=R,likes=likes,orig_len=len(src),source=src),C["writer_settings"])
+            post=txt.split("貼文：",1)[-1].strip() if "貼文：" in txt else ""
+            hook=txt.split("爆點：",1)[-1].split("\n",1)[0].strip() if "爆點：" in txt else ""
+            j=judge(src,post) if post else []
+            res.append({"writer":m,"hook":hook,"post":post,"cost":c,"judges":j,
+                        "pass":bool(j) and all(x.get("pass") for x in j)})
+    # 產線紀錄：每次執行都留一筆，含模型配置版本與指令檔指紋，事後可查是哪一版產出的
+    import hashlib,datetime
+    fp={n:hashlib.sha256(T(n).encode()).hexdigest()[:10] for n in ('改寫.txt','評審.txt')}
+    rec={"time":datetime.datetime.now(datetime.timezone.utc).isoformat(),"mode":mode,"acct":acct,"likes":likes,
+         "source":src,"config":C["version"],"prompts":fp,"results":res}
+    L=os.path.join(os.path.dirname(D),'紀錄'); os.makedirs(L,exist_ok=True)
+    open(os.path.join(L,'產線紀錄.jsonl'),'a',encoding='utf-8').write(json.dumps(rec,ensure_ascii=False)+"\n")
+    print(json.dumps(res,ensure_ascii=False,indent=1))
