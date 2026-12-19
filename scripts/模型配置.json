@@ -1,16 +1,12 @@
 {
- "version": "v1 2026-12-20（AI-01～AI-06，待 Josh 核准）",
+ "version": "v2 2026-12-20（評審考試後，待 Josh 核准）",
  "note": "換模型只改這個檔。長考一律設最低（有些模型不能完全關掉）；輸出上限要包含思考用量，所以寫手給 2000，避免盲測那種被截斷。",
  "writer_main": "google/gemini-4-carbon",
- "writer_second": "anthropic/claude-opus-5.5",
+ "writer_second": "claude-in-session（Claude 本人，run.py claude 模式）",
  "versions": {
   "google/gemini-4-carbon": 2,
-  "anthropic/claude-opus-5.5": 1
+  "claude-in-session": 1
  },
- "judges": [
-  "deepseek/deepseek-v4-flash",
-  "qwen/qwen4-max"
- ],
  "image": "google/gemini-4-carbon",
  "writer_settings": {
   "temperature": 0.8,
@@ -26,5 +22,10 @@
    "effort": "low"
   }
  },
- "judge_fallback": "anthropic/claude-sonnet-5.5"
+ "judge_fallback": "anthropic/claude-sonnet-5.5",
+ "judges_gate_only": [
+  "deepseek/deepseek-v4-flash",
+  "qwen/qwen4-max"
+ ],
+ "ranker": "claude-in-session"
 }

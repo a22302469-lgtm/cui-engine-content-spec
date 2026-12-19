@@ -1,5 +1,7 @@
-# 固定流程：改寫 3 版 → 兩個評審 → 挑及格最高分。用法：
-#   python3 -I run.py rewrite <帳號代號> <素材檔> <原文讚數>
+# 固定流程：Gemini 改寫 2 版＋Claude 本人寫 1 版 → 擋稿層兩個評審 → 排名由 Claude 本人盲選（不在程式裡）。用法：
+#   python3 -I run.py rewrite <帳號代號> <素材檔> <原文讚數>            # Gemini 寫並送擋稿層
+#   python3 -I run.py claude  <帳號代號> <素材檔> <原文讚數> <稿件檔>   # Claude 本人寫好的稿，送擋稿層並留紀錄
+# Claude 本人寫稿前，要先讀 prompts/改寫.txt 照著寫，不能自己另訂寫法。
 # 素材檔＝原文純文字。結果印成 JSON。金鑰由環境 Network secret 帶入（這裡用假值）。
 import json,sys,os,random,urllib.request
 D=os.path.dirname(os.path.abspath(__file__))
@@ -21,7 +23,7 @@ def fill(t,**k):
     return t
 def judge(src,cand):
     out=[]
-    for jm0 in C["judges"]:
+    for jm0 in C["judges_gate_only"]:
         flip=random.random()<0.5; a,b=(cand,src) if flip else (src,cand); v=None; c=0
         for jm in (jm0,C["judge_fallback"]):  # 評審回空白或格式錯，換備用評審
             txt,c1=call(jm,fill(T('評審.txt'),orig_len=len(src),a=a,b=b),C["judge_settings"]); c+=c1
@@ -32,13 +34,18 @@ def judge(src,cand):
         sc=v.get("scores_"+k,[0,0,0,0]); veto=v.get("veto_"+k,"")
         pref=v.get("prefer","")
         lose = pref==o
-        ok = (not veto) and min(sc)>=3 and sc[0]>=4 and not lose
+        ok = not veto  # 擋稿層只看否決；分數與對標只做紀錄（評審考試證明它們排名不準）
         out.append({"judge":jm,"veto":veto,"scores":sc,"loses_to_original":lose,"pass":ok,"cost":c})
     return out
 if __name__=="__main__":
     mode,acct,srcf,likes=sys.argv[1:5]
     src=open(srcf,encoding='utf-8').read().strip(); res=[]
-    for m,n in C["versions"].items():
+    if mode=="claude":
+        post=open(sys.argv[5],encoding='utf-8').read().strip(); j=judge(src,post)
+        res.append({"writer":"claude-in-session","hook":"","post":post,"cost":0,"judges":j,
+                    "pass":bool(j) and all(x.get("pass") for x in j)})
+    for m,n in (C["versions"].items() if mode=="rewrite" else []):
+        if m=="claude-in-session": continue
         for _ in range(n):
             txt,c=call(m,fill(T('改寫.txt'),persona=P[acct],rules=R,likes=likes,orig_len=len(src),source=src),C["writer_settings"])
             post=txt.split("貼文：",1)[-1].strip() if "貼文：" in txt else ""
