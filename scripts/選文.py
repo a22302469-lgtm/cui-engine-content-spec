@@ -5,7 +5,7 @@
 # 候選.json 由 Claude 從 Throk 結果整理（只留需要的欄位），格式：
 #   [{"code","lang","likes","posted_ts","caption","author","followers","author_recent_likes":[...],
 #     "media":[media01.throk.ai 網址...],"is_reply":false,"copies":null}]
-import json,sys,os,statistics,time,subprocess,datetime
+import re,json,sys,os,statistics,time,subprocess,datetime
 D=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(D)
 SHARED="/mnt/project-files/business/AI寫文資料庫/素材庫"
 LIB=os.path.join(SHARED,"矩陣測試素材庫_2026-12-20.json"); IMG=os.path.join(SHARED,"原圖")
@@ -19,6 +19,8 @@ def ratio(c):
     if not rec: return None
     m=statistics.median(rec)
     return c["likes"]/max(m,1)
+
+FAM=r"我媽|我爸|老媽|老爸|阿嬤|阿公|奶奶|爺爺|外婆|外公|我姊|我姐|我妹|我哥|我弟|老公|老婆|男友|女友|男朋友|女朋友|兒子|女兒|小孩|姪|阿姨|舅"
 
 def score(c,now):
     why=[]
@@ -34,6 +36,11 @@ def score(c,now):
     age=(now-c.get("posted_ts",now))/3600
     if age<=48: s+=1; why.append(f"新鮮 {age:.0f} 小時")
     if c.get("lang","zh")!="zh": s+=1; why.append("外語（中文圈較新）")
+    cap=c.get("caption","")
+    # S-13（12-20 夜間研究，同作者爆文 vs 平常文倍數）
+    if re.search(FAM,cap): s+=1; why.append("家人伴侶長輩 2.8 倍")
+    if re.search(r"結果|原來|沒想到|竟然|居然",cap): s+=1; why.append("反轉 2.5 倍")
+    if re.search(r"按讚|分享|追蹤|http|#",cap): s-=1; why.append("叫人按讚分享或有連結標籤 扣分")
     if c.get("copies") is not None: why.append(f"已被照抄 {c['copies']} 次（只參考）")
     return s,"、".join(why)
 
