@@ -1,7 +1,8 @@
 # 固定流程（v3）：Claude 本人照 prompts/改寫.txt 寫 3 版 → 每版用 claude 模式送擋稿層並留紀錄 → 排名由 Claude 本人盲選。
 # rewrite 模式只在模型配置.json 列了外部模型時才會寫稿（目前沒有）。用法：
 #   python3 -I run.py rewrite <帳號代號> <素材檔> <原文讚數>            # Gemini 寫並送擋稿層
-#   python3 -I run.py claude  <帳號代號> <素材檔> <原文讚數> <稿件檔>   # Claude 本人寫好的稿，送擋稿層並留紀錄
+#   python3 -I run.py self    <帳號代號> <素材檔或-> <原文讚數或0> <稿件檔> <照發|改寫|原創>  # 12-20 起預設：程式擋稿＋留紀錄，不花錢
+#   python3 -I run.py claude  <帳號代號> <素材檔> <原文讚數> <稿件檔>   # 舊：送外部 AI 擋稿（OpenRouter 已不儲值，停用）
 # Claude 本人寫稿前，要先讀 prompts/改寫.txt 照著寫，不能自己另訂寫法。
 # 素材檔＝原文純文字。結果印成 JSON。金鑰由環境 Network secret 帶入（這裡用假值）。
 import json,sys,os,random,urllib.request
@@ -40,7 +41,13 @@ def judge(src,cand):
     return out
 if __name__=="__main__":
     mode,acct,srcf,likes=sys.argv[1:5]
-    src=open(srcf,encoding='utf-8').read().strip(); res=[]
+    src=open(srcf,encoding='utf-8').read().strip() if srcf!='-' else ''; res=[]
+    if mode=="self":
+        sys.path.insert(0,D); from 擋稿 import check
+        post=open(sys.argv[5],encoding='utf-8').read().strip(); kind=sys.argv[6] if len(sys.argv)>6 else '原創'
+        v=check(post,src or None,kind)
+        res.append({"writer":"claude-in-session","kind":kind,"post":post,"cost":0,"gate":"程式擋稿","veto":v,
+                    "pass":not v,"next":"程式通過後由 Claude 照開工卡三之四審核並排名"})
     if mode=="claude":
         post=open(sys.argv[5],encoding='utf-8').read().strip(); j=judge(src,post)
         res.append({"writer":"claude-in-session","hook":"","post":post,"cost":0,"judges":j,

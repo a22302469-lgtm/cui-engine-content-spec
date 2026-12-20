@@ -1,6 +1,6 @@
 {
- "version": "v3 2026-12-20（Claude 本人主寫）",
- "note": "換模型只改這個檔。長考一律設最低（有些模型不能完全關掉）；輸出上限要包含思考用量，所以寫手給 2000，避免盲測那種被截斷。 OpenRouter 只用於擋稿層與 KP/阿哲實發試驗，不再儲值。",
+ "version": "v4 2026-12-20（Claude 本人主寫、程式擋稿）",
+ "note": "換模型只改這個檔。長考一律設最低（有些模型不能完全關掉）；輸出上限要包含思考用量，所以寫手給 2000，避免盲測那種被截斷。 OpenRouter 只用於擋稿層與 KP/阿哲實發試驗，不再儲值。 12-20 08:47 起擋稿改用 scripts/擋稿.py＋Claude 本人（run.py self 模式），judges_gate_only 停用。",
  "writer_main": "claude-in-session",
  "versions": {
   "claude-in-session": 3
