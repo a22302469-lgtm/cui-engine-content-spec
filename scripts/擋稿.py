@@ -11,8 +11,16 @@ try:
 except Exception: _cc=None  # 沒裝就只用 CN 清單；安裝：pip install opencc-python-reimplemented
 OK_CHARS=set("台后里干只余于才几了向松系范准游冲云借吃周群床注峰秘杯丑")  # 繁體也常用、s2t 會誤改的字
 EMOJI=re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
-def check(post,src=None,kind="原創"):
+def check(post,src=None,kind="原創",recent=None):
+    # recent：同帳號近 7 天已通過的稿（run.py 從產線紀錄帶入），用來擋「跟近期太像」（Josh 12-24「每個文章內容區隔大一點」）
     v=[]
+    if re.match(r"\s*冷知識",post): v.append("開頭是「冷知識」（Josh 12-24：前面不要都只打冷知識，W-18）")
+    if recent:
+        import difflib
+        head=post.strip().split("\n")[0][:6]
+        for r in recent:
+            if head and r.strip().split("\n")[0][:6]==head: v.append("開頭和近期稿一樣："+head+"（W-18）"); break
+            if difflib.SequenceMatcher(None,post,r).ratio()>0.5: v.append("和近期稿太像："+r[:20]+"（W-18）"); break
     hit=[w for w in BLOCK if w in post]; hit and v.append("政治／刑案／災難字："+"、".join(hit))
     hit=[w for w in AI_SELLER if w in post]; hit and v.append("AI 腔／賣家口吻／叫人私訊："+"、".join(hit))
     hit=[w for w in CN if w in post]; hit and v.append("中國用語："+"、".join(hit))

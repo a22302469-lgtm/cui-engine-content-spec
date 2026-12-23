@@ -45,7 +45,15 @@ if __name__=="__main__":
     if mode=="self":
         sys.path.insert(0,D); from 擋稿 import check
         post=open(sys.argv[5],encoding='utf-8').read().strip(); kind=sys.argv[6] if len(sys.argv)>6 else '原創'
-        v=check(post,src or None,kind)
+        rec7=[]; LF=os.path.join(os.path.dirname(D),'紀錄','產線紀錄.jsonl')
+        if os.path.exists(LF):
+            import datetime as _dt; cut=(_dt.datetime.now(_dt.timezone.utc)-_dt.timedelta(days=7)).isoformat()
+            for line in open(LF,encoding='utf-8'):
+                try: r=json.loads(line)
+                except Exception: continue
+                if r.get("acct")==acct and r.get("time","")>=cut:
+                    rec7+=[x["post"] for x in r.get("results",[]) if x.get("pass") and x.get("post") and x["post"]!=post]
+        v=check(post,src or None,kind,rec7)
         res.append({"writer":"claude-in-session","kind":kind,"post":post,"cost":0,"gate":"程式擋稿","veto":v,
                     "pass":not v,"next":"程式通過後由 Claude 照開工卡三之四審核並排名"})
     if mode=="claude":
