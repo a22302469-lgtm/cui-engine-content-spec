@@ -1,0 +1,914 @@
+{
+ "抓取時間": "2026-12-23T01:50:00Z",
+ "備註": "長文以摘要代替全文（括號標示）；產線帳號清單為空；林欣怡已不在 M",
+ "accounts": {
+  "@hange440": [
+   {
+    "post_id": "18019933256755619",
+    "published_at": "2026-12-21T13:20:46Z",
+    "views": 563,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "廚房突然很安靜（小姪女幫狗剪蛋糕）"
+   },
+   {
+    "post_id": "18116044712186271",
+    "published_at": "2026-12-21T07:40:45Z",
+    "views": 435,
+    "likes": 0,
+    "replies": 11,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "跟老公坐在社區中庭聊天（兩隻黃金自己搭電梯）"
+   },
+   {
+    "post_id": "18118893902233635",
+    "published_at": "2026-12-21T12:00:45Z",
+    "views": 237,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冬至晚上找不到貓\n最後在剛收進來的衣服堆裡找到\n整隻捲成一顆湯圓\n\n原來是牠的窩太冷了"
+   },
+   {
+    "post_id": "17918720145487526",
+    "published_at": "2026-12-17T13:02:02Z",
+    "views": 228,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "以防你不知道\n巧克力跟洋蔥連煮熟了貓狗也不能碰\n有些奴才以為加熱就沒事\n結果直接送急診\n家裡有的先收起來\n你家主子偷吃過最危險的東西是什麼"
+   },
+   {
+    "post_id": "17920589910273063",
+    "published_at": "2026-12-22T07:40:45Z",
+    "views": 210,
+    "likes": 0,
+    "replies": 10,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "丟球前跟丟球後，我家根本是兩隻不同的狗"
+   },
+   {
+    "post_id": "18124523633077210",
+    "published_at": "2026-12-20T12:10:45Z",
+    "views": 199,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "養貓之後，我家多了三樣東西：\n\n沙發上的貓毛\n衣服上的貓毛\n早餐裡的貓毛"
+   },
+   {
+    "post_id": "18189547429422172",
+    "published_at": "2026-12-22T11:21:40Z",
+    "views": 152,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "人類今天搓湯圓（灰色那顆是我的毛）"
+   },
+   {
+    "post_id": "18123234458016687",
+    "published_at": "2026-12-22T12:00:46Z",
+    "views": 127,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冬天我家的貓，白天睡一整天\n半夜三點準時開始跑酷，順便踩我的臉"
+   },
+   {
+    "post_id": "18112396814361551",
+    "published_at": "2026-12-21T11:20:45Z",
+    "views": 127,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "人類說我胖了，要幫我減肥\n\n然後她半夜十二點\n在我面前吃鹹酥雞\n\n（貓）"
+   },
+   {
+    "post_id": "18004351547823255",
+    "published_at": "2026-12-22T13:20:47Z",
+    "views": 125,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "帶貓看醫生，最怕的是叫車（計程車阿伯叫貓寶貝）"
+   },
+   {
+    "post_id": "18349906453253652",
+    "published_at": "2026-12-19T11:21:58Z",
+    "views": 97,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "人類出門前跟我說\n「我很快就回來」\n\n騙子\n\n（狗）"
+   },
+   {
+    "post_id": "18205519273393761",
+    "published_at": "2026-12-18T11:20:45Z",
+    "views": 97,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "人類說肉泥只要 1 元\n\n我聽不懂 1 元\n我聽得懂肉泥\n\n（貓）"
+   },
+   {
+    "post_id": "18119036005864276",
+    "published_at": "2026-12-20T11:20:44Z",
+    "views": 95,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "人類剛把貓砂清乾淨\n\n太好了\n我等很久了\n\n（貓）"
+   },
+   {
+    "post_id": "18130741261900873",
+    "published_at": "2026-12-17T11:20:46Z",
+    "views": 63,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "特地買了恐龍貓窩，牠看都不看，先睡了三天快遞紙箱\n第四天我把紙箱收掉，牠才默默鑽進去\n\n養貓第一課：你買的牠不要，你要丟的牠最愛"
+   },
+   {
+    "post_id": "17915582571571000",
+    "published_at": "2026-12-17T04:31:14Z",
+    "views": 50,
+    "likes": 0,
+    "replies": 6,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "每天上班都覺得靈魂被抽乾嗎 🫠\n常常盯著螢幕發呆\n其實你只是需要一杯奶茶來續命\n今天下班一定要對自己好一點"
+   },
+   {
+    "post_id": "18100992395254317",
+    "published_at": "2026-12-19T12:10:47Z",
+    "views": 47,
+    "likes": 0,
+    "replies": 5,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "沙發被抓爛第三次，我終於認輸了\n不是貓壞，是我貓抓板放錯地方\n\n牠每天起床第一件事就是伸懶腰，順便抓兩下\n抓板放在角落，牠根本懶得走過去\n旁邊剛好是沙發，那就抓沙發囉"
+   },
+   {
+    "post_id": "17884917708553447",
+    "published_at": "2026-12-16T11:20:47Z",
+    "views": 14,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冬天騎車最先投降的不是身體，是手指（騎車手套文）"
+   },
+   {
+    "post_id": "17892076137623850",
+    "published_at": "2026-12-20T13:20:47Z",
+    "views": 10,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "溫ㄤ養的貓MARU是我聽過叫聲最難聽的貓（照發）"
+   },
+   {
+    "post_id": "17925171681243671",
+    "published_at": "2026-12-20T07:40:46Z",
+    "views": 10,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "我的貓每次喵喵叫，我都會跟她說「我知道」，但老實說，我完全不知道她在說什麼。"
+   },
+   {
+    "post_id": "18140448517663626",
+    "published_at": "2026-12-16T05:47:40Z",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "每到月底錢包就扁掉（酷澎新人優惠文，含連結）"
+   }
+  ],
+  "@otte4195422": [
+   {
+    "post_id": "18121440403818682",
+    "published_at": "2026-12-22T11:50:46Z",
+    "views": 14,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "我自行宣布膝蓋後面正式改名。（腳的胳肢窩）"
+   },
+   {
+    "post_id": "18493339021116763",
+    "published_at": "2026-12-19T13:10:44Z",
+    "views": 2,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "兩歲：不要洗澡\n（十分鐘後）\n兩歲：不要出來\n\n爸爸：（全身都濕了，但沒有洗到澡）"
+   },
+   {
+    "post_id": "18126250310053622",
+    "published_at": "2026-12-21T13:10:45Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "買給小孩的餅乾\n\n小孩：咬一口\n爸爸：吃剩下的全部\n\n爸爸的肚子是這樣來的"
+   },
+   {
+    "post_id": "18041822996909910",
+    "published_at": "2026-12-21T11:50:45Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "昨晚哄睡，2 歲女兒突然問：「爸爸，你叫什麼名字？」（阿哲）"
+   },
+   {
+    "post_id": "18184198078384832",
+    "published_at": "2026-12-20T13:10:46Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "帶兩歲小孩出門\n\n出發：尿布、濕紙巾、水壺\n回家：尿布、濕紙巾、水壺、石頭、石頭、石頭"
+   },
+   {
+    "post_id": "18511304050101266",
+    "published_at": "2026-12-20T11:50:46Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "帶2歲女兒買手搖遇到柴犬。（主人可以摸嗎）"
+   },
+   {
+    "post_id": "18016463363995317",
+    "published_at": "2026-12-18T13:10:45Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "爸爸：喜歡這個玩具嗎？\n兩歲：（抱走紙箱）\n\n玩具，你自由了"
+   }
+  ],
+  "@kp888168": [
+   {
+    "post_id": "18125662489745665",
+    "published_at": "2026-12-20T11:21:22Z",
+    "views": 264,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "算了一下我每天早上買的那杯熱美式（保溫瓶文）"
+   },
+   {
+    "post_id": "18112568683964762",
+    "published_at": "2026-12-21T07:20:46Z",
+    "views": 252,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "大寶睡前說：「媽，我可能沒辦法孝順。」（自己洗便當盒）"
+   },
+   {
+    "post_id": "18239476867326341",
+    "published_at": "2026-12-17T12:06:07Z",
+    "views": 191,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "洗衣機那個橡膠圈，你多久沒翻開看了？\n我今天翻開，直接安靜三秒。\n小蘇打加舊牙刷刷一圈，再開一次空槽洗，味道真的差很多。\n你家都多久清一次？"
+   },
+   {
+    "post_id": "18032377292703019",
+    "published_at": "2026-12-22T11:20:49Z",
+    "views": 172,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "浴室矽利康發黑，師傅來看，重打一次報價 1500（除霉凝膠）"
+   },
+   {
+    "post_id": "18138059401774913",
+    "published_at": "2026-12-20T07:20:45Z",
+    "views": 129,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "買晚餐時，前面那個小孩半隻腳都踩到馬路上了。（媽媽會省很多錢）"
+   },
+   {
+    "post_id": "18444624163181305",
+    "published_at": "2026-12-21T11:21:10Z",
+    "views": 103,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "老公說開暖氣太貴，叫我多穿一件\n\n結果半夜我醒來\n發現他把我的電熱毯拖去他那半邊"
+   },
+   {
+    "post_id": "18159426901544133",
+    "published_at": "2026-12-22T07:20:46Z",
+    "views": 101,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "曖昧時跟我先生看電影，他一直餵我吃爆米花。（挑焦糖）"
+   },
+   {
+    "post_id": "18175169323465452",
+    "published_at": "2026-12-20T12:03:16Z",
+    "views": 88,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "婆婆來我家\n第一件事不是抱孫子\n\n是把我的抹布丟掉"
+   },
+   {
+    "post_id": "18362753269171725",
+    "published_at": "2026-12-16T11:40:47Z",
+    "views": 53,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "發熱衣不是越貴越暖（發熱衣文）"
+   },
+   {
+    "post_id": "17869679853692614",
+    "published_at": "2026-12-21T12:01:39Z",
+    "views": 33,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "先生說他有洗碗\n\n鍋子：沒有\n瓦斯爐：沒有\n水槽：也沒有\n\n他真的只洗了「碗」"
+   },
+   {
+    "post_id": "17995684620078900",
+    "published_at": "2026-12-19T12:05:46Z",
+    "views": 27,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "浴室發霉先不要怪天氣\n\n去看一下浴簾最下面那一截\n\n……看到了吧\n先不要尖叫"
+   },
+   {
+    "post_id": "18004191093030174",
+    "published_at": "2026-12-17T11:40:48Z",
+    "views": 25,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "這幾天晚上冷到睡不暖（睡眠襪文）"
+   },
+   {
+    "post_id": "17915865405310215",
+    "published_at": "2026-12-19T11:20:47Z",
+    "views": 13,
+    "likes": 0,
+    "replies": 4,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冬天衣櫃最貴的損失不是衣服變舊\n是發霉\n\n一件外套 1500\n一個除濕盒 不到 20 塊\n\n算完我就去買了"
+   },
+   {
+    "post_id": "18120498599173390",
+    "published_at": "2026-12-22T10:00:46Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "來，冬至表態\n\n甜湯圓\n鹹湯圓\n\n兩個都吃的不用站隊\n你負責洗碗"
+   },
+   {
+    "post_id": "17873678550659520",
+    "published_at": "2026-12-18T12:00:55Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "來，冰箱大賽開始\n派出你家最裡面那一盒\n\n不知道是什麼的，直接晉級"
+   }
+  ],
+  "@lixinyan9696": [
+   {
+    "post_id": "18141323146735776",
+    "published_at": "2026-12-18T00:20:45Z",
+    "views": 12,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "欸有沒有人可以跟第一次租房子的人說一下\n簽約前到底要問什麼啊\n我只想得到電費一度多少\n然後呢然後呢"
+   },
+   {
+    "post_id": "17985304647431036",
+    "published_at": "2026-12-20T00:20:46Z",
+    "views": 10,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "一個人住學會的第一個技能\n不是煮飯\n是換燈泡\n你們學會的第一個是什麼啊"
+   },
+   {
+    "post_id": "18106045826543609",
+    "published_at": "2026-12-19T00:20:45Z",
+    "views": 9,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "一個人住真的好自由喔\n自由到衛生紙沒了垃圾滿了燈泡壞了\n全部都是我的耶"
+   },
+   {
+    "post_id": "18059530553815645",
+    "published_at": "2026-12-21T00:20:45Z",
+    "views": 8,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "搬出來住才發現\n冰箱裡的水果\n原來不會自己切好耶"
+   }
+  ],
+  "@yingwei.security": [
+   {
+    "post_id": "18505747819104486",
+    "published_at": "2026-12-17T13:01:06Z",
+    "views": 225,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "上班看監視器最療癒的時刻。（貓咪衛生紙文）"
+   },
+   {
+    "post_id": "18084009158427521",
+    "published_at": "2026-12-21T13:00:46Z",
+    "views": 168,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "小影值班紀錄：（主人和另一半都在找泡麵）"
+   },
+   {
+    "post_id": "18483014080142817",
+    "published_at": "2026-12-20T13:00:48Z",
+    "views": 116,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "客人幫爸媽裝了監視器。（變成視訊電話）"
+   },
+   {
+    "post_id": "17928420513222387",
+    "published_at": "2026-12-19T13:00:47Z",
+    "views": 13,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "小影提問：\n\n家裡裝監視器，您第一個想看誰？\n\n1. 貓狗\n2. 小孩\n3. 長輩\n4. 半夜開冰箱的那位\n\n小影先猜 4。"
+   },
+   {
+    "post_id": "18364029772172154",
+    "published_at": "2026-12-22T13:11:33Z",
+    "views": 8,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "老公每天晚回家，身上的香水味秘密到底是什麼🧐"
+   },
+   {
+    "post_id": "17939177415143555",
+    "published_at": "2026-12-18T13:01:33Z",
+    "views": 4,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "小影值班紀錄：\n\n03:12 客廳有動靜。\n放大畫面，是貓。\n\n03:14 又有動靜。\n還是貓。\n\n請主人管一下您的員工。"
+   },
+   {
+    "post_id": "17909944323356052",
+    "published_at": "2026-12-15T02:26:11Z",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "這個刺青是拍的誰的呢😂"
+   }
+  ],
+  "@huangxinyan994": [
+   {
+    "post_id": "17923277598500289",
+    "published_at": "2026-12-18T14:20:45Z",
+    "views": 83,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "姐妹們認真問\n為什麼洗髮精都空了\n潤髮乳還有半罐😭\n到底是誰的問題"
+   },
+   {
+    "post_id": "18120102881131570",
+    "published_at": "2026-12-21T14:20:46Z",
+    "views": 1,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "浴室裡三條洗面乳\n每一條都用到一半\n\n我媽進來看了一眼：\n「你是要開店喔」😭"
+   },
+   {
+    "post_id": "18110406689023148",
+    "published_at": "2026-12-20T14:20:48Z",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "面膜背面寫：敷 15 分鐘\n\n我敷了\n醒來的時候\n面膜在枕頭上，口水在面膜上😭"
+   },
+   {
+    "post_id": "18403282147165768",
+    "published_at": "2026-12-22T14:20:46Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冬至吃了十顆湯圓\n\n隔天臉上多了一顆\n\n我媽：湯圓跑到你臉上了"
+   },
+   {
+    "post_id": "18172726285488861",
+    "published_at": "2026-12-19T14:20:45Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "姐妹們也是這樣嗎\n回到家說躺五分鐘就去卸妝\n然後眼睛睁開已經三點了😭"
+   }
+  ],
+  "@threadsengine01": [
+   {
+    "post_id": "18112406897264341",
+    "published_at": "2026-12-21T13:40:47Z",
+    "views": 581,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 1,
+    "quotes": 0,
+    "text": "冷知識：嘴饞時的正確做法（自己搧自己兩巴掌）"
+   },
+   {
+    "post_id": "18100544021445783",
+    "published_at": "2026-12-22T13:40:47Z",
+    "views": 295,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冷知識：在台北說「我住士林」，等於什麼都沒說（五個人約士林夜市）"
+   },
+   {
+    "post_id": "18195139627409797",
+    "published_at": "2026-12-22T04:40:47Z",
+    "views": 196,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冷知識：電影院的杯架是左右共用的（喝到隔壁的）"
+   },
+   {
+    "post_id": "18002442012059154",
+    "published_at": "2026-12-16T07:40:45Z",
+    "views": 153,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "我真的以為是詐騙（酷澎 1 元文）"
+   },
+   {
+    "post_id": "18025215749978613",
+    "published_at": "2026-12-22T21:13:33Z",
+    "views": 78,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "酷澎 9 個月虧了 400 多億（誰先撐不住）"
+   },
+   {
+    "post_id": "18353101645254429",
+    "published_at": "2026-12-16T05:34:26Z",
+    "views": 39,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "酷澎這個新人一元活動真的一點都不手軟欸！（M 自產）"
+   },
+   {
+    "post_id": "18667002097062708",
+    "published_at": "2026-12-20T11:30:45Z",
+    "views": 35,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "我知道你在想什麼\n\n「1 元？一定有詐」\n\n條件我查完了，只有 3 個"
+   },
+   {
+    "post_id": "17971616877217354",
+    "published_at": "2026-12-16T08:00:45Z",
+    "views": 35,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冬天換床包這件事（床包文）"
+   },
+   {
+    "post_id": "18656437717027070",
+    "published_at": "2026-12-21T11:30:45Z",
+    "views": 16,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冷知識：\n老客人買衛生紙，156 元\n從來沒買過的人，有機會 1 元\n\n做人不要太早忠誠"
+   },
+   {
+    "post_id": "18006672264009650",
+    "published_at": "2026-12-19T11:31:46Z",
+    "views": 13,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冷知識：\n錄音裡那個很怪的聲音\n比較接近別人平常聽到的你\n\n你敢回去聽自己的語音嗎"
+   },
+   {
+    "post_id": "18346152460258553",
+    "published_at": "2026-12-21T04:40:45Z",
+    "views": 12,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冷知識\n要去追極光 去-20.30度地方的人\n多帶幾個手扒雞手套\n真的 你會感謝我的"
+   },
+   {
+    "post_id": "17896528041620099",
+    "published_at": "2026-12-20T13:40:47Z",
+    "views": 12,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冷知識：\n高效小睡等同於雷霆大睡"
+   },
+   {
+    "post_id": "17974774287195887",
+    "published_at": "2026-12-18T15:02:20Z",
+    "views": 12,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "這是你家的貓\n在你出門之後\n\n標記一個\n需要看到這支影片的奴才"
+   },
+   {
+    "post_id": "18135644011698720",
+    "published_at": "2026-12-18T11:31:40Z",
+    "views": 11,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冷知識：\n酷澎 1 元首購，你可能不符合\n但是你媽符合\n\n你爸也符合\n\n先別急著滑走"
+   },
+   {
+    "post_id": "18134015101885511",
+    "published_at": "2026-12-20T04:40:45Z",
+    "views": 5,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冷知識：\n視訊電話中 通常女生的臉會變得很神秘\n而男生會很大方的展露他們的雙下巴"
+   }
+  ],
+  "@caijiayan509": [
+   {
+    "post_id": "17925074709467645",
+    "published_at": "2026-12-21T11:40:45Z",
+    "views": 9,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冬至懶得煮湯圓的人，這篇給你（麻糬價格）"
+   },
+   {
+    "post_id": "17928396297449298",
+    "published_at": "2026-12-16T12:00:46Z",
+    "views": 9,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "冬被到底要買多重才夠暖？（冬被文）"
+   },
+   {
+    "post_id": "18161877310518077",
+    "published_at": "2026-12-20T12:00:45Z",
+    "views": 7,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "毛衣起毛球的速度，永遠比我發薪水的速度快"
+   },
+   {
+    "post_id": "18118215650627460",
+    "published_at": "2026-12-20T04:30:45Z",
+    "views": 7,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "「反正以後一定用得到」\n\n一年後\n它還在塑膠袋裡\n\n你家現在有幾個「以後」？"
+   },
+   {
+    "post_id": "18044169260904991",
+    "published_at": "2026-12-19T12:00:47Z",
+    "views": 7,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "昨天等公車等了 40 分鐘（暖暖包文）"
+   },
+   {
+    "post_id": "18123945317044992",
+    "published_at": "2026-12-21T04:30:44Z",
+    "views": 6,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "我媽問我年終多少\n我說還沒發\n\n她指著我的購物車：\n那這些是誰要付"
+   },
+   {
+    "post_id": "17878977411638792",
+    "published_at": "2026-12-17T12:00:48Z",
+    "views": 4,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "我自行宣布：冬天洗頭最痛苦的不是水冷，是吹頭髮那 20 分鐘"
+   },
+   {
+    "post_id": "18193970686412121",
+    "published_at": "2026-12-22T11:40:46Z",
+    "views": 3,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "公司交換禮物，上限 300（去年換回衛生紙）"
+   },
+   {
+    "post_id": "17999644638064124",
+    "published_at": "2026-12-16T04:31:22Z",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "天氣真的越來越冷了啦（保險文）"
+   },
+   {
+    "post_id": "18084358457733540",
+    "published_at": "2026-12-17T04:32:34Z",
+    "views": 2,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "年底到了（保單文）"
+   },
+   {
+    "post_id": "18022996040745553",
+    "published_at": "2026-12-19T04:30:52Z",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "商品 410 元\n運費 60 元\n免運門檻 490 元\n\n所以多買 80 元\n省下 60 元\n\n數學老師沉默了"
+   },
+   {
+    "post_id": "18184013587443682",
+    "published_at": "2026-12-18T04:31:53Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "特價 3 入 299 元\n單買 1 個 95 元\n\n95 × 3 = 285\n\n寫「特價」的那個人\n你出來，我們聊一下"
+   }
+  ],
+  "@nickientingeregu": [
+   {
+    "post_id": "18107858276564223",
+    "published_at": "2026-12-21T04:10:44Z",
+    "views": 14,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "我爸說手機壞了，要換新的。\n\n我過去看。\n他把字體調到最大。\n一個畫面只剩三個字。"
+   },
+   {
+    "post_id": "18108287762454340",
+    "published_at": "2026-12-18T04:10:45Z",
+    "views": 9,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "每個人家裡都有一袋充電線。\n\n不知道是誰的。\n不知道充什麼的。\n不敢丟。\n\n你家那袋有幾條？"
+   },
+   {
+    "post_id": "17956091925300843",
+    "published_at": "2026-12-19T04:10:53Z",
+    "views": 2,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "你那條充電線\n是不是要折到某個角度才充得到電\n\n壓著。\n不要動。\n對，就是那個角度。\n\n放過它吧。"
+   },
+   {
+    "post_id": "18370565719300247",
+    "published_at": "2026-12-20T04:10:45Z",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "text": "手機電量 20%。\n\n有人已經在找充電線。\n有人覺得還有 20%。\n\n你剩幾 % 才會慌？"
+   }
+  ]
+ }
+}
