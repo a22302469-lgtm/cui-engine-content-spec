@@ -5,16 +5,24 @@ D=os.path.dirname(os.path.abspath(__file__))
 _s=importlib.util.spec_from_file_location("選文",os.path.join(D,"選文.py")); _m=importlib.util.module_from_spec(_s); _s.loader.exec_module(_m)
 BLOCK=_m.BLOCK  # 政治、刑案、災難字，和選文共用一份
 AI_SELLER=["小編","總而言之","讓我們一起","希望對你有幫助","手刀","快下單","團購","優惠碼","私訊","私我"]
-CN=["視頻","質量","軟件","信息","網絡","土豆","打卡點","高端","內存","屏幕"]
+# 12-25 實測後補（變更單/擋稿補漏_2026-12-25.md）：只收意思明確的寫法；「酒店」「走心」這種有台灣用法的留給評審看
+MORE=[("叫人私訊（W-12）",r"加我賴|加賴|加\s*[Ll][Ii][Nn][Ee]|[Dd][Mm]\s*我|密我"),
+      ("叫人按讚分享追蹤（A-10）",r"按個讚|記得按讚|點個愛心|點個讚|(幫忙|快|記得|麻煩|歡迎|請)(轉發|分享)|(轉發|分享)(給|出去)你?的?(朋友|家人)|(記得|先|快|趕快|建議)收藏|收藏起來"),
+      ("出選擇題或叫人留言（W-10）",r"你們覺得呢|你覺得呢[？?]?\s*$|留言(告訴|跟)我|留言選|留言區?見|(在|到|來)?(底下|下面)留言(吧|給我|喔|哦|$)|留言\s*[+＋]\s*1"),
+      ("賣家口吻（B-06）",r"限時(特價|優惠)|趕快搶|搶購|錯過不再|熱賣|庫存有限|本店|全網最低|最低價保證|(趕快|手刀|直接|立刻)下單"),
+      ("療效或保證（B-04、W-29）",r"治好|(可以|能|有效)治療|根治(?!好)|抗癌|降血壓|血壓就降|(瘦|減)了?\s*[0-9一二三四五六七八九十兩]+\s*(公斤|kg).{0,6}(神器|保證|就靠)|(神器|保證|就靠).{0,8}(瘦|減)"),
+      ("AI 腔（J-10）",r"值得注意的是|不僅如此|更重要的是|不只是.{1,15}[，,]\s*(而是|更是)|快節奏的(時代|生活)|在這個.{1,8}的時代"),
+      ("主文有連結（A-10）",r"www\.|\b[a-z0-9-]+\.(dm|me|cc|io|ly|gg|net|org|shop|app)\b|連結(在|放|貼).{0,3}留言")]
+CN=["小姐姐","小哥哥","YYDS","種草","拔草","整挺好","絕絕子","親測有效","給力","接地氣","水平高","優化一下","視頻","質量","軟件","信息","網絡","土豆","打卡點","高端","內存","屏幕"]
 try:
     from opencc import OpenCC; _cc=OpenCC("s2t")
 except Exception: _cc=None  # 沒裝就只用 CN 清單；安裝：pip install opencc-python-reimplemented
-OK_CHARS=set("台后里干只余于才几了向松系范准游冲云借吃周群床注峰秘杯丑")  # 繁體也常用、s2t 會誤改的字
+OK_CHARS=set("台后里干只余于才几了向松系范准游冲云借吃周群床注峰秘杯丑霉")  # 繁體也常用、s2t 會誤改的字
 EMOJI=re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 def check(post,src=None,kind="原創",recent=None):
     # recent：同帳號近 7 天已通過的稿（run.py 從產線紀錄帶入），用來擋「跟近期太像」（Josh 12-24「每個文章內容區隔大一點」）
     v=[]
-    if re.match(r"\s*冷知識",post): v.append("開頭是「冷知識」（Josh 12-24：前面不要都只打冷知識，W-18）")
+    if re.search(r"冷知識|小知識",post.strip().split("\n")[0]): v.append("第一行有「冷知識」（Josh 12-24：前面不要都只打冷知識，W-18）")
     if recent:
         import difflib
         head=post.strip().split("\n")[0][:6]
@@ -31,7 +39,9 @@ def check(post,src=None,kind="原創",recent=None):
     if re.search(r"https?://|\.com|\.tw/|coupa\.ng",post): v.append("主文有連結（A-10）")
     if "#" in post: v.append("有 #標籤（規則：不用 hashtag）")
     if re.match(r"\s*(有沒有人|求推薦|玄學提醒)",post): v.append("禁用開頭（W-09）")
-    if re.search(r"留言告訴我",post): v.append("禁用結尾（W-10）")
+    for name,p in MORE:
+        m=re.search(p,post); m and v.append(f"{name}：{m[0]}")
+    if len(re.findall(r"(?m)^\s*(?:[1-9１-９][.、．)）]|[A-Da-d][.、．)）:：])",post))>=2 and re.search(r"[？?]",post): v.append("像在出選擇題（W-10）")
     if len(EMOJI.findall(post))>1: v.append("emoji 超過 1 個")
     if len(post)>500: v.append("超過 500 字（J-09）")
     if kind=="改寫" and src:  # A-14：沿用結構，不抄句子（12-24）

@@ -3,7 +3,7 @@
 #   不給日期：台北 11:53 後查今天，之前查昨天（10:23 例行要跑完才有東西可查）。10:23 收尾時請給當天日期。
 # D＝檢查的日子，N＝隔天（10:23 寫的是隔天的稿）。🔴＝沒交；🟡＝沒達標但有寫原因，或上線前的舊稿。
 # 每日檢討紀錄.md 的「## D」那段要有這幾行，行首字固定：爆文：／策略：／真實留言：／依數據改：／M 四項：／少發：（沒有少發就寫「無」）
-import json,os,re,sys,glob,importlib.util,datetime as dt
+import json,os,re,sys,glob,subprocess,importlib.util,datetime as dt
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); L=os.path.join(B,'紀錄'); TPE=dt.timezone(dt.timedelta(hours=8))
 S=os.path.join(os.environ.get('CUI_ROOT','/mnt/project-files'),'governance/營運制度')
 MAIN={'@threadsengine01':'CE','@kp888168':'KP','@hange440':'柚子','@yingwei.security':'YI'}
@@ -48,6 +48,7 @@ def check(D):
     if D>'2026-12-25' and not read(f'{S}/日誌/{Y}.md'): lack.append('沒有前一天的巡查日誌')
     add('營運總監','🔴' if lack or not q else '✅','；'.join(lack) or '待辦沒有過期，巡查日誌有寫')
     sec=read(f'{S}/二次審查/{D}.md'); lack=[k for k in ('例行 09:47','例行 10:23') if k not in sec]; add('品質稽核','🔴' if lack else '✅',('沒有二次審查紀錄：'+'、'.join(lack)) if lack else '稽核和寫文都做了二次審查')
+    r=subprocess.run([sys.executable,'-I',os.path.join(B,'scripts/測試擋稿.py')],capture_output=True,text=True); add('品質稽核','🔴' if r.returncode else '✅','擋稿考試：'+(r.stdout.split('\n')[0] or r.stderr[-120:]))
     return out
 def quality():
     """每日品質表：同一把尺看每一天，哪天掉下來一眼看到"""
