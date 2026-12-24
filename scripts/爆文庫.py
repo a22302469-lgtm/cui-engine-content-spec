@@ -16,9 +16,9 @@ def today(L):
     L=list(L); random.Random(str(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date())).shuffle(L); return L
 RAW=os.path.join(os.path.dirname(P),'爆文原文庫.jsonl')
 rows=lambda p:[json.loads(l) for l in open(p,encoding='utf-8').read().split('\n') if l.strip()] if os.path.exists(p) else []
-SKIP=re.compile(r'[\u3040-\u30ff\uac00-\ud7af]|[这们说买觉给让谁钱妈爱发现孩儿]|[嘅喺咗唔冇佢哋啲嗰]|過世|往生|癌|安樂死|自殺|性侵|家暴|撞死|罷免|選輸|選完|立委|議員|市長|總統|選舉|候選|沈伯洋|賴瑞隆|賴清德|蔣萬安|柯文哲|韓國瑜|盧秀燕|陳其邁|謝龍介|民進黨|國民黨|民眾黨|共產黨|綠營|藍營|中共|統戰|政治|政見|政府|政黨|市政|衛福|選務|前瞻|移工|殉職|抗議|死刑|闢謠|致死|害死|疫情|主委|https?://')
+SKIP=re.compile(r'[\u3040-\u30ff\uac00-\ud7af]|[这们说买觉给让谁钱妈爱发现孩儿]|[嘅喺咗唔冇佢哋啲嗰]|過世|往生|癌|安樂死|自殺|性侵|家暴|撞死|罷免|選輸|選完|立委|議員|市長|總統|選舉|候選|沈伯洋|賴瑞隆|賴清德|蔣萬安|柯文哲|韓國瑜|盧秀燕|陳其邁|謝龍介|民進黨|國民黨|民眾黨|共產黨|綠營|藍營|中共|統戰|政治|政見|政府|政黨|市政|衛福|選務|前瞻|移工|殉職|抗議|死刑|闢謠|致死|害死|疫情|主委|小水滴|青鳥|開幕|下單|團購|抽獎|[Ll]ine ?[Ii][Dd]|09\d{2}[- ]?\d{3}[- ]?\d{3}|https?://')
 def take(f,day):
-    """讚 300 以上、10 字以上（有圖或影片的要 20 字，字太少多半要看圖才懂）、300 字以內、繁體中文、沒有政治刑案悲劇、兩個庫都沒有的才收"""
+    """讚 300 以上、10 字以上（有圖或影片的要 20 字，字太少多半要看圖才懂）、300 字以內、繁體中文、沒有政治刑案悲劇、廣告和電話、兩個庫都沒有的才收"""
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from 選文 import BLOCK
     new=json.load(open(f,encoding='utf-8'))
     if isinstance(new,list): new=json.loads(json.loads(new[0]['text'].split('\n\n(captured')[0]).rstrip('x'))  # javascript_tool 超過大小自動存的檔
