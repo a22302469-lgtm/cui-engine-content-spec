@@ -3,7 +3,7 @@
 #   python3 -I scripts/同步.py 做     照做
 # 規則：
 #   1. 下面「共用為準」的檔案由每日例行直接寫在共用資料夾 → 一律從共用複製回倉庫。
-#   2. 其他檔案以倉庫為準 → 複製到共用。但共用那份如果不是倉庫任何一版（＝有人直接改過），就不蓋，列出來請人看。
+#   2. 其他檔案以倉庫為準 → 複製到共用。但共用那份如果不在目前這條歷史裡（＝有人直接改過，或是別人還沒合併的新版），就不蓋，列出來請人看。
 #   3. 紀錄/產線紀錄.jsonl、素材庫/爆文知識庫.jsonl、對照案例庫.jsonl、真實留言.jsonl 兩邊都會有人寫 → 合在一起，都不丟（知識庫同一篇以倉庫那份為準）。
 #   4. 只在共用有的檔案不刪，列出來。
 #   5. 倉庫是公開的（Josh 12-25 決定維持公開）→ 任何檔案裡有金鑰就停下來，不複製。
@@ -38,7 +38,7 @@ def main():
         if f in UNION and f in repo and f in shared: both.append(f)
         elif is_shared(f): (back if f in shared else out).append(f)
         elif f not in repo: only.append(f)
-        elif f in shared and git('cat-file','-e',git('hash-object',b).stdout.strip()).returncode: hold.append(f)
+        elif f in shared and not git('log','--format=%h','-m','--find-object='+git('hash-object',b).stdout.strip(),'HEAD','--',f).stdout.strip(): hold.append(f)
         else: out.append(f)
     for name,L in (('共用 → 倉庫',back),('倉庫 → 共用',out),('⚠ 共用被直接改過，沒有動，請人工合併',hold),('只在共用（不動）',only)):
         print(f'{name}：{len(L)}'); [print('  ',f) for f in L[:30]]
