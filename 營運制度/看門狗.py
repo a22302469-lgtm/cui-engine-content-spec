@@ -91,6 +91,7 @@ def queue(now):
         tag=f"#{x['編號']} {x['事項']}"
         if x['狀態']=='完成':
             if not x.get('證據'): out.append(('🔴',f'{tag}：寫完成但沒有證據'))
+            if len(x.get('二次審查',''))<8: out.append(('🔴',f'{tag}：寫完成但沒做二次審查（P-06）'))
             continue
         if x.get('期限'):
             left=(D(x['期限'])-day).days
@@ -110,6 +111,16 @@ def exposed(root=os.path.dirname(H)):
             n+=1
             if KEYS.search(open(p,encoding='utf-8',errors='ignore').read()): bad.append(os.path.relpath(p,root))
     return [('🔴',f'{x} 裡有像金鑰的字串，倉庫是公開的，要立刻移除並換掉那把金鑰') for x in bad] or [('✅',f'掃過 {n} 個檔，沒有像金鑰的字串')]
+def second(snap,now):
+    """二次審查（P-06）：昨天叫醒過的例行，有沒有在當天的紀錄留一行"""
+    d=now.date()-dt.timedelta(days=1); trig=snap.get('排程') or {}
+    if d<dt.date(2026,12,25): return []
+    p=os.path.join(S,f'二次審查/{d}.md'); s=open(p,encoding='utf-8').read() if os.path.exists(p) else ''
+    cfg=json.load(open(os.path.join(H,'例行清單.json'),encoding='utf-8'))['例行']
+    # 12-25 凌晨才上路，04:03 以前跑的不算
+    due=[r for r in cfg if r['排程'] in trig and trig[r['排程']]['enabled'] and d.isoweekday() in r.get('星期',range(1,8)) and (d>dt.date(2026,12,25) or r['時間']>'04:03')]
+    miss=[r for r in due if f"例行 {r['時間']}" not in s]
+    return [('🟡',f"{d:%m-%d} {r['名稱']}（{r['時間']}，{r['負責']}）沒有二次審查紀錄") for r in miss]+[('✅' if s else '🔴',f"{d:%m-%d} 二次審查紀錄 {s.count(chr(10)+'- ')+s.startswith('- ')} 筆")]
 def rounds(now):
     """全面檢查：有沒有按時做、有沒有一直看同樣的角度、上一輪的改善有沒有回頭驗"""
     p=os.path.join(S,'全面檢查/檢查地圖.json')
@@ -125,7 +136,7 @@ def rounds(now):
 def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE); out=[]
     if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
-    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('佇列',queue(now)),('全面檢查',rounds(now)),('對外風險',exposed())):
+    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
         out.append((None,title)); out+=rows
     n=lambda c:sum(a==c for a,_ in out)
     print(f'看門狗 {now:%Y-%m-%d %H:%M}（台北）：🔴 {n("🔴")}、🟡 {n("🟡")}、✅ {n("✅")}')
