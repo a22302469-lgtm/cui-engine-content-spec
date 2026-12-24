@@ -54,13 +54,14 @@ def report(dirs):
     avg={x:[s[x]['總'] for _,s,_ in R if x in s] for x in kind}; m={x:sum(v)/len(v) for x,v in avg.items()}
     H=[m[x] for x in kind if kind[x]=='H']; L=[m[x] for x in kind if kind[x]=='L']
     auc=sum((h>l)+.5*(h==l) for h in H for l in L)/(len(H)*len(L))
-    mid=statistics.median(H); top=max(L)  # 及格線＝同一場 12 篇真爆文的中位數。以前還跟「真沒流量文最高」取高，常被單獨一篇蘿蔔糕影片左右（紀錄/及格線與評審重考_2026-12-25.md）
-    print(f'分辨力 {auc:.2f}（0.5＝亂猜；低於 0.70 這批作廢重跑）　及格線（真爆文中位）{mid:.1f}　真沒流量文最高 {top:.0f}（影片稿要兩個都過）')
+    mid=statistics.median(H); top=max(L); old=max(sorted(H)[len(H)//2],top)  # 及格線＝同一場 12 篇真爆文的中位數。以前還跟「真沒流量文最高」取高，常被單獨一篇蘿蔔糕影片左右（紀錄/及格線與評審重考_2026-12-25.md）
+    print(f'分辨力 {auc:.2f}（0.5＝亂猜；低於 0.70 這批作廢重跑）　及格線（真爆文中位）{mid:.1f}　真沒流量文最高 {top:.0f}（影片稿要兩個都過）　舊線 {old:.1f}（只供對照）')
     for x in sorted((x for x in kind if kind[x]=='N'),key=lambda x:-m[x]):
         s=[r[x] for _,r,_ in R if x in r]; w='過' if m[x]>=mid else '重改'
-        print(f"{w}　{x[2:]}　{m[x]:.0f} {[round(y) for y in avg[x]]}　停{sum(v['停'] for v in s)} 讚{sum(v['讚'] for v in s)} 留{sum(v['留言'] for v in s)} 轉{sum(v['轉'] for v in s)}　{' / '.join(t for v in s for t in v['句'])[:100]}")
+        print(f"{w}　{x[2:]}　{m[x]:.0f} {[round(y) for y in avg[x]]}　舊線{'過' if m[x]>=old else '沒過'}　停{sum(v['停'] for v in s)} 讚{sum(v['讚'] for v in s)} 留{sum(v['留言'] for v in s)} 轉{sum(v['轉'] for v in s)}　{' / '.join(t for v in s for t in v['句'])[:100]}")
         bad=[t for v in s for t in v['反感']]
         if bad: print(f"　　反感 {len(bad)}：{'｜'.join(bad[:4])}")
+    only=[x[2:] for x in kind if kind[x]=='N' and mid<=m[x]<old]; print('只過新線、沒過舊線：'+('、'.join(only) or '無')+'　（圖文送終審檔標題括號內註明「只過新線」，結算時單獨看瀏覽；影片算沒過）')
     # 候選名稱是「某篇」和「某篇舊」時，直接比新舊（同一批人兩版都看過）
     for x in kind:
         if x+'舊' not in kind: continue
