@@ -4,14 +4,14 @@
 # 規則：
 #   1. 下面「共用為準」的檔案由每日例行直接寫在共用資料夾 → 一律從共用複製回倉庫。
 #   2. 其他檔案以倉庫為準 → 複製到共用。但共用那份如果不是倉庫任何一版（＝有人直接改過），就不蓋，列出來請人看。
-#   3. 紀錄/產線紀錄.jsonl、素材庫/爆文知識庫.jsonl、對照案例庫.jsonl、真實留言.jsonl 兩邊都會有人寫 → 合在一起，都不丟（知識庫同一篇以倉庫那份為準）。
+#   3. 紀錄/產線紀錄.jsonl、素材庫/爆文知識庫.jsonl、對照案例庫.jsonl、真實留言.jsonl、爆文原文庫.jsonl 兩邊都會有人寫 → 合在一起，都不丟（知識庫同一篇以倉庫那份為準）。
 #   4. 只在共用有的檔案不刪，列出來。
 #   5. 倉庫是公開的（Josh 12-25 決定維持公開）→ 任何檔案裡有金鑰就停下來，不複製。
 import sys,os,json,subprocess,fnmatch,shutil
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S='/mnt/project-files/business/AI寫文資料庫'
 SHARED=['模型實發試驗紀錄_KP阿哲.md','照發試驗紀錄_CE柚子.md','每日檢討紀錄.md','紀錄/主力帳號成效.md','紀錄/爆點筆記.md','紀錄/自家互動.jsonl',
         '紀錄/網頁排程.json','紀錄/M排程快照.json','紀錄/GPT排程_撤下備份_*.md','紀錄/送終審/*.md','紀錄/崗位日報/*.md','紀錄/評分原始/*','素材庫/每日爆文池.jsonl']
-UNION=['紀錄/產線紀錄.jsonl','素材庫/爆文知識庫.jsonl','素材庫/對照案例庫.jsonl','素材庫/真實留言.jsonl']
+UNION=['紀錄/產線紀錄.jsonl','素材庫/爆文知識庫.jsonl','素材庫/對照案例庫.jsonl','素材庫/真實留言.jsonl','素材庫/爆文原文庫.jsonl']
 def merge(f,a,b):
     if f==UNION[0]: return sorted(dict.fromkeys(b+a),key=lambda l:json.loads(l)['time'])
     k=lambda l:(json.loads(l)['貼文代碼'],json.loads(l).get('留言') if f==UNION[3] else None); have={k(l) for l in a}; return a+[l for l in b if k(l) not in have]
