@@ -6,7 +6,8 @@
 #   1. 發文履歷：每篇文一筆，記下 24 小時、7 天的成效（第一次看到它滿 24h／7d 時的數字）。
 #   2. 稽核：產線帳號發出的文，有沒有對到「產線紀錄」裡擋稿過關的稿；對不到或對到沒過關的就標紅。
 #   3. 沒爆檢討（L-07）：每篇滿 24h 的文，跟帳號最近 10 篇瀏覽中位數比，判定 爆／正常／文章問題／帳號問題／帳號未暖。
-# 產線帳號清單在 紀錄/產線帳號.json（只有清單裡的帳號才要求每篇都走產線；其他帳號只記成效）。
+# 產線帳號清單在 紀錄/產線帳號.json，格式 {"@帳號":"從哪天起 YYYY-MM-DD（台北）"}：從那天起每篇都要走產線，不然標紅；其他帳號只記成效。
+# M 網頁排的稿（1 元文、導購串文）看 紀錄/網頁排程.json：同帳號、時間差 15 分鐘內就算我們排的。
 import json,sys,os,re,statistics,datetime as dt
 D=os.path.dirname(os.path.abspath(__file__)); L=os.path.join(os.path.dirname(D),'紀錄')
 os.makedirs(os.path.join(L,'日報'),exist_ok=True)
@@ -19,7 +20,9 @@ def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8'))
     now=T(snap["抓取時間"]); day=sys.argv[2] if len(sys.argv)>2 else now.astimezone(dt.timezone(dt.timedelta(hours=8))).date().isoformat()
     ledger_p=os.path.join(L,'發文履歷.json'); ledger=load(ledger_p,{})
-    pipeline_accts=set(load(os.path.join(L,'產線帳號.json'),[]))
+    pipeline_accts=load(os.path.join(L,'產線帳號.json'),{})
+    tpe=dt.timezone(dt.timedelta(hours=8)); short={'@threadsengine01':'CE','@kp888168':'KP','@hange440':'柚子','@yingwei.security':'YI','@caijiayan509':'佳妍'}
+    web=[(w['acct'],T(w['when'])) for w in load(os.path.join(L,'網頁排程.json'),[])]
     # 產線紀錄：正規化文字 → 是否過擋稿、寫手、時間
     made={}
     lp=os.path.join(L,'產線紀錄.jsonl')
@@ -36,11 +39,12 @@ def main():
             m=made.get(norm(p["text"]))
             e["產線"]= "過擋稿" if m and m["pass"] else ("沒過擋稿" if m else "沒走產線")
             if m: e["寫手"]=m["writer"]
+            elif any(a==short.get(acct) and abs((T(p["published_at"])-w).total_seconds())<=900 for a,w in web): e["產線"]="網頁排程稿"
             met={k:p.get(k,0) for k in ("views","likes","replies","reposts","quotes")}
             e["最新"]=dict(met,抓取=snap["抓取時間"],小時=round(age,1))
             if age>=24 and "24h" not in e: e["24h"]=dict(met,小時=round(age,1))
             if age>=168 and "7d" not in e: e["7d"]=dict(met,小時=round(age,1))
-            if acct in pipeline_accts and e["產線"]!="過擋稿" and not e.get("已警報"):
+            if acct in pipeline_accts and T(p["published_at"]).astimezone(tpe).date().isoformat()>=pipeline_accts[acct] and e["產線"] not in ("過擋稿","網頁排程稿") and not e.get("已警報"):
                 alarms.append(f"{acct} {p['published_at'][:16]}「{norm(p['text'])[:20]}…」：{e['產線']}"); e["已警報"]=True
     # 沒爆檢討（L-07）
     by={}
