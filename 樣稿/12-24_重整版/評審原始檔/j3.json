@@ -1,0 +1,171 @@
+{
+ "scores": {
+  "01": {
+   "stop": 7,
+   "reply": 5,
+   "share": 5,
+   "overall": 6,
+   "note": "假簽名老梗但懂"
+  },
+  "02": {
+   "stop": 7,
+   "reply": 5,
+   "share": 7,
+   "overall": 7,
+   "note": "丟給愛鬧媽的朋友"
+  },
+  "03": {
+   "stop": 3,
+   "reply": 3,
+   "share": 3,
+   "overall": 3,
+   "note": "整人湯圓偏平"
+  },
+  "04": {
+   "stop": 7,
+   "reply": 5,
+   "share": 4,
+   "overall": 6,
+   "note": "毛毛的但不好笑"
+  },
+  "05": {
+   "stop": 6,
+   "reply": 5,
+   "share": 6,
+   "overall": 6,
+   "note": "丟給我那個冰箱媽"
+  },
+  "06": {
+   "stop": 8,
+   "reply": 6,
+   "share": 7,
+   "overall": 7,
+   "note": "阿母遠端監控超好笑"
+  },
+  "07": {
+   "stop": 4,
+   "reply": 3,
+   "share": 3,
+   "overall": 3,
+   "note": "太長太繞"
+  },
+  "08": {
+   "stop": 2,
+   "reply": 1,
+   "share": 1,
+   "overall": 1,
+   "note": "AI感罐頭笑話"
+  },
+  "09": {
+   "stop": 6,
+   "reply": 5,
+   "share": 6,
+   "overall": 6,
+   "note": "交換禮物季剛好"
+  },
+  "10": {
+   "stop": 4,
+   "reply": 3,
+   "share": 3,
+   "overall": 3,
+   "note": "星座空泛"
+  },
+  "11": {
+   "stop": 5,
+   "reply": 6,
+   "share": 3,
+   "overall": 5,
+   "note": "婆媳會吵但不想轉"
+  },
+  "12": {
+   "stop": 8,
+   "reply": 7,
+   "share": 8,
+   "overall": 8,
+   "note": "傳家庭群抓兇手"
+  },
+  "13": {
+   "stop": 8,
+   "reply": 7,
+   "share": 8,
+   "overall": 8,
+   "note": "傳國中同學點名12號"
+  },
+  "14": {
+   "stop": 5,
+   "reply": 7,
+   "share": 4,
+   "overall": 5,
+   "note": "會貼自家貓"
+  },
+  "15": {
+   "stop": 9,
+   "reply": 7,
+   "share": 9,
+   "overall": 9,
+   "note": "立刻丟給同事"
+  },
+  "16": {
+   "stop": 5,
+   "reply": 4,
+   "share": 5,
+   "overall": 5,
+   "note": "薪水梗老套"
+  },
+  "17": {
+   "stop": 5,
+   "reply": 7,
+   "share": 5,
+   "overall": 6,
+   "note": "傳給貓奴朋友"
+  },
+  "18": {
+   "stop": 3,
+   "reply": 2,
+   "share": 2,
+   "overall": 2,
+   "note": "諧音冷到硬"
+  },
+  "19": {
+   "stop": 4,
+   "reply": 3,
+   "share": 3,
+   "overall": 4,
+   "note": "貓視角做作"
+  },
+  "20": {
+   "stop": 7,
+   "reply": 5,
+   "share": 7,
+   "overall": 7,
+   "note": "丟給養狗的朋友"
+  },
+  "21": {
+   "stop": 7,
+   "reply": 7,
+   "share": 7,
+   "overall": 7,
+   "note": "傳給加班同事"
+  },
+  "22": {
+   "stop": 7,
+   "reply": 4,
+   "share": 6,
+   "overall": 6,
+   "note": "垃圾車反轉不錯"
+  },
+  "23": {
+   "stop": 7,
+   "reply": 6,
+   "share": 6,
+   "overall": 7,
+   "note": "本人就是不接電話"
+  }
+ },
+ "veto": [
+  {
+   "id": "08",
+   "why": "罐頭AI腔，發了丟臉沒人理"
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "scores": {
+  "01": {
+   "stop": 9,
+   "reply": 8,
+   "share": 7,
+   "overall": 8,
+   "note": "我兒也偷簽過，必講"
+  },
+  "02": {
+   "stop": 8,
+   "reply": 8,
+   "share": 7,
+   "overall": 8,
+   "note": "半夜才講帶水彩，我家日常"
+  },
+  "03": {
+   "stop": 3,
+   "reply": 2,
+   "share": 2,
+   "overall": 2,
+   "note": "煮法怪，沒共鳴"
+  },
+  "04": {
+   "stop": 7,
+   "reply": 3,
+   "share": 3,
+   "overall": 6,
+   "note": "毛毛的，但我家沒這事"
+  },
+  "05": {
+   "stop": 7,
+   "reply": 8,
+   "share": 6,
+   "overall": 7,
+   "note": "我媽冰箱就是這樣"
+  },
+  "06": {
+   "stop": 8,
+   "reply": 7,
+   "share": 6,
+   "overall": 7,
+   "note": "拜拜的不能吃，超熟"
+  },
+  "07": {
+   "stop": 5,
+   "reply": 6,
+   "share": 3,
+   "overall": 4,
+   "note": "長輩亂講話我也遇過"
+  },
+  "08": {
+   "stop": 3,
+   "reply": 2,
+   "share": 2,
+   "overall": 2,
+   "note": "硬梗像廣告"
+  },
+  "09": {
+   "stop": 6,
+   "reply": 3,
+   "share": 3,
+   "overall": 5,
+   "note": "好笑但沒交換禮物可講"
+  },
+  "10": {
+   "stop": 2,
+   "reply": 2,
+   "share": 2,
+   "overall": 2,
+   "note": "星座問卷感"
+  },
+  "11": {
+   "stop": 7,
+   "reply": 7,
+   "share": 4,
+   "overall": 6,
+   "note": "監視器婆媳，有話講"
+  },
+  "12": {
+   "stop": 8,
+   "reply": 7,
+   "share": 6,
+   "overall": 8,
+   "note": "媽媽全知，我家也抓偷吃"
+  },
+  "13": {
+   "stop": 9,
+   "reply": 8,
+   "share": 7,
+   "overall": 8,
+   "note": "愛講話座號，想到我兒"
+  },
+  "14": {
+   "stop": 3,
+   "reply": 4,
+   "share": 2,
+   "overall": 3,
+   "note": "像徵照，我沒養貓"
+  },
+  "15": {
+   "stop": 8,
+   "reply": 5,
+   "share": 6,
+   "overall": 7,
+   "note": "假前丟工作，轉給老公"
+  },
+  "16": {
+   "stop": 4,
+   "reply": 3,
+   "share": 3,
+   "overall": 4,
+   "note": "老梗，薪水被小孩借走"
+  },
+  "17": {
+   "stop": 4,
+   "reply": 3,
+   "share": 3,
+   "overall": 3,
+   "note": "像問卷，沒貓"
+  },
+  "18": {
+   "stop": 3,
+   "reply": 1,
+   "share": 2,
+   "overall": 2,
+   "note": "冷笑話看完就滑"
+  },
+  "19": {
+   "stop": 4,
+   "reply": 3,
+   "share": 3,
+   "overall": 3,
+   "note": "貓視角假掰"
+  },
+  "20": {
+   "stop": 8,
+   "reply": 8,
+   "share": 7,
+   "overall": 8,
+   "note": "我媽視訊也只看狗"
+  },
+  "21": {
+   "stop": 4,
+   "reply": 3,
+   "share": 2,
+   "overall": 3,
+   "note": "像問卷，我沒上班寄信"
+  },
+  "22": {
+   "stop": 7,
+   "reply": 6,
+   "share": 6,
+   "overall": 7,
+   "note": "老公期待落空，超有畫面"
+  },
+  "23": {
+   "stop": 5,
+   "reply": 4,
+   "share": 3,
+   "overall": 4,
+   "note": "有做過但沒啥好講"
+  }
+ },
+ "veto": [
+  {
+   "id": "08",
+   "why": "硬掰的可愛文，沒人想理"
+  }
+ ]
+}
