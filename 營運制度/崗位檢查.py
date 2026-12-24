@@ -25,7 +25,7 @@ def raw(day,word,new):
         if not new:
             if '原始分數.tar.xz' in os.listdir(f): return True
             continue
-        t=words(''.join(read(x) for x in glob.glob(f'{f}/{word}/*.json')))
+        t=words(''.join(read(x) for x in glob.glob(f'{f}/{word}/*.json')+glob.glob(f'{f}/{word}/*.md')))
         done=len(glob.glob(f'{f}/評審/分數_*.json'))>=10 if word=='評審' else len(glob.glob(f'{f}/模擬/*/out*.json'))>=20
         if done and all(words(p['主文'])[:15] in t for p in new): return True
 def check(D):
@@ -39,8 +39,8 @@ def check(D):
     left=[e for e in pool if e['蒐集日']<=D and e.get('貼文代碼') not in code and not e.get('不收原因')]; add('知識庫管理','🔴' if left else '✅',f'爆文池還有 {len(left)} 篇沒進知識庫也沒寫不收原因')
     side=rows_('對照案例庫.jsonl'); sc={e['貼文代碼'] for e in side}; led=js(f'{L}/發文履歷.json',{})
     miss=[i for i,e in led.items() if e['account'] in MAIN and e['published_at'][:10]>='2026-12-24' and re.match('爆了|文章問題',e.get('判定') or '') and i not in sc]; add('知識庫管理','🔴' if miss else '✅',f'自家表現好或差的貼文有 {len(miss)} 篇沒收進對照案例')
-    P=[p for p in full.drafts() if p['預定'].startswith(N)]; new=[p for p in P if not (p['六題'] or '').endswith('（補填）')]
-    bad=[p for p in new if not(p['六題'] and p['原型'] and p['等級'] and p['策略']) or p['原型'] not in code]; old=len(P)-len(new)
+    P=[p for p in full.drafts() if p['預定'].startswith(N)]; new=[p for p in P if p['原型'] or N>'2026-12-28' or not (p['六題'] or '').endswith('（補填）')]  # 只有 12-28 以前、連原型都沒有的舊稿才放寬；之後寫「補填」也照新稿查
+    bad=[p for p in new if not(p['六題'] and p['原型'] and p['等級'] and p['策略']) or p['原型'] not in code|{e['貼文代碼'] for e in rows_('對照案例庫.jsonl') if e['類別']=='小帳號爆文'}]; old=len(P)-len(new)
     add('內容策略總監','🔴' if bad or not P else '🟡' if old else '✅',f'{N} 的稿 {len(P)} 篇，沒答六題、沒寫原型策略等級，或原型查不到的 {len(bad)} 篇'+(f'；{old} 篇是制度上線前寫的，六題事後補填' if old else '')+''.join(f"；{p['帳號']} {p['預定'][-5:]}" for p in bad))
     # Josh 12-24 的清單圖卡（懸念標題＋多張圖卡）每週 1 篇，第一篇最晚 12-29
     F=str(dt.date.fromisoformat(N)-dt.timedelta(days=6)); n=sum('型態：清單圖卡' in read(f) for f in glob.glob(f'{L}/送終審/*.md') if F<=os.path.basename(f)[:10]<=N); add('內容策略總監','✅' if n else '🔴' if N>='2026-12-29' else '🟡',f'近 7 天清單圖卡 {n} 篇（每週至少 1）')

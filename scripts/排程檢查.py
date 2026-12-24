@@ -18,10 +18,11 @@ def finals():
     for f in sorted(glob.glob(os.path.join(L,'送終審','*.md'))):
         for b in re.split(r'\n(?=## )',open(f,encoding='utf-8').read())[1:]:
             h=re.match(r'## (\S+) (\d\d:\d\d)（(.*)）\s*M id：(\S+)',b); m=re.search(r'```\n(.*?)\n```',b,re.S)
+            if b.startswith('## 已撤'): continue
             if not(h and m): print('🟡 送終審檔格式看不懂：',os.path.basename(f),b.split('\n')[0][:60]); continue
             when=dt.datetime.fromisoformat(os.path.basename(f)[:10]+'T'+h[2]).replace(tzinfo=TPE); tail=b[m.end():]
             s=re.search(r'模擬[^0-9；，]*(?:（[^）]*）)?\s*(\d+)',h[3]); line=re.search(r'／線 (\d+)',h[3])
-            out[h[4]]={'acct':h[1],'when':when,'text':m[1],'模擬':s and int(s[1]),'線':line and int(line[1]),
+            out[h[4]]={'acct':h[1],'when':when,'text':m[1],'模擬':s and int(s[1]),'線':line and int(line[1]),'邊緣':'邊緣' in h[3],
                        '型態':'影片' if '影片：' in tail else '圖' if '圖：http' in tail else '純文字'}
     return out
 def main():
@@ -43,7 +44,7 @@ def main():
         if f['acct']!=s['account'] or f['when']!=w: red.append(f'{name}：和送終審檔的帳號或時間不同（{f["acct"]} {f["when"]:%m-%d %H:%M}）')
         if s.get('開頭') and not norm(f['text']).startswith(norm(s['開頭'])): red.append(f'{name}：M 上的字和送終審檔不同')
         if f['模擬'] is None: red.append(f'{name}：沒寫 500 人模擬分數（J-19）')
-        elif f['線'] and f['模擬']<f['線']: red.append(f'{name}：模擬 {f["模擬"]} 低於及格線 {f["線"]}（J-19）')
+        elif f['線'] and f['模擬']<f['線']: (yel if f['邊緣'] else red).append(f'{name}：模擬 {f["模擬"]} 低於及格線 {f["線"]}（J-19）'+('；有註明邊緣，沒有更好的稿才發（百人模擬.md）' if f['邊緣'] else ''))
     for i,f in F.items():
         if f['when']>now and i not in ids: (yel if cut else red).append(f"{f['acct']} {f['when']:%m-%d %H:%M}「{norm(f['text'])[:10]}」：送終審檔有、M 清單沒有")
     for w in W:

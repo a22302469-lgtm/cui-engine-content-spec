@@ -45,14 +45,15 @@ if __name__=="__main__":
     if mode=="self":
         sys.path.insert(0,D); from 擋稿 import check
         post=open(sys.argv[5],encoding='utf-8').read().strip(); kind=sys.argv[6] if len(sys.argv)>6 else '原創'
-        rec7=[]; LF=os.path.join(os.path.dirname(D),'紀錄','產線紀錄.jsonl')
-        if os.path.exists(LF):
-            import datetime as _dt; cut=(_dt.datetime.now(_dt.timezone.utc)-_dt.timedelta(days=7)).isoformat()
-            for line in open(LF,encoding='utf-8'):
-                try: r=json.loads(line)
-                except Exception: continue
-                if r.get("acct")==acct and r.get("time","")>=cut:
-                    rec7+=[x["post"] for x in r.get("results",[]) if x.get("pass") and x.get("post") and x["post"]!=post]
+        # 近 7 天的稿＝真的發過的（發文履歷）＋排著要發的（送終審檔）。沒採用的草稿不算，不然改過的稿會被自己的舊版擋掉
+        import glob,re,datetime as _dt; LG=os.path.join(os.path.dirname(D),'紀錄'); now=_dt.datetime.now(_dt.timezone.utc)
+        AT={'@threadsengine01':'CE','@kp888168':'KP','@hange440':'柚子','@yingwei.security':'YI','@caijiayan509':'佳妍','@lixinyan9696':'李欣妍','@huangxinyan994':'黃欣妍','@nickientingeregu':'昔峻','@otte4195422':'阿哲'}
+        rec7=[e['text'] for e in json.load(open(os.path.join(LG,'發文履歷.json'),encoding='utf-8')).values() if AT.get(e['account'])==acct and (now-_dt.datetime.fromisoformat(e['published_at'].replace('Z','+00:00'))).days<7]
+        for f in glob.glob(os.path.join(LG,'送終審','*.md')):
+            if os.path.basename(f)[:10]<(now-_dt.timedelta(days=7)).date().isoformat(): continue
+            for b in re.split(r'^## ',open(f,encoding='utf-8').read(),flags=re.M)[1:]:
+                m=re.search(r'```\n(.*?)\n```',b,re.S)
+                if b.split(' ')[0]==acct and m and m[1].strip()!=post: rec7.append(m[1])
         v=check(post,src or None,kind,rec7)
         res.append({"writer":"claude-in-session","kind":kind,"post":post,"cost":0,"gate":"程式擋稿","veto":v,
                     "pass":not v,"next":"程式通過後由 Claude 照開工卡三之四審核並排名"})
