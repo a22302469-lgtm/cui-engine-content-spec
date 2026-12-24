@@ -26,9 +26,9 @@ def take(f,day):
     with open(RAW,'a',encoding='utf-8') as o:
         for c,x in new.items():
             t=x['原文'].strip()
-            if c in have or t[:40] in text or (x['讚'] or 0)<300 or len(t)<(10 if x['媒體']==19 else 20) or len(t)>300 or not re.search('[\u4e00-\u9fff]',t) or SKIP.search(t) or any(w in t for w in BLOCK): continue
+            if c in have or t[:40] in text or (x.get('讚') or 0)<300 or len(t)<(10 if x['媒體']==19 else 20) or len(t)>300 or not re.search('[\u4e00-\u9fff]',t) or SKIP.search(t) or any(w in t for w in BLOCK): continue
             text.add(t[:40]); n+=1
-            o.write(json.dumps({'貼文代碼':c,'作者':x['作者'],'讚數':x['讚'],'留言數':x['留言'],'轉分享':x['轉分享'],'媒體':x['媒體'],'原文':t,'關鍵字':x.get('關鍵字'),'蒐集日':day},ensure_ascii=False)+'\n')
+            o.write(json.dumps({'貼文代碼':c,'作者':x['作者'],'讚數':x['讚'],'留言數':x.get('留言'),'轉分享':x.get('轉分享'),'媒體':x['媒體'],'原文':t,'關鍵字':x.get('關鍵字'),'蒐集日':day},ensure_ascii=False)+'\n')
     print(f'送進來 {len(new)}，收 {n}；知識庫 {len(rows(P))}＋原文庫 {len(rows(RAW))}＝{len(rows(P))+len(rows(RAW))}／10000')
 def main():
     if sys.argv[1]=='收原文': return take(sys.argv[2],sys.argv[3])
