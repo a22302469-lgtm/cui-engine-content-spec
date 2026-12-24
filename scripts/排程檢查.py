@@ -1,0 +1,80 @@
+# 發文前總檢查：把 M 上還沒發的稿逐篇對 Josh 的規範，不靠人記得。
+# 用法：python3 -I scripts/排程檢查.py <M排程快照.json> [現在時間 ISO，測試用]
+# 快照＝每日例行用 M 的 list_schedules（不帶 account_id）讀到的清單，存成
+#   {"抓取時間":"...Z","schedules":[{"id","account":"CE","publish_at":"...Z","開頭":"主文前 10 字"}]}
+# 主文、圖或影片、模擬分數從 紀錄/送終審/<日期>.md 讀；M 網頁排的稿（1 元文、導購串文）從 紀錄/網頁排程.json 讀。
+# 重要：M 的 list_schedules 一次最多給 25 篇、舊的不會出現（12-25 觀察），所以清單裡沒有 ≠ 被刪掉。
+# 🔴＝違反規範，要處理；🟡＝提醒。有 🔴 時結束碼 1。
+import json,sys,os,re,glob,datetime as dt
+D=os.path.dirname(os.path.abspath(__file__)); L=os.path.join(os.path.dirname(D),'紀錄'); sys.path.insert(0,D)
+from 擋稿 import check,_cc
+MAIN=('CE','KP','柚子','YI'); AT={'@threadsengine01':'CE','@kp888168':'KP','@hange440':'柚子','@yingwei.security':'YI'}
+T=lambda s:dt.datetime.fromisoformat(s.replace('Z','+00:00')); TPE=dt.timezone(dt.timedelta(hours=8))
+load=lambda n,d:json.load(open(os.path.join(L,n),encoding='utf-8')) if os.path.exists(os.path.join(L,n)) else d
+norm=lambda t:re.sub(r'\s+','',t or '')
+def finals():
+    out={}
+    for f in sorted(glob.glob(os.path.join(L,'送終審','*.md'))):
+        for b in re.split(r'\n(?=## )',open(f,encoding='utf-8').read())[1:]:
+            h=re.match(r'## (\S+) (\d\d:\d\d)（(.*)）\s*M id：(\S+)',b); m=re.search(r'```\n(.*?)\n```',b,re.S)
+            if not(h and m): print('🟡 送終審檔格式看不懂：',os.path.basename(f),b.split('\n')[0][:60]); continue
+            when=dt.datetime.fromisoformat(os.path.basename(f)[:10]+'T'+h[2]).replace(tzinfo=TPE); tail=b[m.end():]
+            s=re.search(r'模擬[^0-9；，]*(?:（[^）]*）)?\s*(\d+)',h[3]); line=re.search(r'／線 (\d+)',h[3])
+            out[h[4]]={'acct':h[1],'when':when,'text':m[1],'模擬':s and int(s[1]),'線':line and int(line[1]),
+                       '型態':'影片' if '影片：' in tail else '圖' if '圖：http' in tail else '純文字'}
+    return out
+def main():
+    snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(dt.timezone.utc)
+    F=finals(); W=load('網頁排程.json',[]); EX=load('排程例外.json',{}); red=[];yel=[]
+    if _cc is None: red.append('沒裝簡體字檢查：先 pip install opencc-python-reimplemented')
+    if (now-T(snap['抓取時間'])).total_seconds()>86400: red.append('快照超過 24 小時，請重抓')
+    cut=len(snap['schedules'])>=25
+    if cut: yel.append('M 清單滿 25 篇，可能有更舊的稿沒列出來；「不見了」不能當成被刪')
+    posts=[]; ids=set()
+    for s in snap['schedules']:
+        ids.add(s['id']); f=F.get(s['id']); w=T(s['publish_at'])
+        if w<now: continue
+        name=f"{s['account']} {w.astimezone(TPE):%m-%d %H:%M}「{s.get('開頭','')[:10]}」"
+        posts.append({'acct':s['account'],'when':w,'text':f and f['text'],'name':name,'id':s['id'],'型態':f and f['型態']})
+        if not f:
+            if s['account'] in MAIN and s['id'] not in {x['id'] for x in W}: red.append(f'{name}：送終審檔沒有這篇，不知道誰排的、有沒有過評審（P-02、M-01）')
+            continue
+        if f['acct']!=s['account'] or f['when']!=w: red.append(f'{name}：和送終審檔的帳號或時間不同（{f["acct"]} {f["when"]:%m-%d %H:%M}）')
+        if s.get('開頭') and not norm(f['text']).startswith(norm(s['開頭'])): red.append(f'{name}：M 上的字和送終審檔不同')
+        if f['模擬'] is None: red.append(f'{name}：沒寫 500 人模擬分數（J-19）')
+        elif f['線'] and f['模擬']<f['線']: red.append(f'{name}：模擬 {f["模擬"]} 低於及格線 {f["線"]}（J-19）')
+    for i,f in F.items():
+        if f['when']>now and i not in ids: (yel if cut else red).append(f"{f['acct']} {f['when']:%m-%d %H:%M}「{norm(f['text'])[:10]}」：送終審檔有、M 清單沒有")
+    for w in W:
+        when=T(w['when'])
+        if when>now and w['id'] not in ids: posts.append({'acct':w['acct'],'when':when,'text':w.get('text'),'name':f"{w['acct']} {when.astimezone(TPE):%m-%d %H:%M} {w['說明']}（網頁排）",'id':w['id'],'型態':None})
+    # 擋稿：和同帳號近 7 天已發的、以及其他待發稿比（W-18）
+    led=[e for e in load('發文履歷.json',{}).values() if (now-T(e['published_at'])).days<7]
+    for p in posts:
+        if not p['text']: continue
+        recent=[e['text'] for e in led if AT.get(e['account'])==p['acct']]+[q['text'] for q in posts if q['text'] and q['acct']==p['acct'] and q['when']<p['when']]
+        for v in check(p['text'],None,'原創',recent):
+            ex=EX.get(p['id']); 
+            if ex and ex['擋稿原因'] in v: yel.append(f"{p['name']}：{v}（例外：{ex['為什麼']}）")
+            else: red.append(f"{p['name']}：{v}")
+    # 過擋稿的稿記進產線紀錄（開工卡二：沒有紀錄的稿不能發；每日稽核靠這份比對）
+    lp=os.path.join(L,'產線紀錄.jsonl'); seen={norm(x.get('post')) for l in open(lp,encoding='utf-8') for x in json.loads(l)['results']}
+    ok=[p for p in posts if p['text'] and norm(p['text']) not in seen and not any(r.startswith(p['name']) for r in red)]
+    with open(lp,'a',encoding='utf-8') as h:
+        for p in ok: h.write(json.dumps({'time':now.isoformat(),'mode':'排程檢查','acct':p['acct'],'likes':'0','source':'','results':[{'writer':'claude-in-session','kind':'送終審定稿','post':p['text'],'gate':'程式擋稿','veto':[],'pass':True}]},ensure_ascii=False)+'\n')
+    # 每帳號每天 ≤4 篇、間隔 ≥60 分（W-24）；今天已發的也算
+    done=[{'acct':AT.get(e['account']),'when':T(e['published_at']),'name':'已發'} for e in led if AT.get(e['account'])]
+    by={}
+    for p in posts+done: by.setdefault((p['acct'],p['when'].astimezone(TPE).date()),[]).append(p)
+    for (a,d),P in sorted(by.items(),key=lambda x:(x[0][1],x[0][0])):
+        P.sort(key=lambda p:p['when'])
+        if not any(p['when']>now for p in P): continue
+        if len(P)>4: red.append(f'{a} {d:%m-%d} 共 {len(P)} 篇，超過 4 篇（W-24）')
+        for x,y in zip(P,P[1:]):
+            gap=(y['when']-x['when']).total_seconds()/60
+            if y['when']>now and gap<60: red.append(f"{y['name']}：和前一篇只隔 {gap:.0f} 分鐘（W-24）")
+    n={k:sum(p['型態']==k and p['acct'] in MAIN for p in posts) for k in ('純文字','圖','影片')}; tot=sum(n.values()) or 1
+    print('待發主力流量文：'+'、'.join(f'{k} {v} 篇（{v/tot:.0%}）' for k,v in n.items())+'；目標 40/30/30（A-15）')
+    print(f'檢查 {len(posts)} 篇，🔴 {len(red)}、🟡 {len(yel)}'); [print('🔴',x) for x in red]; [print('🟡',x) for x in yel]
+    sys.exit(bool(red))
+main()
