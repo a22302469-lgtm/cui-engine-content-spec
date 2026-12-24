@@ -41,7 +41,7 @@ def main():
     if both: print('兩邊合併：'+'、'.join(both))
     if go:
         for f in both:
-            a,b=[[l for l in open(os.path.join(x,f),encoding='utf-8').read().splitlines() if l.strip()] for x in (R,S)]
+            a,b=[[l for l in open(os.path.join(x,f),encoding='utf-8').read().split('\n') if l.strip()] for x in (R,S)]
             t='\n'.join(merge(f,a,b))+'\n'
             for x in (R,S): open(os.path.join(x,f),'w',encoding='utf-8').write(t)
         for L,x,y in ((back,S,R),(out,R,S)):
