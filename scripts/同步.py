@@ -7,7 +7,7 @@
 #   3. 紀錄/產線紀錄.jsonl、素材庫/爆文知識庫.jsonl、對照案例庫.jsonl、真實留言.jsonl、爆文原文庫.jsonl 兩邊都會有人寫 → 合在一起，都不丟（知識庫同一篇以倉庫那份為準）。
 #   4. 只在共用有的檔案不刪，列出來。
 #   5. 倉庫是公開的（Josh 12-25 決定維持公開）→ 任何檔案裡有金鑰就停下來，不複製。
-import sys,os,json,subprocess,fnmatch,shutil
+import sys,os,re,json,subprocess,fnmatch,shutil
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S='/mnt/project-files/business/AI寫文資料庫'
 SHARED=['模型實發試驗紀錄_KP阿哲.md','照發試驗紀錄_CE柚子.md','每日檢討紀錄.md','紀錄/主力帳號成效.md','紀錄/爆點筆記.md','紀錄/自家互動.jsonl',
         '紀錄/網頁排程.json','紀錄/M排程快照.json','紀錄/GPT排程_撤下備份_*.md','紀錄/送終審/*.md','紀錄/崗位日報/*.md','紀錄/評分原始/*','素材庫/每日爆文池.jsonl']
@@ -32,6 +32,8 @@ def main():
     shared=set(files(S))
     bad=[os.path.join(r,f) for r,L in ((R,repo),(S,shared)) for f in L if os.path.isfile(os.path.join(r,f)) and KEYS.search(open(os.path.join(r,f),encoding='utf-8',errors='ignore').read())]
     if bad: sys.exit('🔴 這些檔案有金鑰，倉庫是公開的，不能放：'+'、'.join(bad)+'\n先拿掉；如果已經推上 GitHub，那把金鑰要當成外洩，請 Josh 換掉')
+    bad=[f for f in repo if os.path.isfile(os.path.join(R,f)) and re.search(r'^(<{7}|>{7}) ',open(os.path.join(R,f),encoding='utf-8',errors='ignore').read(),re.M)]
+    if bad: sys.exit('🔴 這些檔案合併沒做完，還留著衝突標記，先修好再同步：'+'、'.join(bad))
     for f in sorted(repo|shared):
         a,b=os.path.join(R,f),os.path.join(S,f)
         if f in repo and f in shared and same(a,b): continue
