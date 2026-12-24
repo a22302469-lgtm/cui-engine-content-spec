@@ -1,0 +1,14 @@
+# 檢查 策略資料收件紀錄.json 並產生人看的 策略庫_白話版.md（S-16）。
+#   python3 -I scripts/策略庫.py
+import json,os,sys
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+D=json.load(open(f'{R}/策略資料收件紀錄.json',encoding='utf-8'))['records']
+CAT=['平台公開規範','怎麼寫','怎麼發','不能做','評審與模擬']; KIND=['官方','大樣本','個案','廠商觀點','自己的資料','推測']
+bad=[s.get('id') for s in D if any(not s.get(k) for k in('id','date','source_url','type','sample_size','key_points','decision','分類','我們怎麼用')) or s['分類'] not in CAT or s['type'] not in KIND]
+ids=[s['id'] for s in D]
+if bad or len(set(ids))<len(ids): sys.exit(f'欄位有問題 {bad}，或編號重複')
+o=f'# 策略庫（程式產生，不要手改）\n共 {len(D)} 條。括號是資料可信度：官方 > 大樣本 > 自己的資料 > 個案、廠商觀點 > 推測。\n'
+for c in CAT:
+    L=sorted((s for s in D if s['分類']==c),key=lambda s:KIND.index(s['type']))
+    if L: o+=f'\n## {c}\n'+''.join(f"- **（{s['type']}）{s['key_points']}**\n  - 我們怎麼用：{s['我們怎麼用']}\n  - 處理：{s['decision']}；樣本：{s['sample_size']}；來源：{s['source_url']}（{s['id']}）\n" for s in L)
+open(f'{R}/策略庫_白話版.md','w',encoding='utf-8').write(o); print(len(D),'條，欄位齊全')

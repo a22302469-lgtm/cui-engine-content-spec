@@ -41,7 +41,7 @@ def score(out):
             for i,t in p['comment'].items(): S[K[i]]['留言']+=1; S[K[i]]['句'].append(t)
             for i in p['share']: S[K[i]]['轉']+=1
     assert n==a['n'],f'{out} 只有 {n} 人'
-    for v in S.values(): v['總']=100*(v['停']+v['讚']+3*(v['留言']+v['轉']))/n  # 換算成每 100 人
+    for v in S.values(): v['總']=100*(v['讚']+3*v['轉'])/n  # 每 100 人。只算讚和轉：56 篇舊文回測，模擬留言和停留跟實際瀏覽關係弱（J-23，紀錄/回測_12-25.md）
     return a['kind'],S
 def report(dirs):
     R=[score(d) for d in dirs]; kind={k:v for x,_ in R for k,v in x.items()}
