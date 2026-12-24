@@ -3,14 +3,17 @@
 記：python3 -I scripts/退稿.py 記 批次.json
     批次.json＝{"日期":"2026-12-26","批次":"1226文","類型":"互批|評審","稿":[{"稿":"A-1","帳號":"CE","寫手":"段子手","第一行":"…","結果":"過|退","評審人數":12,"意見":[{"誰":"酸民","毛病":"編","理由":"…"}]}]}
     「毛病」由評審從下表挑代號；都不符合填 []；沒有這一欄才用關鍵字補，補的會標「自動」（關鍵字常漏，盡量由評審填）。只收打低分或否決的意見；評審人數填實際評了幾位。
+收：python3 -I scripts/退稿.py 收 紀錄/評分原始/<批>   從存檔的 評審/（_答案勿給評審.json、分數_*.json、題庫.json）和 互批/ 自動收，順便印出評審偏心多少，寫進 紀錄/評審偏心.jsonl
 教材：python3 -I scripts/退稿.py 教材     重做 紀錄/寫手教材.md（寫手開工必讀）
+查：python3 -I scripts/退稿.py 查 W03-3 或 W03     這篇（或這位寫手）被退的每一條理由，改稿前貼給寫手
 再犯：python3 -I scripts/退稿.py 再犯     每批每種毛病佔幾成，跟前三批比
 """
-import collections, datetime, json, os, re, statistics, sys
+import collections, datetime, glob, json, os, re, statistics, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG, OUT = os.path.join(R, '紀錄/退稿紀錄.jsonl'), os.path.join(R, '紀錄/寫手教材.md')
 RES = {'過': '最後有過', '退': '沒過', '不明': '結果沒留下'}
 MAIN = {'@hange440', '@kp888168', '@threadsengine01', '@yingwei.security'}
+BIAS = os.path.join(R, '紀錄/評審偏心.jsonl')
 VERIFY = os.path.join(R, '紀錄/退稿理由_對實際瀏覽.json')
 # 代號: (白話, 下次怎麼寫, 舊資料補分類用的關鍵字)
 T = {
@@ -35,8 +38,8 @@ def rows():
 def tag(s):
     return [k for k, v in T.items() if re.search(v[2], s)]
 
-def add(p):
-    b = json.load(open(p, encoding='utf-8')); have = {(r['批次'], r['稿']) for r in rows()}; n = 0
+def put(b):
+    have = {(r['批次'], r['稿']) for r in rows()}; n = 0
     with open(LOG, 'a', encoding='utf-8') as f:
         for d in b['稿']:
             if (b['批次'], d['稿']) in have: continue
@@ -49,6 +52,38 @@ def add(p):
                 o['毛病'] = m
             f.write(json.dumps({'日期': b['日期'], '批次': b['批次'], '類型': b['類型'], '來源': b.get('來源', ''), **d}, ensure_ascii=False) + '\n'); n += 1
     print(f'新增 {n} 篇，已有的跳過')
+
+IT = 'hook value real emo reply share tw flow fresh fit'.split()
+
+def collect(d):
+    d = d.rstrip('/'); name = os.path.basename(d); J = lambda f: json.load(open(f, encoding='utf-8')); day = name[:10]
+    sent = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(R, '紀錄/送終審/*.md')))
+    for suf, key, bank in (('', '_答案勿給評審.json', '題庫.json'), ('終稿_', '_終稿答案勿給評審.json', '題庫_終稿.json')):
+        if not os.path.exists(f'{d}/評審/{key}'): continue
+        K, B = J(f'{d}/評審/{key}'), {x[1]: x for x in J(f'{d}/評審/{bank}')}; draft, avg = {}, collections.defaultdict(lambda: collections.defaultdict(list))
+        for n in K:
+            for q, v in J(f'{d}/評審/分數_{suf}{n}.json').items():
+                k, i = K[n][q][:2]; sc = v['score'] if 'score' in v else sum(v[t] for t in IT); avg[n][k].append(sc)
+                if k == 'N':
+                    draft.setdefault(i, [])
+                    o = {'誰': n, '理由': v.get('why') or v.get('weak', '')}
+                    if v.get('veto'): o['否決'] = True
+                    if '毛病' in v: o['毛病'] = v['毛病']
+                    if sc < 50 or v.get('veto'): draft[i].append(o)
+        batch = name + ('終稿' if suf else '')
+        put({'日期': day, '批次': batch, '類型': '評審', '來源': d + '/評審', '稿': [{'稿': i, '帳號': B[i][2], '寫手': i.split('-')[0], '第一行': B[i][3].split('\n')[0], '結果': '過' if f'（{i}，' in sent else '退', '評審人數': len(K), '意見': o} for i, o in draft.items()]})
+        m = {k: statistics.mean(statistics.mean(a[k]) for a in avg.values() if a[k]) for k in 'NHL'}
+        line = {'批次': batch, '評審人數': len(K), '自家平均': round(m['N']), '真爆文平均': round(m['H']), '普通文平均': round(m['L'])}
+        line['偏心'] = line['自家平均'] - line['真爆文平均']
+        old = open(BIAS, encoding='utf-8').read() if os.path.exists(BIAS) else ''
+        if json.dumps(batch, ensure_ascii=False) not in old: open(BIAS, 'a', encoding='utf-8').write(json.dumps(line, ensure_ascii=False) + '\n')
+        print(f"{batch}：自家平均 {line['自家平均']}、真爆文 {line['真爆文平均']}、普通文 {line['普通文平均']}" + ('　🔴 評審給自家比真爆文高 10 分以上：這批分數只能淘汰最差的，不能拿來說稿子好' if line['偏心'] >= 10 else ''))
+    if os.path.exists(f'{d}/互批/編號對照.json'):
+        K = J(f'{d}/互批/編號對照.json'); W = {x['id']: x for f in glob.glob(f'{d}/寫手/*.json') for x in J(f)}; fs = sorted(glob.glob(f'{d}/互批/C*.json')); o = collections.defaultdict(list)
+        for f in fs:
+            c = J(f)
+            for q, t in c['kill'].items(): o[K[q]].append({'誰': os.path.basename(f)[:-5], '理由': t if isinstance(t, str) else t['理由'], **({} if isinstance(t, str) else {'毛病': t['毛病']})})
+        put({'日期': day, '批次': name + '互批', '類型': '互批', '來源': d + '/互批', '稿': [{'稿': i, '帳號': W[i]['acct'], '寫手': i.split('-')[0], '第一行': W[i]['text'].split('\n')[0], '結果': '退' if len(o[i]) * 2 >= len(fs) else '過', '評審人數': len(fs), '意見': o[i]} for i in K.values() if i in W]})
 
 def hit(r):
     """一篇稿「犯了」某毛病＝至少 2 位、而且占提意見的人兩成以上。"""
@@ -67,13 +102,23 @@ def table():
         for m in hit(r): rate[r['批次']][m] += 1
     return bs, n, {b: {m: rate[b][m] / n[b] for m in T} for b in bs}
 
+def state(bs, n, p, kind, last, m):
+    """某批的某毛病，跟同類型的前三批比。"""
+    old = [b for b in bs[:bs.index(last)] if kind[b] == kind[last]][-3:]; o = sum(p[b][m] * n[b] for b in old) / max(sum(n[b] for b in old), 1); x = p[last][m]
+    return '還沒有前一批' if not old else '再犯，沒改善' if x >= .3 and x >= o else '還在犯，有減少' if x >= .3 else '低於三成'
+
+def ask(who):
+    for r in rows():
+        if who in (r['稿'], r['寫手']):
+            print(f"\n{r['稿']}（{r['批次']}，{RES[r['結果']]}）{r['第一行']}")
+            for o in r['意見']: print(f"- {o['誰']}：{o['理由']}（{'、'.join(o['毛病']) or '沒分類'}）")
+
 def again():
     bs, n, p = table(); kind = {r['批次']: r['類型'] for r in rows()}
     print('互批是寫手自由挑、評審只收低分意見，兩種不能互比，只跟同類型的前三批比')
     print('毛病\t' + '\t'.join(f'{b}（{n[b]}篇）' for b in bs) + '\t最近一批對同類型前三批')
     for m in T:
-        old = [b for b in bs[:-1] if kind[b] == kind[bs[-1]]][-3:]; o = sum(p[b][m] * n[b] for b in old) / max(sum(n[b] for b in old), 1); x = p[bs[-1]][m]
-        s = '還沒有前一批' if not old else '再犯，沒改善' if x >= .3 and x >= o else '還在犯，有減少' if x >= .3 else '低於三成'
+        s = state(bs, n, p, kind, bs[-1], m)
         print(f'{m}\t' + '\t'.join(f'{p[b][m]:.0%}' for b in bs) + '\t' + s)
 
 def real():
@@ -85,17 +130,18 @@ def real():
     a = sorted((x['24h']['views'] / max(med[x['account']], 10), x['24h']['views'], x['account'], ' '.join(x['text'].split())[:60])
                for x in h if not re.search('酷澎|http', x['text']) and '冷知識' not in x['text'][:12])
     f = lambda t: f'- {t[1]} 次（{t[2]} 平常的 {t[0]:.1f} 倍）：{t[3]}'
-    return ['## 真實成績（比評審的話重要）', '跟自己帳號平常比，最好的：'] + [f(t) for t in a[:-6:-1]] + ['', '最差的：'] + [f(t) for t in a[:5]] + ['']
+    return ['## 真實成績（比評審的話重要）', '帳號平常的瀏覽（最近 14 天中位，送終審檔的「預估瀏覽」就填這個）：' + '、'.join(f'{k} {v:.0f}' for k, v in sorted(med.items())), '', '跟自己帳號平常比，最好的：'] + [f(t) for t in a[:-6:-1]] + ['', '最差的：'] + [f(t) for t in a[:5]] + ['']
 
 def lesson():
     rs = rows(); bs, n, p = table(); last = bs[-1]
     ver = json.load(open(VERIFY, encoding='utf-8')) if os.path.exists(VERIFY) else {}
+    kind = {r['批次']: r['類型'] for r in rs}; watch = [m for m in T if any('犯' in state(bs, n, p, kind, [b for b in bs if kind[b] == k][-1], m) for k in set(kind.values()))]
     top = sorted(T, key=lambda m: (-ver.get(m, {}).get('要緊', 0), -p[last][m]))  # 對過真實瀏覽、確定有害的排前面
     o = [f'# 寫手教材（開工必讀，程式自動產生，不要手改）', '',
          f'共 {len(rs)} 篇稿的評審意見，最近一批是「{last}」（{n[last]} 篇）。這是評審的看法，不是流量證明；有對過實際瀏覽的會另外寫。',
-         '寫之前全部看完，交稿時每篇填「避開」：這篇怎麼避開前三種毛病。**不能只換字，要換寫法；也不要為了避開一種又犯另一種**（12-24 就是這樣：第一輪被嫌老梗，第三輪老梗少了，換成每篇都被嫌像編的）。', ''] + real() + ['## 常被退的毛病']
+         '寫之前全部看完，交稿時每篇填「避開」：這篇怎麼避開前三種毛病。**不能只換字，要換寫法；也不要為了避開一種又犯另一種**（12-24 就是這樣：第一輪被嫌老梗，第三輪老梗少了，換成每篇都被嫌像編的）。', ''] + ['## 前面講過又犯的', '\n'.join(f'- {m}：{T[m][0]}' + ('。對過實際瀏覽看不出影響，順手改就好，不要為它犧牲故事' if m in ver and not ver[m]['要緊'] else '') for m in watch) or '目前沒有', ''] + real() + ['## 常被退的毛病']
     for i, m in enumerate(top, 1):
-        if p[last][m] < .1 and i > 5: continue
+        if p[last][m] < .1 and i > 5 and m not in watch: continue
         ex = [(len([1 for q in r['意見'] if m in q['毛病']]), r) for r in rs if r['批次'] == last and m in hit(r)]
         ex.sort(key=lambda t: -t[0])
         o.append(f'### {i}. {m}：{T[m][0]}')
@@ -110,7 +156,9 @@ def lesson():
 
 if __name__ == '__main__':
     c = sys.argv[1] if len(sys.argv) > 1 else ''
-    if c == '記': add(sys.argv[2]); lesson()
+    if c == '記': put(json.load(open(sys.argv[2], encoding='utf-8'))); lesson()
+    elif c == '收': collect(sys.argv[2]); lesson()
+    elif c == '查': ask(sys.argv[2])
     elif c == '教材': lesson()
     elif c == '再犯': again()
     else: sys.exit(__doc__)
