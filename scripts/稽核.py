@@ -6,6 +6,8 @@
 #   1. 發文履歷：每篇文一筆，記下 24 小時、7 天的成效（第一次看到它滿 24h／7d 時的數字）。
 #   2. 稽核：產線帳號發出的文，有沒有對到「產線紀錄」裡擋稿過關的稿；對不到或對到沒過關的就標紅。
 #   3. 沒爆檢討（L-07）：每篇滿 24h 的文，跟帳號最近 10 篇瀏覽中位數比，判定 爆／正常／文章問題／帳號問題／帳號未暖。
+# 手動發帳號在 紀錄/手動發文帳號.json，格式 {"@帳號":{"起":"YYYY-MM-DD","已確認手動":[文中字串]}}：已確認手動的那幾篇，加上從「起」那天起沒對到產線、網頁排程、M 排程紀錄的貼文標「手動發」，不標紅，也不算進帳號基準與原型成效（Josh 12-25 03:31 按卡：YI 有他或同事自己發的文）。
+#   M 排程紀錄（紀錄/M排程紀錄.json）由每次稽核從 紀錄/M排程快照.json 累積；經 M 發出但沒走流程的照樣標紅。
 # 產線帳號清單在 紀錄/產線帳號.json，格式 {"@帳號":"從哪天起 YYYY-MM-DD（台北）"}：從那天起每篇都要走產線，不然標紅；其他帳號只記成效。
 # M 網頁排的稿（1 元文、導購串文）看 紀錄/網頁排程.json：同帳號、時間差 15 分鐘內就算我們排的。
 import json,sys,os,re,statistics,datetime as dt
@@ -23,6 +25,11 @@ def main():
     pipeline_accts=load(os.path.join(L,'產線帳號.json'),{})
     tpe=dt.timezone(dt.timedelta(hours=8)); short={'@threadsengine01':'CE','@kp888168':'KP','@hange440':'柚子','@yingwei.security':'YI','@caijiayan509':'佳妍'}
     web=[(w['acct'],T(w['when'])) for w in load(os.path.join(L,'網頁排程.json'),[])]
+    manual=load(os.path.join(L,'手動發文帳號.json'),{})
+    mlog_p=os.path.join(L,'M排程紀錄.json'); mlog=load(mlog_p,{})
+    for s in load(os.path.join(L,'M排程快照.json'),{}).get('schedules',[]): mlog[s['id']]={'account':s['account'],'publish_at':s['publish_at']}
+    json.dump(mlog,open(mlog_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    via_m=lambda acct,t:any(s['account']==short.get(acct) and abs((T(s['publish_at'])-t).total_seconds())<=900 for s in mlog.values())
     # 產線紀錄：正規化文字 → 是否過擋稿、寫手、時間
     made={}
     lp=os.path.join(L,'產線紀錄.jsonl')
@@ -40,11 +47,12 @@ def main():
             e["產線"]= "過擋稿" if m and m["pass"] else ("沒過擋稿" if m else "沒走產線")
             if m: e["寫手"]=m["writer"]
             elif any(a==short.get(acct) and abs((T(p["published_at"])-w).total_seconds())<=900 for a,w in web): e["產線"]="網頁排程稿"
+            elif acct in manual and (any(k in p["text"] for k in manual[acct].get("已確認手動",[])) or (T(p["published_at"]).astimezone(tpe).date().isoformat()>=manual[acct]["起"] and not via_m(acct,T(p["published_at"])))): e["產線"]="手動發"
             met={k:p.get(k,0) for k in ("views","likes","replies","reposts","quotes")}
             e["最新"]=dict(met,抓取=snap["抓取時間"],小時=round(age,1))
             if age>=24 and "24h" not in e: e["24h"]=dict(met,小時=round(age,1))
             if age>=168 and "7d" not in e: e["7d"]=dict(met,小時=round(age,1))
-            if acct in pipeline_accts and T(p["published_at"]).astimezone(tpe).date().isoformat()>=pipeline_accts[acct] and e["產線"] not in ("過擋稿","網頁排程稿") and not e.get("已警報"):
+            if acct in pipeline_accts and T(p["published_at"]).astimezone(tpe).date().isoformat()>=pipeline_accts[acct] and e["產線"] not in ("過擋稿","網頁排程稿","手動發") and not e.get("已警報"):
                 alarms.append(f"{acct} {p['published_at'][:16]}「{norm(p['text'])[:20]}…」：{e['產線']}"); e["已警報"]=True
     # 沒爆檢討（L-07）
     by={}
@@ -52,8 +60,12 @@ def main():
     for acct,es in by.items():
         es.sort(key=lambda e:e["published_at"])
         for i,e in enumerate(es):
-            if "24h" not in e or "判定" in e: continue
-            prev=[x["24h"]["views"] for x in es[:i] if "24h" in x][-10:]
+            if "24h" not in e: continue
+            if e.get("產線")=="手動發":
+                if not e.get("判定","").startswith("手動發"): e["判定"]="手動發（不評，成績分開看）"; rows.append((acct,e))
+                continue
+            if "判定" in e: continue
+            prev=[x["24h"]["views"] for x in es[:i] if "24h" in x and x.get("產線")!="手動發"][-10:]
             v=e["24h"]["views"]
             if len(prev)<3: e["判定"]="樣本不足（帳號前 3 篇不判定）"
             elif max(prev+[v])<20: e["判定"]="帳號未暖（不評文章好壞，只看互動率）"

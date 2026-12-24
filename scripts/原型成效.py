@@ -9,7 +9,7 @@ load=lambda n:json.load(open(os.path.join(L,n),encoding='utf-8'))
 views=lambda e:(e.get('24h') or e['最新'])['views']
 def main():
     led=load('發文履歷.json'); tag=load('原型標籤.json')
-    own={k:e for k,e in led.items() if e['account'] in MAIN}
+    own={k:e for k,e in led.items() if e['account'] in MAIN and e.get('產線')!='手動發'}  # 手動發（Josh 或同事自己發）分開看
     old={k:e for k,e in own.items() if e['最新']['小時']>=24}
     rows=[]
     for k,e in old.items():
