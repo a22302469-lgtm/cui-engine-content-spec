@@ -1,7 +1,8 @@
 # 發文前總檢查：把 M 上還沒發的稿逐篇對 Josh 的規範，不靠人記得。
 # 用法：python3 -I scripts/排程檢查.py <M排程快照.json> [現在時間 ISO，測試用]
 # 快照＝每日例行用 M 的 list_schedules（不帶 account_id）讀到的清單，存成
-#   {"抓取時間":"...Z","schedules":[{"id","account":"CE","publish_at":"...Z","開頭":"主文前 10 字"}]}
+#   {"抓取時間":"...Z","schedules":[{"id","account":"CE","publish_at":"...Z","開頭":"主文前 10 字"}],"待發數":{"CE":13,…9 個帳號}}
+#   待發數＝每個帳號 analytics_insights 的 breakdown.scheduled。清單會被截斷，這個數字不會，用來抓「M 上有、我們沒紀錄」的稿。
 # 主文、圖或影片、模擬分數從 紀錄/送終審/<日期>.md 讀；M 網頁排的稿（1 元文、導購串文）從 紀錄/網頁排程.json 讀。
 # 重要：M 的 list_schedules 一次最多給 25 篇、舊的不會出現（12-25 觀察），所以清單裡沒有 ≠ 被刪掉。
 # 🔴＝違反規範，要處理；🟡＝提醒。有 🔴 時結束碼 1。
@@ -48,6 +49,18 @@ def main():
     for w in W:
         when=T(w['when'])
         if when>now and w['id'] not in ids: posts.append({'acct':w['acct'],'when':when,'text':w.get('text'),'name':f"{w['acct']} {when.astimezone(TPE):%m-%d %H:%M} {w['說明']}（網頁排）",'id':w['id'],'型態':None})
+    cnt=snap.get('待發數')
+    if not cnt: red.append('快照沒有「待發數」，抓不到清單以外的稿（M-01）')
+    else:
+        got=T(snap['抓取時間']); mine={}
+        for p in posts:
+            if p['when']>got: mine[p['acct']]=mine.get(p['acct'],0)+1
+        for i,f in F.items():
+            if f['when']>max(now,got) and i not in ids: mine[f['acct']]=mine.get(f['acct'],0)+1
+        for a in sorted(set(cnt)|set(mine)):
+            m,o=cnt.get(a,0),mine.get(a,0)
+            if m>o: red.append(f'{a}：M 說待發 {m} 篇，我們只有 {o} 篇的紀錄，有 {m-o} 篇來路不明（M-01）；到 M 網頁排程頁找出來，補進 網頁排程.json')
+            elif m<o: red.append(f'{a}：M 說待發 {m} 篇，我們有 {o} 篇的紀錄，有 {o-m} 篇可能被刪或沒排成')
     # 擋稿：和同帳號近 7 天已發的、以及其他待發稿比（W-18）
     led=[e for e in load('發文履歷.json',{}).values() if (now-T(e['published_at'])).days<7]
     for p in posts:
