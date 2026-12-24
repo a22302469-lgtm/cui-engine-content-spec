@@ -78,13 +78,13 @@ def quality():
     """每日品質表：同一把尺看每一天，哪天掉下來一眼看到"""
     by={}
     for p in full.drafts(): by.setdefault(p['預定'][:10],[]).append(p)
-    o=['## 每日品質表（四個主力帳號，看發文日）','| 發文日 | 篇數 | 有原型 | 答了六題 | 有模擬分且過線 | 邊緣或重測才過 | 文字／圖／影片 |','|---|---|---|---|---|---|---|']
+    o=['## 每日品質表（四個主力帳號，看發文日）','| 發文日 | 篇數 | 有原型 | 答了六題 | 有模擬分且過線 | 只過新線或重測才過 | 文字／圖／影片 |','|---|---|---|---|---|---|---|']
     for day in sorted(by)[-10:]:
         P=by[day]; k=len(P); f=lambda c:f'{sum(map(bool,c))}/{k}'
-        o.append(f"| {day} | {k} | {f(p['原型'] for p in P)} | {f(p['六題'] for p in P)}"+f" | {f(p['模擬分'] is not None and (not p['及格線'] or p['模擬分']>=p['及格線']) for p in P)} | {f(re.search('邊緣|重測',p.get('備註') or '') for p in P)} | {'／'.join(str(sum(p['型態']==t for p in P)) for t in ('文字','圖','影片'))} |")
+        o.append(f"| {day} | {k} | {f(p['原型'] for p in P)} | {f(p['六題'] for p in P)}"+f" | {f(p['模擬分'] is not None and (not p['及格線'] or p['模擬分']>=p['及格線']) for p in P)} | {f(re.search('邊緣|重測|只過新線',p.get('備註') or '') for p in P)} | {'／'.join(str(sum(p['型態']==t for p in P)) for t in ('文字','圖','影片'))} |")
     led=js(f'{L}/發文履歷.json',{}); v=[e['最新']['views'] for e in led.values() if e['account'] in MAIN and e['最新']['小時']>=24 and e['published_at'][:10]>=str(max(dt.date.fromisoformat(x['published_at'][:10]) for x in led.values())-dt.timedelta(days=7))]
     o+=['',f"**成果（四個主力帳號近 7 天、滿 24 小時的 {len(v)} 篇）：瀏覽中位 {statistics.median(v) if v else '無'}，最高 {max(v,default=0)}，破 500 {sum(x>=500 for x in v)} 篇，破 1,000 {sum(x>=1000 for x in v)} 篇。** 上面全綠只代表工作有交，不代表稿子好；好不好看這一行。"]
-    return o+['','標準：原型、六題、模擬過線都要全滿；「邊緣或重測才過」越少越好，超過一半就要在檢討紀錄寫原因。']
+    return o+['','標準：原型、六題、模擬過線都要全滿；「只過新線或重測才過」越少越好，超過一半就要在檢討紀錄寫原因。']
 def main():
     now=dt.datetime.now(TPE); D=sys.argv[1] if len(sys.argv)>1 else str((now-dt.timedelta(hours=11,minutes=53)).date()); R=check(D); red=sum(c=='🔴' for _,c,_ in R)
     o=[f'# 崗位日報 {D}（程式產生，不要手改）',f'🔴 {red}、🟡 {sum(c=="🟡" for _,c,_ in R)}、✅ {sum(c=="✅" for _,c,_ in R)}','','| 崗位 | 結果 | 看到什麼 |','|---|---|---|']+[f'| {a} | {c} | {t} |' for a,c,t in R]+['']+quality()
