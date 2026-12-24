@@ -30,7 +30,7 @@ def drafts():
                 原型=src[1] if src else None,策略=src[2] if src else None,等級=src[3] if src else None,六題=six[1] if six and len([x for x in six[1].split('｜') if x.strip()])>=5 else None)
 def main():
     led=json.load(open(f'{L}/發文履歷.json',encoding='utf-8')); tag=json.load(open(f'{L}/原型標籤.json',encoding='utf-8')); out=[]
-    kb={json.loads(l)['貼文代碼'] for l in open(f'{os.path.dirname(L)}/素材庫/爆文知識庫.jsonl',encoding='utf-8') if l.strip()}
+    kb={json.loads(l)['貼文代碼'] for l in open(f'{os.path.dirname(L)}/素材庫/爆文知識庫.jsonl',encoding='utf-8') if l.strip()}|{e['貼文代碼'] for l in open(f'{os.path.dirname(L)}/素材庫/對照案例庫.jsonl',encoding='utf-8') if l.strip() for e in [json.loads(l)] if e['類別']=='小帳號爆文'}
     find={(e['account'],norm(e['text'])):(i,e) for i,e in led.items()}
     for d in drafts():
         i,e=find.get((d['帳號'],norm(d['主文'])),(None,{})); d.update(Threads編號=i,成效24h=e.get('24h'),成效7d=e.get('7d'),最新=e.get('最新'),判定=e.get('判定'),題材=tag.get(i,{}).get('theme'),寫法=tag.get(i,{}).get('shape'))
