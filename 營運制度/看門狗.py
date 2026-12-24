@@ -98,13 +98,37 @@ def queue(now):
             if left<=x.get('提前提醒',2): out.append(('🟡',f'{tag}：剩 {left} 天'))
         if x['狀態']=='進行中' and (day-D(x['更新日'])).days>4: out.append(('🟡',f'{tag}：進行中但 {(day-D(x["更新日"])).days} 天沒動'))
     return out+[('✅',f"佇列：{'、'.join(f'{s} {sum(x["狀態"]==s for x in q)}' for s in ('待辦','進行中','等 Josh','完成'))}")]
+KEYS=re.compile(r'sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|xox[abprs]-[\w-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY')
+def exposed(root=os.path.dirname(H)):
+    """倉庫是公開的（Josh 12-25 03:52 同意維持），所以每天查有沒有金鑰混進來；只報檔名，不印內容"""
+    bad=[]; n=0
+    for d,ds,fs in os.walk(root):
+        ds[:]=[x for x in ds if x not in ('.git','__pycache__')]
+        for f in fs:
+            p=os.path.join(d,f)
+            if os.path.getsize(p)>5_000_000: continue
+            n+=1
+            if KEYS.search(open(p,encoding='utf-8',errors='ignore').read()): bad.append(os.path.relpath(p,root))
+    return [('🔴',f'{x} 裡有像金鑰的字串，倉庫是公開的，要立刻移除並換掉那把金鑰') for x in bad] or [('✅',f'掃過 {n} 個檔，沒有像金鑰的字串')]
+def rounds(now):
+    """全面檢查：有沒有按時做、有沒有一直看同樣的角度、上一輪的改善有沒有回頭驗"""
+    p=os.path.join(S,'全面檢查/檢查地圖.json')
+    if not os.path.exists(p): return [('🔴','檢查地圖.json 不見了')]
+    R_=json.load(open(p,encoding='utf-8'))['輪次']; D=dt.date.fromisoformat; day=now.date(); last=R_[-1]; out=[]
+    if (day-D(last['日期'])).days>last.get('隔幾天',8): out.append(('🔴',f"全面檢查上一輪是 {last['日期']}，超過 {last.get('隔幾天',8)} 天沒做"))
+    seen={a for r in R_[-8:-1] for a in r['角度']}; new=[a for a in last['角度'] if a not in seen]
+    if len(new)<3: out.append(('🔴',f"第 {last['輪']} 輪只有 {len(new)} 個新角度，至少要 3 個，是在重複檢查"))
+    for r in R_:
+        for x in r['改善']:
+            if not x.get('結果') and D(x['追蹤日'])<day: out.append(('🔴',f"第 {r['輪']} 輪改善沒回頭驗：{x['事項']}（該在 {x['追蹤日']} 驗）"))
+    return out+[('✅',f"全面檢查第 {last['輪']} 輪 {last['日期']}，新角度 {len(new)} 個")]
 def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE); out=[]
     if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
-    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('佇列',queue(now))):
+    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('佇列',queue(now)),('全面檢查',rounds(now)),('對外風險',exposed())):
         out.append((None,title)); out+=rows
     n=lambda c:sum(a==c for a,_ in out)
     print(f'看門狗 {now:%Y-%m-%d %H:%M}（台北）：🔴 {n("🔴")}、🟡 {n("🟡")}、✅ {n("✅")}')
     for a,b in out: print(f'\n【{b}】' if a is None else f'{a} {b}')
     sys.exit(n('🔴')>0)
-main()
+if __name__=='__main__': main()
