@@ -1,0 +1,57 @@
+# 模擬 500 位觀眾（J-19）。做法、及格線、限制見 紀錄/百人模擬.md
+# 1. python3 -I scripts/模擬觀眾.py 建 <輸出目錄> <候選.json> <種子> [人數，預設 500]   候選.json：{"名稱":"主文\n[圖 絕對路徑]", ...}
+# 2. 每 25 人開一個獨立助手（500 人＝20 個），第 b 個讀 scripts/prompts/模擬觀眾.md 和 <輸出目錄>/feed<b>.md，輸出 <輸出目錄>/out<b>.json
+# 3. python3 -I scripts/模擬觀眾.py 算 <輸出目錄> [<另一批目錄> ...]   多批會取平均
+import json,os,random,re,shutil,sys
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JOBS=['工廠作業員','護理師','超商店員','國小老師','工程師','業務','會計','家庭主婦','美髮師','外送員','公務員','設計師','餐飲內場','保險業務','自營小店老闆','行政助理','物流司機','牙助','房仲','倉管','待業中']
+LIKES=['追劇','貓狗','棒球','動漫','美妝','育兒','股票','旅遊','咖啡','健身','手遊','韓團','做菜','汽機車','星座','迷因','烘焙','植物','登山','什麼都看一點']
+FAMILY=['單身獨居','跟爸媽住','有伴侶沒結婚','已婚無小孩','已婚有幼兒','單親','跟室友住']
+MOOD=['極度不耐煩，一秒就滑','上班偷滑，怕被看到','睡前放空','通勤人擠人','心情不好','無聊想找人聊','只想看好笑的','愛吐槽別人','只潛水從不留言','愛標朋友','懷疑是小編或 AI 就滑走','愛講自己的事']
+def person(r,i):
+    lo,hi=r.choices([(16,19),(20,24),(25,34),(35,44),(45,54),(55,68)],[8,24,32,20,11,5])[0]; age=r.randint(lo,hi)
+    job='學生' if age<20 else r.choice(['大學生','研究生']) if age<25 and r.random()<.4 else '退休' if age>61 else r.choice(JOBS)
+    home=r.choice(['跟爸媽住','跟室友住']) if age<25 else r.choice(FAMILY if age<40 else FAMILY+['已婚小孩國中以上']*3)
+    return f"{i+1:03}｜{age}歲{r.choice('男女')}｜{job}｜{home}｜喜歡{'、'.join(r.sample(LIKES,2))}｜{r.choice(MOOD)}"
+PER=25
+def build(out,cand,seed,n=500):
+    n=int(n)
+    r=random.Random(int(seed)); os.makedirs(out,exist_ok=True)
+    items=json.load(open(f'{ROOT}/素材庫/校準題/校準題.json')); items={k:dict(v,t=v['t'].replace('{根}',ROOT)) for k,v in items.items()}
+    items.update({'N_'+k:{'k':'N','t':t} for k,t in json.load(open(cand)).items()})
+    names={}  # 圖改成中性檔名，助手才看不出哪張是我們的
+    def hide(m):
+        p=m.group(0)
+        if p not in names: names[p]=f'{os.path.abspath(out)}/{r.randrange(10**6):06}'+os.path.splitext(p)[1]; shutil.copy(p,names[p])
+        return names[p]
+    for v in items.values(): v['t']=re.sub(r'/[^\s\]，；]+\.(?:jpg|png)',hide,v['t'])
+    people=[person(r,i) for i in range(n)]; key={}
+    for b in range(n//PER):
+        order=list(items); r.shuffle(order); key[b]={f'{i+1:02}':x for i,x in enumerate(order)}
+        s=f'# 這 {PER} 個人各自在滑 Threads\n'+'\n'.join(people[b*PER:b*PER+PER])+f'\n\n# 他們會依序滑到這 {len(order)} 則（作者都是沒聽過的小帳號）\n'
+        s+=''.join(f'\n## {i+1:02}\n{items[x]["t"]}\n' for i,x in enumerate(order)); open(f'{out}/feed{b}.md','w').write(s)
+    json.dump({'key':key,'kind':{x:items[x]['k'] for x in items},'n':n},open(out.rstrip('/')+'_答案勿給助手.json','w'),ensure_ascii=False)
+def score(out):
+    a=json.load(open(out.rstrip('/')+'_答案勿給助手.json')); S={x:{'停':0,'讚':0,'留言':0,'轉':0,'句':[]} for x in a['kind']}; n=0
+    for b in range(len(a['key'])):
+        for p in json.load(open(f'{out}/out{b}.json')):
+            n+=1; K=a['key'][str(b)]
+            for i in p['stop']: S[K[i]]['停']+=1
+            for i in p['like']: S[K[i]]['讚']+=1
+            for i,t in p['comment'].items(): S[K[i]]['留言']+=1; S[K[i]]['句'].append(t)
+            for i in p['share']: S[K[i]]['轉']+=1
+    assert n==a['n'],f'{out} 只有 {n} 人'
+    for v in S.values(): v['總']=100*(v['停']+v['讚']+3*(v['留言']+v['轉']))/n  # 換算成每 100 人
+    return a['kind'],S
+def report(dirs):
+    R=[score(d) for d in dirs]; kind={k:v for x,_ in R for k,v in x.items()}
+    avg={x:[s[x]['總'] for _,s in R if x in s] for x in kind}; m={x:sum(v)/len(v) for x,v in avg.items()}
+    H=[m[x] for x in kind if kind[x]=='H']; L=[m[x] for x in kind if kind[x]=='L']
+    auc=sum((h>l)+.5*(h==l) for h in H for l in L)/(len(H)*len(L))
+    mid=sorted(H)[len(H)//2]; top=max(L)  # 及格線跟同一批的真爆文、真沒流量文比，題數變了也能用
+    print(f'分辨力 {auc:.2f}（0.5＝亂猜；低於 0.70 這批作廢重跑）　真爆文中位 {mid:.0f}　真沒流量文最高 {top:.0f}')
+    for x in sorted((x for x in kind if kind[x]=='N'),key=lambda x:-m[x]):
+        s=[r[x] for _,r in R if x in r]; w='過' if m[x]>=max(mid,top) else '邊緣' if m[x]>=min(mid,top) else '重改'
+        print(f"{w}　{x[2:]}　{m[x]:.0f} {[round(y) for y in avg[x]]}　停{sum(v['停'] for v in s)} 讚{sum(v['讚'] for v in s)} 留{sum(v['留言'] for v in s)} 轉{sum(v['轉'] for v in s)}　{' / '.join(t for v in s for t in v['句'])[:100]}")
+if __name__=='__main__':
+    build(*sys.argv[2:6]) if sys.argv[1]=='建' else report(sys.argv[2:])

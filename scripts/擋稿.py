@@ -34,5 +34,9 @@ def check(post,src=None,kind="原創",recent=None):
     if re.search(r"留言告訴我",post): v.append("禁用結尾（W-10）")
     if len(EMOJI.findall(post))>1: v.append("emoji 超過 1 個")
     if len(post)>500: v.append("超過 500 字（J-09）")
+    if kind=="改寫" and src:  # A-14：沿用結構，不抄句子（12-24）
+        a,b=(re.sub(r"[\W_]","",t) for t in (post,src)); n=8
+        same=next((a[i:i+n] for i in range(len(a)-n+1) if a[i:i+n] in b),None)
+        same and v.append("和原文連續 8 字以上相同："+same+"…（近乎照抄，A-14）")
     if kind=="改寫" and src and len(post)>len(src)*1.3: v.append(f"改寫比原文長超過三成（{len(post)}/{len(src)}）")
     return v
