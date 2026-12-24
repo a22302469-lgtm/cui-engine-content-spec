@@ -131,4 +131,4 @@ def main():
     print(f'看門狗 {now:%Y-%m-%d %H:%M}（台北）：🔴 {n("🔴")}、🟡 {n("🟡")}、✅ {n("✅")}')
     for a,b in out: print(f'\n【{b}】' if a is None else f'{a} {b}')
     sys.exit(n('🔴')>0)
-main()
+if __name__=='__main__': main()

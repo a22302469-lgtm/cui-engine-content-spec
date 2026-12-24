@@ -6,6 +6,7 @@
 #   2. 其他檔案以倉庫為準 → 複製到共用。但共用那份如果不是倉庫任何一版（＝有人直接改過），就不蓋，列出來請人看。
 #   3. 紀錄/產線紀錄.jsonl、素材庫/爆文知識庫.jsonl、對照案例庫.jsonl、真實留言.jsonl 兩邊都會有人寫 → 合在一起，都不丟（知識庫同一篇以倉庫那份為準）。
 #   4. 只在共用有的檔案不刪，列出來。
+#   5. 倉庫是公開的（Josh 12-25 決定維持公開）→ 任何檔案裡有金鑰就停下來，不複製。
 import sys,os,json,subprocess,fnmatch,shutil
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S='/mnt/project-files/business/AI寫文資料庫'
 SHARED=['模型實發試驗紀錄_KP阿哲.md','照發試驗紀錄_CE柚子.md','每日檢討紀錄.md','紀錄/主力帳號成效.md','紀錄/爆點筆記.md',
@@ -14,6 +15,7 @@ UNION=['紀錄/產線紀錄.jsonl','素材庫/爆文知識庫.jsonl','素材庫/
 def merge(f,a,b):
     if f==UNION[0]: return sorted(dict.fromkeys(b+a),key=lambda l:json.loads(l)['time'])
     k=lambda l:(json.loads(l)['貼文代碼'],json.loads(l).get('留言') if f==UNION[3] else None); have={k(l) for l in a}; return a+[l for l in b if k(l) not in have]
+sys.path.insert(0,os.path.join(R,'營運制度')); from 看門狗 import KEYS
 is_shared=lambda f:any(fnmatch.fnmatch(f,p) for p in SHARED)
 git=lambda *a:subprocess.run(['git','-C',R,'-c','core.quotepath=off',*a],capture_output=True,text=True)
 def files(root):
@@ -28,6 +30,8 @@ def main():
     if git('merge-base','--is-ancestor','origin/main','HEAD').returncode: sys.exit('倉庫不是最新：先 git fetch origin main 並合併，否則會用舊版蓋掉共用')
     repo=set(git('ls-files').stdout.splitlines())|set(git('ls-files','-o','--exclude-standard').stdout.splitlines()); repo.discard('.gitignore')
     shared=set(files(S))
+    bad=[os.path.join(r,f) for r,L in ((R,repo),(S,shared)) for f in L if os.path.isfile(os.path.join(r,f)) and KEYS.search(open(os.path.join(r,f),encoding='utf-8',errors='ignore').read())]
+    if bad: sys.exit('🔴 這些檔案有金鑰，倉庫是公開的，不能放：'+'、'.join(bad)+'\n先拿掉；如果已經推上 GitHub，那把金鑰要當成外洩，請 Josh 換掉')
     for f in sorted(repo|shared):
         a,b=os.path.join(R,f),os.path.join(S,f)
         if f in repo and f in shared and same(a,b): continue

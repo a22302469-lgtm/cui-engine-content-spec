@@ -401,6 +401,38 @@
    "我們怎麼用": "不因為像 AI 就退稿，也不為了去編味重寫",
    "affects_rules": "",
    "decision": "不採用"
+  },
+  {
+   "id": "S-025",
+   "分類": "怎麼發",
+   "source_url": "https://promptslove.com/blog/i-scraped-threads-posts-to-find-what-went-viral-research/",
+   "type": "大樣本",
+   "sample_size": "12,045 篇（滿 3 天的 4,247 篇），看讚數，題材是 AI 與科技，只有一天",
+   "key_points": "同一位作者自己比：有圖或影片的約是純文字的 2 倍讚；影片單獨看 0.95 倍（0.55–1.4），等於沒有比較好；長短看不出差別",
+   "我們怎麼用": "有笑點的圖值得做；不要因為「影片比較會紅」就硬做影片",
+   "decision": "強化",
+   "date": "2026-12-25",
+   "level": "觀察",
+   "trial_accounts": "四個主力帳號",
+   "review_date": "2027-01-25",
+   "result": "",
+   "affects_rules": "A-15、V-01"
+  },
+  {
+   "id": "S-026",
+   "分類": "怎麼發",
+   "source_url": "M 成效（12-25 台北 03:55 讀）",
+   "type": "自己的資料",
+   "sample_size": "影片 10 篇：自己做的 6 篇，YI 手動發的 4 篇",
+   "key_points": "影片不管是經 M 發還是人手動在 Threads 發，都不到 15 瀏覽；所以不像是 M 上傳方式的問題（推論）",
+   "我們怎麼用": "12/25–28 排好的 7 支照發當驗證；要不要續做三成影片請 Josh 決定",
+   "decision": "新增",
+   "date": "2026-12-25",
+   "level": "觀察",
+   "affects_rules": "A-15",
+   "trial_accounts": "四個主力帳號",
+   "review_date": "2027-01-25",
+   "result": ""
   }
  ]
 }
