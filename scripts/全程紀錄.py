@@ -1,7 +1,7 @@
 # 每篇文從來源到成效串成一筆（唯一編號＝M 編號），順便算寫手、評審、模擬觀眾的考核數字。只讀別的紀錄，不改它們。
 #   python3 -I scripts/全程紀錄.py        產生 紀錄/全程紀錄.json、紀錄/全程紀錄.md
 # 來源：紀錄/送終審/*.md（稿、代號、模擬分、及格線、M 編號、原型、策略）、紀錄/二選一名次_*.md、紀錄/發文履歷.json（成效）、紀錄/原型標籤.json（題材、寫法）
-# 送終審檔每篇要有一行「原型：<爆文知識庫的貼文代碼>｜策略：<S 編號或無>｜等級：<S/A/B/C>」，沒有就列在缺項；下一行「六題：給誰看｜為什麼停｜為什麼看完｜為什麼留言或轉｜最像哪篇、差在哪」（五格都要有字）。
+# 送終審檔每篇要有一行「原型：<爆文知識庫的貼文代碼>｜策略：<S 編號或無>｜等級：<S/A/B/C>」，沒有、或代碼不在爆文知識庫裡，就列在缺項；下一行「六題：給誰看｜為什麼停｜為什麼看完｜為什麼留言或轉｜最像哪篇、差在哪」（五格都要有字）。
 import json,os,re,glob,statistics as st
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); L=os.path.join(R,'紀錄')
 norm=lambda t:re.sub(r'\s+','',t or '')
@@ -30,10 +30,11 @@ def drafts():
                 原型=src[1] if src else None,策略=src[2] if src else None,等級=src[3] if src else None,六題=six[1] if six and len([x for x in six[1].split('｜') if x.strip()])>=5 else None)
 def main():
     led=json.load(open(f'{L}/發文履歷.json',encoding='utf-8')); tag=json.load(open(f'{L}/原型標籤.json',encoding='utf-8')); out=[]
+    kb={json.loads(l)['貼文代碼'] for l in open(f'{os.path.dirname(L)}/素材庫/爆文知識庫.jsonl',encoding='utf-8') if l.strip()}
     find={(e['account'],norm(e['text'])):(i,e) for i,e in led.items()}
     for d in drafts():
         i,e=find.get((d['帳號'],norm(d['主文'])),(None,{})); d.update(Threads編號=i,成效24h=e.get('24h'),成效7d=e.get('7d'),最新=e.get('最新'),判定=e.get('判定'),題材=tag.get(i,{}).get('theme'),寫法=tag.get(i,{}).get('shape'))
-        d['缺']=[k for k in ('原型','策略','六題','模擬分') if d[k] is None]+([] if i or not d['主文'] else ['還沒有成效']); out.append(d)
+        d['缺']=[k for k in ('原型','策略','六題','模擬分') if d[k] is None]+(['原型不在知識庫'] if d['原型'] and d['原型'] not in kb else [])+([] if i or not d['主文'] else ['還沒有成效']); out.append(d)
     json.dump(out,open(f'{L}/全程紀錄.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     done=[d for d in out if d['成效24h']]; v=lambda D:[d['成效24h']['views'] for d in D]
     main4=[e for e in led.values() if e['account'] in ACC.values() and '24h' in e]; allv=[e['24h']['views'] for e in main4]
