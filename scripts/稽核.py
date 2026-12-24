@@ -10,6 +10,9 @@
 #   4. 早讀：發了 12–24 小時的文先列出來。自家舊資料：這時的瀏覽已是 38 小時後的 96%（22 篇的中位，最低 61%），只拿來提早看方向，判定仍等滿 24 小時。
 #   5. 帳號近況：每個帳號最近 7 天和再前 7 天的篇數、瀏覽中位、最高，以及粉絲數（存 紀錄/粉絲數.json）。
 #   6. 四個主力帳號判「爆了」「文章問題」的文，自動收進 素材庫/對照案例庫.jsonl（自家表現好／自家低曝光），原因由週一檢討補。
+# 手動發帳號在 紀錄/手動發文帳號.json，格式 {"@帳號":{"起":"YYYY-MM-DD","已確認手動":[文中字串]}}：已確認手動的那幾篇，加上從「起」那天起沒對到產線、網頁排程、M 排程紀錄的貼文標「手動發」，不標紅，也不算進帳號基準與原型成效（Josh 12-25 03:31 按卡：YI 有他或同事自己發的文）。
+#   M 排程紀錄（紀錄/M排程紀錄.json）由每次稽核從 紀錄/M排程快照.json 累積；經 M 發出但沒走流程的照樣標紅。
+# L-07 門檻（12-25 變更單 L-07a）：滿 24 小時瀏覽 <100 不叫「爆了」；連 3 篇低但最近 48 小時內有文回到基準一半以上，不叫帳號問題。
 # 產線帳號清單在 紀錄/產線帳號.json，格式 {"@帳號":"從哪天起 YYYY-MM-DD（台北）"}：從那天起每篇都要走產線，不然標紅；其他帳號只記成效。
 # M 網頁排的稿（1 元文、導購串文）看 紀錄/網頁排程.json：同帳號、時間差 15 分鐘內就算我們排的。
 import json,sys,os,re,statistics,datetime as dt
@@ -28,6 +31,11 @@ def main():
     pipeline_accts=load(os.path.join(L,'產線帳號.json'),{})
     tpe=dt.timezone(dt.timedelta(hours=8)); short={'@threadsengine01':'CE','@kp888168':'KP','@hange440':'柚子','@yingwei.security':'YI','@caijiayan509':'佳妍'}
     web=[(w['acct'],T(w['when'])) for w in load(os.path.join(L,'網頁排程.json'),[])]
+    manual=load(os.path.join(L,'手動發文帳號.json'),{})
+    mlog_p=os.path.join(L,'M排程紀錄.json'); mlog=load(mlog_p,{})
+    for s in load(os.path.join(L,'M排程快照.json'),{}).get('schedules',[]): mlog[s['id']]={'account':s['account'],'publish_at':s['publish_at']}
+    json.dump(mlog,open(mlog_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    via_m=lambda acct,t:any(s['account']==short.get(acct) and abs((T(s['publish_at'])-t).total_seconds())<=900 for s in mlog.values())
     # 產線紀錄：正規化文字 → 是否過擋稿、寫手、時間
     made={}
     lp=os.path.join(L,'產線紀錄.jsonl')
@@ -45,11 +53,12 @@ def main():
             e["產線"]= "過擋稿" if m and m["pass"] else ("沒過擋稿" if m else "沒走產線")
             if m: e["寫手"]=m["writer"]
             elif any(a==short.get(acct) and abs((T(p["published_at"])-w).total_seconds())<=900 for a,w in web): e["產線"]="網頁排程稿"
+            elif acct in manual and (any(k in p["text"] for k in manual[acct].get("已確認手動",[])) or (T(p["published_at"]).astimezone(tpe).date().isoformat()>=manual[acct]["起"] and not via_m(acct,T(p["published_at"])))): e["產線"]="手動發"
             met={k:p.get(k,0) for k in ("views","likes","replies","reposts","quotes")}
             e["最新"]=dict(met,抓取=snap["抓取時間"],小時=round(age,1))
             if age>=24 and "24h" not in e: e["24h"]=dict(met,小時=round(age,1))
             if age>=168 and "7d" not in e: e["7d"]=dict(met,小時=round(age,1))
-            if acct in pipeline_accts and T(p["published_at"]).astimezone(tpe).date().isoformat()>=pipeline_accts[acct] and e["產線"] not in ("過擋稿","網頁排程稿") and not e.get("已警報"):
+            if acct in pipeline_accts and T(p["published_at"]).astimezone(tpe).date().isoformat()>=pipeline_accts[acct] and e["產線"] not in ("過擋稿","網頁排程稿","手動發") and not e.get("已警報"):
                 alarms.append(f"{acct} {p['published_at'][:16]}「{norm(p['text'])[:20]}…」：{e['產線']}"); e["已警報"]=True
     # 沒爆檢討（L-07）
     by={}
@@ -57,14 +66,21 @@ def main():
     for acct,es in by.items():
         es.sort(key=lambda e:e["published_at"])
         for i,e in enumerate(es):
-            if "24h" not in e or "判定" in e: continue
-            prev=[x["24h"]["views"] for x in es[:i] if "24h" in x][-10:]
+            if "24h" not in e: continue
+            if e.get("產線")=="手動發":
+                if not e.get("判定","").startswith("手動發"): e["判定"]="手動發（不評，成績分開看）"; rows.append((acct,e))
+                continue
+            if "判定" in e: continue
+            prev=[x["24h"]["views"] for x in es[:i] if "24h" in x and x.get("產線")!="手動發"][-10:]
             v=e["24h"]["views"]
             if len(prev)<3: e["判定"]="樣本不足（帳號前 3 篇不判定）"
             elif max(prev+[v])<20: e["判定"]="帳號未暖（不評文章好壞，只看互動率）"
             else:
                 base=statistics.median(prev); last3=[x["24h"]["views"] for x in es[max(0,i-2):i+1] if "24h" in x]
-                if v>=2*base: e["判定"]="爆了（以這個帳號來說）→ 進範本候選"
+                recover=any(x is not e and x.get("產線")!="手動發" and 0<=(now-T(x["published_at"])).total_seconds()/3600<=48 and x["最新"]["views"]>=base/2 for x in es)
+                if v>=2*base and v>=100: e["判定"]="爆了（以這個帳號來說）→ 進範本候選"
+                elif v>=2*base: e["判定"]="比平常好，但還太低（滿 24 小時不到 100），不當範本"
+                elif len(last3)==3 and all(x<base/2 for x in last3) and recover: e["判定"]="文章問題（連 3 篇低，但最近 48 小時有文回到平常，不是帳號問題）→ 進反例庫，記原因"
                 elif len(last3)==3 and all(x<base/2 for x in last3): e["判定"]="帳號問題（連 3 篇低於基準一半）→ 停新寫法，請 Josh 看帳號狀態"
                 elif v<base/2: e["判定"]="文章問題 → 進反例庫，記原因"
                 else: e["判定"]="正常"
@@ -97,7 +113,7 @@ def main():
         v=[e["24h"]["views"] for e in es if "24h" in e and a<=(now-T(e["published_at"])).days<b]
         return f"{len(v)} 篇／{statistics.median(v):.0f}／{max(v)}" if v else "—"
     past=[d for d in sorted(fans) if d<=(dt.date.fromisoformat(day)-dt.timedelta(days=7)).isoformat()]; first=past[-1] if past else min(fans,default=None)
-    out.append("\n## 帳號近況（篇數／瀏覽中位／最高，滿 24 小時的文）\n| 帳號 | 最近 7 天 | 再前 7 天 | 粉絲 | 粉絲變化 |\n|---|---|---|---|---|")
+    out.append("\n## 帳號近況（篇數／瀏覽中位／最高（滿 24 小時那一刻），滿 24 小時的文）\n| 帳號 | 最近 7 天 | 再前 7 天 | 粉絲 | 粉絲變化 |\n|---|---|---|---|---|")
     for a in sorted(by,key=lambda a:-(fans.get(day,{}).get(a) or 0)):
         f=fans.get(day,{}).get(a); f0=fans.get(first,{}).get(a) if first else None
         out.append(f"| {a} | {week(by[a],0,7)} | {week(by[a],7,14)} | {'—' if f is None else f} | {'—' if f is None or f0 is None or first==day else f'{f-f0:+d}（從 {first}）'} |")
