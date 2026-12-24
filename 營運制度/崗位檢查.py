@@ -15,12 +15,19 @@ def diary(D):
     """當天檢討紀錄那段，整理成 {行首: 內容}"""
     t=''.join(p for p in re.split(r'^(?=## )',read(os.path.join(B,'每日檢討紀錄.md')),flags=re.M) if p.startswith(f'## {D}'))
     return {k:v.strip() for k,v in re.findall(r'^[-\s*]*(爆文|策略|真實留言|依數據改|M 四項|少發)：(.*)$',t,re.M)}
-def raw(day,word,batch):
-    """評審或模擬的原始分數檔。資料夾名是發文日；整批舊稿（batch）才認「2026-12-25至28」"""
+words=lambda t:re.sub(r'\W','',t.replace('\\n',''))
+def raw(day,word,new):
+    """評審或模擬的原始分數檔在不在。發文日資料夾：檔名帶「評審」「模擬」；整批資料夾（2026-12-26至28）：評審/ 要有 ≥10 份分數、模擬/ 要有 ≥20 份作答（每份 25 人，共 500 人），而且每篇新稿的字都在裡面，舊的一批才不會替新稿過關"""
     for f in glob.glob(f'{L}/評分原始/*'):
         n=os.path.basename(f); m=re.fullmatch(r'(\d{4}-\d\d-)(\d\d)至(\d\d)',n)
-        if n==day or batch and m and day.startswith(m[1]) and m[2]<=day[-2:]<=m[3]:
-            if any(word in x or '原始分數' in x for x in os.listdir(f)): return True
+        if n==day and any(word in x for x in os.listdir(f)): return True
+        if not(m and day.startswith(m[1]) and m[2]<=day[-2:]<=m[3]): continue
+        if not new:
+            if '原始分數.tar.xz' in os.listdir(f): return True
+            continue
+        t=words(''.join(read(x) for x in glob.glob(f'{f}/{word}/*.json')))
+        done=len(glob.glob(f'{f}/評審/分數_*.json'))>=10 if word=='評審' else len(glob.glob(f'{f}/模擬/*/out*.json'))>=20
+        if done and all(words(p['主文'])[:15] in t for p in new): return True
 def check(D):
     N=str(dt.date.fromisoformat(D)+dt.timedelta(days=1)); Y=str(dt.date.fromisoformat(D)-dt.timedelta(days=1)); d=diary(D); out=[]
     add=lambda job,c,t:out.append((job,c,t))
@@ -41,7 +48,7 @@ def check(D):
     cnt={s:sum(p['帳號']==a for p in P)+sum(w['acct']==s for w in web) for a,s in MAIN.items()}; low=[f'{a} {c} 篇' for a,c in cnt.items() if c<2]
     why=d.get('少發','無'); add('寫手','✅' if not low else '🟡' if why!='無' else '🔴',f'{N} 每個主力帳號至少 2 篇'+(f"：{'、'.join(low)}不到；{'原因：'+why if why!='無' else '沒寫原因'}" if low else '，有做到'))
     for job,w in (('評審','評審'),('模擬觀眾','模擬')):
-        ok=raw(N,w,not new); add(job,'✅' if ok else '🔴' if P else '🟡',f'{N} 的稿，每一位的原始分數'+('有存' if ok else '沒存') if P else f'{N} 沒有稿可評')
+        ok=raw(N,w,new); add(job,'✅' if ok else '🔴' if P else '🟡',f'{N} 的稿，每一位的原始分數'+('有存' if ok else '沒存') if P else f'{N} 沒有稿可評')
     bad=[p for p in P if p['模擬分'] is None or p['及格線'] and p['模擬分']<p['及格線']]; add('模擬觀眾','🔴' if bad else '✅',f'沒有模擬分數或沒過線的 {len(bad)} 篇')
     day=read(f'{L}/日報/{D}.md'); tag=js(f'{L}/原型標籤.json',{}); fans=js(f'{L}/粉絲數.json',{}); own=[i for i,e in led.items() if e['account'] in MAIN and e['最新']['小時']>=24 and i not in tag]
     lack=[k for k,v in (('日報',day),('早讀','## 早讀' in day),('粉絲數',D in fans),('「依數據改」',d.get('依數據改'))) if not v]; add('數據分析','🔴' if lack or len(own)>5 else '🟡' if own else '✅',('缺：'+'、'.join(lack) if lack else '日報、早讀、粉絲、依數據改都有')+f'；沒標寫法的舊文 {len(own)} 篇')
