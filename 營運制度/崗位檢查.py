@@ -15,11 +15,11 @@ def diary(D):
     """當天檢討紀錄那段，整理成 {行首: 內容}"""
     t=''.join(p for p in re.split(r'^(?=## )',read(os.path.join(B,'每日檢討紀錄.md')),flags=re.M) if p.startswith(f'## {D}'))
     return {k:v.strip() for k,v in re.findall(r'^[-\s*]*(爆文|策略|真實留言|依數據改|M 四項|少發)：(.*)$',t,re.M)}
-def raw(day,word):
-    """評審或模擬的原始分數檔。資料夾名是發文日，或一批一起評的「2026-12-25至28」"""
+def raw(day,word,batch):
+    """評審或模擬的原始分數檔。資料夾名是發文日；整批舊稿（batch）才認「2026-12-25至28」"""
     for f in glob.glob(f'{L}/評分原始/*'):
         n=os.path.basename(f); m=re.fullmatch(r'(\d{4}-\d\d-)(\d\d)至(\d\d)',n)
-        if n==day or m and day.startswith(m[1]) and m[2]<=day[-2:]<=m[3]:
+        if n==day or batch and m and day.startswith(m[1]) and m[2]<=day[-2:]<=m[3]:
             if any(word in x or '原始分數' in x for x in os.listdir(f)): return True
 def check(D):
     N=str(dt.date.fromisoformat(D)+dt.timedelta(days=1)); Y=str(dt.date.fromisoformat(D)-dt.timedelta(days=1)); d=diary(D); out=[]
@@ -31,13 +31,13 @@ def check(D):
     side=rows_('對照案例庫.jsonl'); sc={e['貼文代碼'] for e in side}; led=js(f'{L}/發文履歷.json',{})
     miss=[i for i,e in led.items() if e['account'] in MAIN and e['published_at'][:10]>='2026-12-24' and re.match('爆了|文章問題',e.get('判定') or '') and i not in sc]; add('知識庫管理','🔴' if miss else '✅',f'自家表現好或差的貼文有 {len(miss)} 篇沒收進對照案例')
     P=[p for p in full.drafts() if p['預定'].startswith(N)]; new=[p for p in P if not (p['六題'] or '').endswith('（補填）')]
-    bad=[p for p in new if not(p['六題'] and p['原型'] and p['等級'])]; old=len(P)-len(new)
-    add('內容策略總監','🔴' if bad or not P else '🟡' if old else '✅',f'{N} 的稿 {len(P)} 篇，沒答六題或沒寫原型的 {len(bad)} 篇'+(f'；{old} 篇是制度上線前寫的，六題事後補填' if old else '')+''.join(f"；{p['帳號']} {p['預定'][-5:]}" for p in bad))
+    bad=[p for p in new if not(p['六題'] and p['原型'] and p['等級'] and p['策略']) or p['原型'] not in code]; old=len(P)-len(new)
+    add('內容策略總監','🔴' if bad or not P else '🟡' if old else '✅',f'{N} 的稿 {len(P)} 篇，沒答六題、沒寫原型策略等級，或原型查不到的 {len(bad)} 篇'+(f'；{old} 篇是制度上線前寫的，六題事後補填' if old else '')+''.join(f"；{p['帳號']} {p['預定'][-5:]}" for p in bad))
     web=[w for w in js(f'{L}/網頁排程.json',[]) if w['when'].startswith(N)]
     cnt={s:sum(p['帳號']==a for p in P)+sum(w['acct']==s for w in web) for a,s in MAIN.items()}; low=[f'{a} {c} 篇' for a,c in cnt.items() if c<2]
     why=d.get('少發','無'); add('寫手','✅' if not low else '🟡' if why!='無' else '🔴',f'{N} 每個主力帳號至少 2 篇'+(f"：{'、'.join(low)}不到；{'原因：'+why if why!='無' else '沒寫原因'}" if low else '，有做到'))
     for job,w in (('評審','評審'),('模擬觀眾','模擬')):
-        ok=raw(N,w); add(job,'✅' if ok else '🔴' if P else '🟡',f'{N} 的稿，每一位的原始分數'+('有存' if ok else '沒存') if P else f'{N} 沒有稿可評')
+        ok=raw(N,w,not new); add(job,'✅' if ok else '🔴' if P else '🟡',f'{N} 的稿，每一位的原始分數'+('有存' if ok else '沒存') if P else f'{N} 沒有稿可評')
     bad=[p for p in P if p['模擬分'] is None or p['及格線'] and p['模擬分']<p['及格線']]; add('模擬觀眾','🔴' if bad else '✅',f'沒有模擬分數或沒過線的 {len(bad)} 篇')
     day=read(f'{L}/日報/{D}.md'); tag=js(f'{L}/原型標籤.json',{}); fans=js(f'{L}/粉絲數.json',{}); own=[i for i,e in led.items() if e['account'] in MAIN and e['最新']['小時']>=24 and i not in tag]
     lack=[k for k,v in (('日報',day),('早讀','## 早讀' in day),('粉絲數',D in fans),('「依數據改」',d.get('依數據改'))) if not v]; add('數據分析','🔴' if lack or len(own)>5 else '🟡' if own else '✅',('缺：'+'、'.join(lack) if lack else '日報、早讀、粉絲、依數據改都有')+f'；沒標寫法的舊文 {len(own)} 篇')

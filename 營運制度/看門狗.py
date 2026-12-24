@@ -8,7 +8,7 @@
 #    "發文失敗":["帳號 時間 原因",...]}                                       data.post_id、data.threads_post_id；筆數照 M 回傳的 count 填（含失敗），用來抓抄漏
 # 結束碼 1＝有 🔴。
 import json,sys,os,re,datetime as dt
-H=os.path.dirname(os.path.abspath(__file__)); R=os.environ.get('CUI_ROOT','/mnt/project-files')
+H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); R=os.environ.get('CUI_ROOT','/mnt/project-files')
 S=os.path.join(R,'governance/營運制度'); TPE=dt.timezone(dt.timedelta(hours=8))
 T=lambda s:dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(TPE)
 HAND=('@yingwei.security',)   # Josh 12-25 03:31：YI 不是經 M 發的那幾篇是他或同事手動發的
@@ -133,10 +133,16 @@ def rounds(now):
         for x in r['改善']:
             if not x.get('結果') and D(x['追蹤日'])<day: out.append(('🔴',f"第 {r['輪']} 輪改善沒回頭驗：{x['事項']}（該在 {x['追蹤日']} 驗）"))
     return out+[('✅',f"全面檢查第 {last['輪']} 輪 {last['日期']}，新角度 {len(new)} 個")]
+def jobs(now):
+    """12 個崗位今天有沒有交東西、有沒有交到下一手（崗位檢查.py）；11:53 前看昨天"""
+    from 崗位檢查 import check
+    D=(now-dt.timedelta(hours=11,minutes=53)).date()
+    if D<dt.date(2026,12,25): return []
+    return [(c,f'{D:%m-%d} {a}：{t}') for a,c,t in check(str(D))]
 def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE); out=[]
     if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
-    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
+    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('崗位',jobs(now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
         out.append((None,title)); out+=rows
     n=lambda c:sum(a==c for a,_ in out)
     print(f'看門狗 {now:%Y-%m-%d %H:%M}（台北）：🔴 {n("🔴")}、🟡 {n("🟡")}、✅ {n("✅")}')
