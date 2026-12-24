@@ -4,12 +4,14 @@
 #   {"抓取時間":"...Z",
 #    "排程":{"trig_...":{"enabled":true,"last_fired_at":"...Z"}},          ← 排程清單裡 enabled 的每日／每週排程全部放
 #    "主表L1":"主表「Claude 排程」L1 全文", "導購報表最後回覆":"...Z",      ← 該串最後一則回報的時間
-#    "已發":["M 編號",...], "發文失敗":["帳號 時間 原因",...]}             ← M list_events 近 48 小時；已發用 data.post_id
+#    "已發":[["M 編號","Threads 編號"],...], "已發起點":"...Z", "事件筆數":45,   ← M list_events 近 48 小時的 post.published：
+#    "發文失敗":["帳號 時間 原因",...]}                                       data.post_id、data.threads_post_id；筆數照 M 回傳的 count 填（含失敗），用來抓抄漏
 # 結束碼 1＝有 🔴。
 import json,sys,os,re,datetime as dt
 H=os.path.dirname(os.path.abspath(__file__)); R=os.environ.get('CUI_ROOT','/mnt/project-files')
 S=os.path.join(R,'governance/營運制度'); TPE=dt.timezone(dt.timedelta(hours=8))
 T=lambda s:dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(TPE)
+HAND=('@yingwei.security',)   # Josh 12-25 03:31：YI 不是經 M 發的那幾篇是他或同事手動發的
 def last_due(r,now):
     """最近一次「排定時間＋寬限」已經過了的那一次"""
     h,m=map(int,r['時間'].split(':'))
@@ -46,18 +48,39 @@ def routines(snap,now):
     known={r['排程'] for r in cfg}
     out+=[('🟡',f'有一個沒登記的例行排程 {i}（{v.get("name","")}），請補進例行清單') for i,v in (trig or {}).items() if i not in known and v['enabled'] and not v.get('制度自己的')]
     return out
-def posts(snap,now):
-    if '已發' not in snap: return [('🟡','快照沒有 M 發文紀錄，查不到有沒有漏發')]
-    out=[('🔴','發文失敗：'+x) for x in snap.get('發文失敗',[])]; done=set(snap['已發']); n=0
+def planned(now):
+    """應該發的稿：送終審檔＋網頁排的稿（1 元文、導購）"""
     for k in (1,0):
         d=now-dt.timedelta(days=k); p=os.path.join(R,f'business/AI寫文資料庫/紀錄/送終審/{d:%Y-%m-%d}.md')
-        if not os.path.exists(p): continue
-        for a,h,m,i in re.findall(r'^## (\S+) (\d\d):(\d\d)（.*?M id：(\S+)',open(p,encoding='utf-8').read(),re.M):
-            w=d.replace(hour=int(h),minute=int(m),second=0,microsecond=0)
-            if not now-dt.timedelta(hours=40)<w<now-dt.timedelta(minutes=20): continue
-            n+=1
-            if i not in done: out.append(('🔴',f'{a} {w:%m-%d %H:%M} 該發沒發（M 編號 {i}）'))
-    return out or [('✅',f'送終審檔裡已到時間的 {n} 篇都發了，沒有失敗')]
+        if os.path.exists(p):
+            for a,h,m,i in re.findall(r'^## (\S+) (\d\d):(\d\d)（.*?M id：(\S+)',open(p,encoding='utf-8').read(),re.M):
+                yield a,d.replace(hour=int(h),minute=int(m),second=0,microsecond=0),i
+    p=os.path.join(R,'business/AI寫文資料庫/紀錄/網頁排程.json')
+    if os.path.exists(p):
+        for w in json.load(open(p,encoding='utf-8')): yield w['acct'],T(w['when']),w['id']
+def posts(snap,now):
+    if '已發' not in snap: return [('🟡','快照沒有 M 發文紀錄，查不到有沒有漏發')]
+    fail=snap.get('發文失敗',[]); out=[('🔴','發文失敗：'+x) for x in fail]; since=T(snap['已發起點']); n=0
+    if snap.get('事件筆數')!=len(snap['已發'])+len(fail): out.append(('🔴',f"快照抄漏：M 回傳 {snap.get('事件筆數')} 筆，快照有 {len(snap['已發'])+len(fail)} 筆，請重抄"))
+    mid={x[0] for x in snap['已發']}; tid={x[1] for x in snap['已發']}
+    for a,w,i in planned(now):
+        if not max(since,now-dt.timedelta(hours=40))<w<now-dt.timedelta(minutes=20): continue
+        if re.fullmatch(r'\w{20}',i): n+=1
+        else: out.append(('🟡',f'{a} {w:%m-%d %H:%M} 沒有記 M 編號，無法核對有沒有發')); continue
+        if i not in mid: out.append(('🔴',f'{a} {w:%m-%d %H:%M} 該發沒發（M 編號 {i}）'))
+    out.append(('✅',f'核對了 {n} 篇應該發的稿') if n else ('🟡','這次沒有到時間、可以核對的稿'))
+    # 多出來的：帳號上有、M 沒有發過（M-01）。用最新一份成效快照
+    D=os.path.join(R,'business/AI寫文資料庫/紀錄/成效快照'); f=sorted(x for x in os.listdir(D) if x.endswith('.json')) if os.path.isdir(D) else []
+    if not f: return out+[('🟡','沒有成效快照，查不到有沒有來路不明的貼文')]
+    s=json.load(open(os.path.join(D,f[-1]),encoding='utf-8')); m=0
+    for a,P in s['accounts'].items():
+        for x in P:
+            if T(x['published_at'])<=since: continue
+            m+=1
+            if x['post_id'] in tid: continue
+            name=f"{a} {T(x['published_at']):%m-%d %H:%M}「{re.sub(chr(10),' ',x['text'])[:14]}」不是經 M 發的"
+            out.append(('✅',name+'（手動發）') if a in HAND else ('🔴',name+'，來源不明'))
+    return out+[('✅' if m else '🟡',f'成效快照 {f[-1][:-5]} 裡比對了 {m} 篇有沒有來路不明的貼文')]
 def queue(now):
     p=os.path.join(S,'佇列.json')
     if not os.path.exists(p): return [('🔴','佇列.json 不見了')]
