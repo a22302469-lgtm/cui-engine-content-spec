@@ -4,7 +4,8 @@
 #   {"抓取時間":"...Z","schedules":[{"id","account":"CE","publish_at":"...Z","開頭":"主文前 10 字"}],"待發數":{"CE":13,…9 個帳號}}
 #   待發數＝每個帳號 analytics_insights 的 breakdown.scheduled。清單會被截斷，這個數字不會，用來抓「M 上有、我們沒紀錄」的稿。
 # 主文、圖或影片、模擬分數從 紀錄/送終審/<日期>.md 讀；M 網頁排的稿（1 元文、導購串文）從 紀錄/網頁排程.json 讀。
-# 重要：M 的 list_schedules 一次最多給 25 篇、舊的不會出現（12-25 觀察），所以清單裡沒有 ≠ 被刪掉。
+# M 的 list_schedules 不列「網頁上排的稿」（12-25 推論：讀到過 32 篇，待發數多出來的剛好是網頁稿；先前「最多 25 篇」是錯的）。所以送終審檔有、清單沒有＝真的不見了，標 🔴。
+# 不見了先查誰撤的、為什麼，不要自己補排；撤稿的人要把送終審檔標題改成「## 已撤 …（誰、幾點、為什麼）」。
 # 🔴＝違反規範，要處理；🟡＝提醒。有 🔴 時結束碼 1。
 import json,sys,os,re,glob,datetime as dt
 D=os.path.dirname(os.path.abspath(__file__)); L=os.path.join(os.path.dirname(D),'紀錄'); sys.path.insert(0,D)
@@ -29,9 +30,7 @@ def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(dt.timezone.utc)
     F=finals(); W=load('網頁排程.json',[]); EX=load('排程例外.json',{}); red=[];yel=[]
     if _cc is None: red.append('沒裝簡體字檢查：先 pip install opencc-python-reimplemented')
-    if (now-T(snap['抓取時間'])).total_seconds()>86400: red.append('快照超過 24 小時，請重抓')
-    cut=len(snap['schedules'])>=25
-    if cut: yel.append('M 清單滿 25 篇，可能有更舊的稿沒列出來；「不見了」不能當成被刪')
+    if (now-T(snap['抓取時間'])).total_seconds()>10800: red.append('快照超過 3 小時，請重讀 M 再存一次（不可以只改內容）')
     posts=[]; ids=set()
     for s in snap['schedules']:
         ids.add(s['id']); f=F.get(s['id']); w=T(s['publish_at'])
@@ -46,7 +45,7 @@ def main():
         if f['模擬'] is None: red.append(f'{name}：沒寫 500 人模擬分數（J-19）')
         elif f['線'] and f['模擬']<f['線']: (yel if f['邊緣'] else red).append(f'{name}：模擬 {f["模擬"]} 低於及格線 {f["線"]}（J-19）'+('；有註明邊緣，沒有更好的稿才發（百人模擬.md）' if f['邊緣'] else ''))
     for i,f in F.items():
-        if f['when']>now and i not in ids: (yel if cut else red).append(f"{f['acct']} {f['when']:%m-%d %H:%M}「{norm(f['text'])[:10]}」：送終審檔有、M 清單沒有")
+        if f['when']>now and i not in ids: red.append(f"{f['acct']} {f['when']:%m-%d %H:%M}「{norm(f['text'])[:10]}」：送終審檔有、M 清單沒有。先查誰撤的，不要自己補排")
     for w in W:
         when=T(w['when'])
         if when>now and w['id'] not in ids: posts.append({'acct':w['acct'],'when':when,'text':w.get('text'),'name':f"{w['acct']} {when.astimezone(TPE):%m-%d %H:%M} {w['說明']}（網頁排）",'id':w['id'],'型態':None})
