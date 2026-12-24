@@ -1,0 +1,175 @@
+{
+ "scores": {
+  "01": {
+   "stop": 7,
+   "reply": 6,
+   "share": 5,
+   "overall": 7,
+   "note": "圖一眼懂，但內文與紅字重複"
+  },
+  "02": {
+   "stop": 5,
+   "reply": 5,
+   "share": 5,
+   "overall": 6,
+   "note": "對話有畫面，字稍多"
+  },
+  "03": {
+   "stop": 2,
+   "reply": 3,
+   "share": 2,
+   "overall": 2,
+   "note": "無圖又亂，衛生疑慮"
+  },
+  "04": {
+   "stop": 6,
+   "reply": 6,
+   "share": 5,
+   "overall": 6,
+   "note": "插畫假，毛感減弱"
+  },
+  "05": {
+   "stop": 4,
+   "reply": 4,
+   "share": 3,
+   "overall": 4,
+   "note": "短梗純文字可撐"
+  },
+  "06": {
+   "stop": 6,
+   "reply": 6,
+   "share": 5,
+   "overall": 6,
+   "note": "監視器講話有畫面"
+  },
+  "07": {
+   "stop": 3,
+   "reply": 4,
+   "share": 2,
+   "overall": 3,
+   "note": "太長，笑點繞"
+  },
+  "08": {
+   "stop": 2,
+   "reply": 1,
+   "share": 1,
+   "overall": 1,
+   "note": "主打外觀卻沒圖"
+  },
+  "09": {
+   "stop": 6,
+   "reply": 6,
+   "share": 5,
+   "overall": 6,
+   "note": "純文字可，有圖更好"
+  },
+  "10": {
+   "stop": 3,
+   "reply": 5,
+   "share": 4,
+   "overall": 4,
+   "note": "星座喊話，平"
+  },
+  "11": {
+   "stop": 4,
+   "reply": 6,
+   "share": 4,
+   "overall": 5,
+   "note": "能吵，但像老梗"
+  },
+  "12": {
+   "stop": 6,
+   "reply": 5,
+   "share": 6,
+   "overall": 6,
+   "note": "反轉俐落，純文字夠"
+  },
+  "13": {
+   "stop": 9,
+   "reply": 7,
+   "share": 7,
+   "overall": 8,
+   "note": "黑板正字秒懂引人猜"
+  },
+  "14": {
+   "stop": 4,
+   "reply": 6,
+   "share": 2,
+   "overall": 4,
+   "note": "徵貓照，自身沒圖"
+  },
+  "15": {
+   "stop": 9,
+   "reply": 8,
+   "share": 8,
+   "overall": 9,
+   "note": "截圖秒懂，時機準"
+  },
+  "16": {
+   "stop": 4,
+   "reply": 4,
+   "share": 4,
+   "overall": 4,
+   "note": "比喻型，沒停留點"
+  },
+  "17": {
+   "stop": 5,
+   "reply": 7,
+   "share": 5,
+   "overall": 5,
+   "note": "好回答，純文字可"
+  },
+  "18": {
+   "stop": 3,
+   "reply": 2,
+   "share": 3,
+   "overall": 3,
+   "note": "諧音老梗"
+  },
+  "19": {
+   "stop": 4,
+   "reply": 4,
+   "share": 3,
+   "overall": 4,
+   "note": "貓視角無貓照偏弱"
+  },
+  "20": {
+   "stop": 7,
+   "reply": 5,
+   "share": 5,
+   "overall": 6,
+   "note": "一句反轉，不需圖"
+  },
+  "21": {
+   "stop": 7,
+   "reply": 7,
+   "share": 6,
+   "overall": 7,
+   "note": "上班族秒懂，好接話"
+  },
+  "22": {
+   "stop": 6,
+   "reply": 4,
+   "share": 5,
+   "overall": 6,
+   "note": "末句反轉夠清楚"
+  },
+  "23": {
+   "stop": 5,
+   "reply": 5,
+   "share": 4,
+   "overall": 5,
+   "note": "共鳴但平淡"
+  }
+ },
+ "veto": [
+  {
+   "id": "08",
+   "why": "賣點是外觀卻無圖，硬掰難笑，沒人理"
+  },
+  {
+   "id": "03",
+   "why": "句子混亂，塞肉餡整同事易惹反感"
+  }
+ ]
+}

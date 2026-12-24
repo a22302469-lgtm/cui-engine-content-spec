@@ -1,0 +1,179 @@
+{
+ "scores": {
+  "01": {
+   "stop": 5,
+   "reply": 4,
+   "share": 3,
+   "overall": 4,
+   "note": "圖是電腦畫的，還印今年日期"
+  },
+  "02": {
+   "stop": 5,
+   "reply": 3,
+   "share": 3,
+   "overall": 5,
+   "note": "二十六歲反轉真實，但鋪陳長"
+  },
+  "03": {
+   "stop": 3,
+   "reply": 3,
+   "share": 3,
+   "overall": 2,
+   "note": "冬至已過，惡搞湯圓老梗"
+  },
+  "04": {
+   "stop": 5,
+   "reply": 4,
+   "share": 2,
+   "overall": 3,
+   "note": "示意插畫洩氣，毛但沒後續"
+  },
+  "05": {
+   "stop": 6,
+   "reply": 5,
+   "share": 5,
+   "overall": 6,
+   "note": "媽媽金句短又準，人人有同款媽"
+  },
+  "06": {
+   "stop": 7,
+   "reply": 5,
+   "share": 6,
+   "overall": 7,
+   "note": "畫面強，最後一句有反轉"
+  },
+  "07": {
+   "stop": 3,
+   "reply": 2,
+   "share": 1,
+   "overall": 2,
+   "note": "繞來繞去，看完只會喔"
+  },
+  "08": {
+   "stop": 1,
+   "reply": 0,
+   "share": 1,
+   "overall": 0,
+   "note": "硬掰諧音加表情符號，尷尬"
+  },
+  "09": {
+   "stop": 6,
+   "reply": 5,
+   "share": 4,
+   "overall": 6,
+   "note": "好笑又有懸念，會想猜來源"
+  },
+  "10": {
+   "stop": 2,
+   "reply": 2,
+   "share": 2,
+   "overall": 1,
+   "note": "星座罐頭文，只有土象理"
+  },
+  "11": {
+   "stop": 5,
+   "reply": 4,
+   "share": 3,
+   "overall": 4,
+   "note": "像網路笑話，易吵成婆媳戰"
+  },
+  "12": {
+   "stop": 4,
+   "reply": 2,
+   "share": 2,
+   "overall": 3,
+   "note": "劇本感重，推理笑話老套"
+  },
+  "13": {
+   "stop": 6,
+   "reply": 5,
+   "share": 5,
+   "overall": 6,
+   "note": "會想起班上那位，圖略假"
+  },
+  "14": {
+   "stop": 7,
+   "reply": 9,
+   "share": 5,
+   "overall": 8,
+   "note": "曬貓零門檻，留言自己長"
+  },
+  "15": {
+   "stop": 6,
+   "reply": 5,
+   "share": 6,
+   "overall": 6,
+   "note": "連假前社畜痛點，截圖一秒懂"
+  },
+  "16": {
+   "stop": 4,
+   "reply": 2,
+   "share": 3,
+   "overall": 4,
+   "note": "比喻工整但像金句帳號"
+  },
+  "17": {
+   "stop": 4,
+   "reply": 5,
+   "share": 2,
+   "overall": 4,
+   "note": "只有貓奴會答，問法普通"
+  },
+  "18": {
+   "stop": 2,
+   "reply": 1,
+   "share": 1,
+   "overall": 1,
+   "note": "數學冷梗，看完只會喔"
+  },
+  "19": {
+   "stop": 3,
+   "reply": 2,
+   "share": 2,
+   "overall": 2,
+   "note": "裝貓講話太老，貓其實愛人在家"
+  },
+  "20": {
+   "stop": 5,
+   "reply": 3,
+   "share": 4,
+   "overall": 5,
+   "note": "可愛但媽愛狗不愛我已老梗"
+  },
+  "21": {
+   "stop": 3,
+   "reply": 3,
+   "share": 3,
+   "overall": 3,
+   "note": "只限上班族，問句太長"
+  },
+  "22": {
+   "stop": 4,
+   "reply": 2,
+   "share": 3,
+   "overall": 3,
+   "note": "倒垃圾老公哏，猜得到"
+  },
+  "23": {
+   "stop": 5,
+   "reply": 4,
+   "share": 4,
+   "overall": 5,
+   "note": "人人做過，但講的人太多"
+  }
+ },
+ "veto": [
+  {
+   "id": "08",
+   "why": "諧音硬掰、表情符號堆疊，像罐頭產文，發了丟臉"
+  },
+  {
+   "id": "18",
+   "why": "數學冷梗沒有共鳴也沒有留言點，完全沒人理"
+  },
+  {
+   "id": "10",
+   "why": "星座罐頭文，只有土象會看，無具體內容"
+  }
+ ]
+}

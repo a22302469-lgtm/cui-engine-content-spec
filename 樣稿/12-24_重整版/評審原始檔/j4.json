@@ -1,0 +1,171 @@
+{
+ "scores": {
+  "01": {
+   "stop": 6,
+   "reply": 5,
+   "share": 4,
+   "overall": 5,
+   "note": "反差有，圖把哏先講完"
+  },
+  "02": {
+   "stop": 7,
+   "reply": 6,
+   "share": 6,
+   "overall": 7,
+   "note": "二十六歲那下有中，尾句太長"
+  },
+  "03": {
+   "stop": 4,
+   "reply": 5,
+   "share": 5,
+   "overall": 4,
+   "note": "惡作劇預告，沒有結果"
+  },
+  "04": {
+   "stop": 6,
+   "reply": 5,
+   "share": 4,
+   "overall": 5,
+   "note": "毛毛的好笑，示意圖扣分"
+  },
+  "05": {
+   "stop": 9,
+   "reply": 7,
+   "share": 8,
+   "overall": 9,
+   "note": "它又不知道，乾淨致命"
+  },
+  "06": {
+   "stop": 8,
+   "reply": 6,
+   "share": 7,
+   "overall": 8,
+   "note": "人在高雄，收得漂亮"
+  },
+  "07": {
+   "stop": 5,
+   "reply": 4,
+   "share": 3,
+   "overall": 4,
+   "note": "反轉有但繞，節奏散"
+  },
+  "08": {
+   "stop": 2,
+   "reply": 1,
+   "share": 1,
+   "overall": 1,
+   "note": "自己笑完了，觀眾沒笑"
+  },
+  "09": {
+   "stop": 8,
+   "reply": 7,
+   "share": 6,
+   "overall": 8,
+   "note": "沒有這個獎，二段反轉"
+  },
+  "10": {
+   "stop": 3,
+   "reply": 3,
+   "share": 3,
+   "overall": 2,
+   "note": "星座罐頭，沒有笑點"
+  },
+  "11": {
+   "stop": 7,
+   "reply": 6,
+   "share": 6,
+   "overall": 6,
+   "note": "尾句有衝擊，鋪陳略硬"
+  },
+  "12": {
+   "stop": 7,
+   "reply": 4,
+   "share": 5,
+   "overall": 6,
+   "note": "有推理感，但雞腿哏要想"
+  },
+  "13": {
+   "stop": 9,
+   "reply": 8,
+   "share": 8,
+   "overall": 9,
+   "note": "48次！一句話配圖就炸"
+  },
+  "14": {
+   "stop": 7,
+   "reply": 9,
+   "share": 6,
+   "overall": 7,
+   "note": "不是段子但會狂曬貓"
+  },
+  "15": {
+   "stop": 8,
+   "reply": 7,
+   "share": 8,
+   "overall": 8,
+   "note": "反諷精準，連假上班族痛"
+  },
+  "16": {
+   "stop": 7,
+   "reply": 5,
+   "share": 7,
+   "overall": 7,
+   "note": "比喻新鮮，被借走有中"
+  },
+  "17": {
+   "stop": 5,
+   "reply": 6,
+   "share": 3,
+   "overall": 4,
+   "note": "純提問，沒有哏"
+  },
+  "18": {
+   "stop": 4,
+   "reply": 2,
+   "share": 3,
+   "overall": 3,
+   "note": "數學冷笑話，有點老"
+  },
+  "19": {
+   "stop": 6,
+   "reply": 4,
+   "share": 6,
+   "overall": 5,
+   "note": "貓視角老梗，但可愛"
+  },
+  "20": {
+   "stop": 7,
+   "reply": 6,
+   "share": 7,
+   "overall": 7,
+   "note": "擋到狗了，熟梗但節奏好"
+  },
+  "21": {
+   "stop": 5,
+   "reply": 5,
+   "share": 5,
+   "overall": 5,
+   "note": "有共鳴，沒有爆點"
+  },
+  "22": {
+   "stop": 7,
+   "reply": 4,
+   "share": 6,
+   "overall": 7,
+   "note": "垃圾車急轉彎，乾脆"
+  },
+  "23": {
+   "stop": 7,
+   "reply": 6,
+   "share": 6,
+   "overall": 6,
+   "note": "誠實得好笑，哏偏常見"
+  }
+ },
+ "veto": [
+  {
+   "id": "08",
+   "why": "硬編狗蕉諧音，自嗨加滿表情符號，發了會冷場"
+  }
+ ]
+}

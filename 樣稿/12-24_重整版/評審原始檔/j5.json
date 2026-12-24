@@ -1,0 +1,183 @@
+{
+ "scores": {
+  "01": {
+   "stop": 4,
+   "reply": 3,
+   "share": 1,
+   "overall": 2,
+   "note": "假聯絡簿圖，日期還是今天"
+  },
+  "02": {
+   "stop": 5,
+   "reply": 4,
+   "share": 3,
+   "overall": 4,
+   "note": "像寫好的劇本"
+  },
+  "03": {
+   "stop": 5,
+   "reply": 6,
+   "share": 4,
+   "overall": 5,
+   "note": "錯字口語，像真人"
+  },
+  "04": {
+   "stop": 3,
+   "reply": 3,
+   "share": 2,
+   "overall": 2,
+   "note": "示意插畫超假，像編的"
+  },
+  "05": {
+   "stop": 7,
+   "reply": 6,
+   "share": 5,
+   "overall": 7,
+   "note": "短又真，家家有"
+  },
+  "06": {
+   "stop": 5,
+   "reply": 4,
+   "share": 4,
+   "overall": 4,
+   "note": "梗太剛好，像編劇"
+  },
+  "07": {
+   "stop": 4,
+   "reply": 4,
+   "share": 3,
+   "overall": 4,
+   "note": "有真人碎念感"
+  },
+  "08": {
+   "stop": 2,
+   "reply": 1,
+   "share": 1,
+   "overall": 1,
+   "note": "emoji小編腔，AI味"
+  },
+  "09": {
+   "stop": 6,
+   "reply": 5,
+   "share": 4,
+   "overall": 5,
+   "note": "好笑但像段子"
+  },
+  "10": {
+   "stop": 2,
+   "reply": 3,
+   "share": 2,
+   "overall": 2,
+   "note": "星座文案，農場帳號"
+  },
+  "11": {
+   "stop": 5,
+   "reply": 6,
+   "share": 4,
+   "overall": 5,
+   "note": "三行劇本，舊梗型"
+  },
+  "12": {
+   "stop": 5,
+   "reply": 4,
+   "share": 4,
+   "overall": 5,
+   "note": "工整段子，看得出編"
+  },
+  "13": {
+   "stop": 3,
+   "reply": 3,
+   "share": 1,
+   "overall": 2,
+   "note": "假黑板圖，硬湊懷舊"
+  },
+  "14": {
+   "stop": 6,
+   "reply": 8,
+   "share": 4,
+   "overall": 6,
+   "note": "隨口一問，想貼貓照"
+  },
+  "15": {
+   "stop": 7,
+   "reply": 6,
+   "share": 6,
+   "overall": 6,
+   "note": "情境共鳴，但截圖像做的"
+  },
+  "16": {
+   "stop": 3,
+   "reply": 2,
+   "share": 2,
+   "overall": 2,
+   "note": "金句體，網路舊句"
+  },
+  "17": {
+   "stop": 6,
+   "reply": 7,
+   "share": 4,
+   "overall": 6,
+   "note": "貓奴自然提問"
+  },
+  "18": {
+   "stop": 2,
+   "reply": 1,
+   "share": 2,
+   "overall": 2,
+   "note": "老梗諧音文"
+  },
+  "19": {
+   "stop": 3,
+   "reply": 3,
+   "share": 2,
+   "overall": 2,
+   "note": "扮貓口吻像小編"
+  },
+  "20": {
+   "stop": 7,
+   "reply": 5,
+   "share": 5,
+   "overall": 7,
+   "note": "媽味很真"
+  },
+  "21": {
+   "stop": 7,
+   "reply": 7,
+   "share": 5,
+   "overall": 7,
+   "note": "上班族實感，像本人"
+  },
+  "22": {
+   "stop": 5,
+   "reply": 3,
+   "share": 4,
+   "overall": 4,
+   "note": "反轉套路太編"
+  },
+  "23": {
+   "stop": 7,
+   "reply": 6,
+   "share": 5,
+   "overall": 7,
+   "note": "自然短句，很多人中"
+  }
+ },
+ "veto": [
+  {
+   "id": "08",
+   "why": "AI小編腔，一眼假帳號"
+  },
+  {
+   "id": "04",
+   "why": "示意插畫配親身經歷，像造假"
+  },
+  {
+   "id": "01",
+   "why": "回憶童年卻附今天日期假圖"
+  },
+  {
+   "id": "13",
+   "why": "合成黑板當回憶，日期穿幫"
+  }
+ ]
+}
