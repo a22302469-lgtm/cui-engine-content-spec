@@ -1,7 +1,7 @@
 # 每篇文從來源到成效串成一筆（唯一編號＝M 編號），順便算寫手、評審、模擬觀眾的考核數字。只讀別的紀錄，不改它們。
 #   python3 -I scripts/全程紀錄.py        產生 紀錄/全程紀錄.json、紀錄/全程紀錄.md
 # 來源：紀錄/送終審/*.md（稿、代號、模擬分、及格線、M 編號、原型、策略）、紀錄/二選一名次_*.md、紀錄/發文履歷.json（成效）、紀錄/原型標籤.json（題材、寫法）
-# 送終審檔每篇要有一行「原型：<爆文知識庫的貼文代碼>｜策略：<S 編號或無>｜等級：<S/A/B/C>」，沒有就列在缺項。
+# 送終審檔每篇要有一行「原型：<爆文知識庫的貼文代碼>｜策略：<S 編號或無>｜等級：<S/A/B/C>」，沒有就列在缺項；下一行「六題：給誰看｜為什麼停｜為什麼看完｜為什麼留言或轉｜最像哪篇、差在哪」（五格都要有字）。
 import json,os,re,glob,statistics as st
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); L=os.path.join(R,'紀錄')
 norm=lambda t:re.sub(r'\s+','',t or '')
@@ -24,15 +24,16 @@ def drafts():
             if not m: continue
             note=m[3]; text=re.search(r'```\n(.*?)```',part,re.S); code=re.match(r'[A-Z]{1,2}-[A-Z一-鿿a-z]+',note)
             sim=re.search(r'模擬 (\d+)',note); line=re.search(r'線 (\d+)',note); src=re.search(r'^原型：(\S+?)｜策略：(\S+?)｜等級：([SABCD])',part,re.M)
+            six=re.search(r'^六題：(.+)$',part,re.M)
             yield dict(M編號=m[4],帳號=ACC.get(m[1],m[1]),預定=f'{day} {m[2]}',代號=code[0] if code else '',型態='影片' if note.startswith('影片') else '圖' if '圖：http' in part else '文字',
                 主文=text[1].strip() if text else '',模擬分=int(sim[1]) if sim else None,及格線=int(line[1]) if line else None,二選一=duel.get(code[0]) if code else None,
-                原型=src[1] if src else None,策略=src[2] if src else None,等級=src[3] if src else None)
+                原型=src[1] if src else None,策略=src[2] if src else None,等級=src[3] if src else None,六題=six[1] if six and len([x for x in six[1].split('｜') if x.strip()])>=5 else None)
 def main():
     led=json.load(open(f'{L}/發文履歷.json',encoding='utf-8')); tag=json.load(open(f'{L}/原型標籤.json',encoding='utf-8')); out=[]
     find={(e['account'],norm(e['text'])):(i,e) for i,e in led.items()}
     for d in drafts():
         i,e=find.get((d['帳號'],norm(d['主文'])),(None,{})); d.update(Threads編號=i,成效24h=e.get('24h'),成效7d=e.get('7d'),最新=e.get('最新'),判定=e.get('判定'),題材=tag.get(i,{}).get('theme'),寫法=tag.get(i,{}).get('shape'))
-        d['缺']=[k for k in ('原型','策略','模擬分') if d[k] is None]+([] if i or not d['主文'] else ['還沒有成效']); out.append(d)
+        d['缺']=[k for k in ('原型','策略','六題','模擬分') if d[k] is None]+([] if i or not d['主文'] else ['還沒有成效']); out.append(d)
     json.dump(out,open(f'{L}/全程紀錄.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     done=[d for d in out if d['成效24h']]; v=lambda D:[d['成效24h']['views'] for d in D]
     main4=[e for e in led.values() if e['account'] in ACC.values() and '24h' in e]; allv=[e['24h']['views'] for e in main4]
@@ -43,6 +44,7 @@ def main():
        f'| 評審（二選一名次對實際瀏覽） | {f(corr([d["二選一"] for d in du],v(du)))}（{len(du)} 篇） | ≥0.3；滿 15 篇才下結論 |',
        f'| 模擬觀眾（分數對實際瀏覽） | {f(corr([d["模擬分"] for d in sim],v(sim)))}（{len(sim)} 篇，不同批混算，僅供參考） | ≥0.3；<0.2 停用 |',
        f'| 紀錄完整（有寫原型和策略） | {sum(d["原型"] is not None for d in out)}/{len(out)} | 12-29 起的稿 100% |',
+       f'| 內容策略總監（寫稿前有答六題） | {sum(d["六題"] is not None for d in out)}/{len(out)} | 12-29 起的稿 100% |',
        '\n## 每一篇','| 預定 | 帳號 | 代號 | 型態 | 原型 | 策略等級 | 模擬 | 二選一 | 24h 瀏覽 | 缺 |','|---|---|---|---|---|---|---|---|---|---|']
     s=lambda x:'—' if x is None or x=='' else str(x)
     o+=[f"| {d['預定']} | {d['帳號']} | {s(d['代號'] or d['主文'][:8].replace(chr(10),' '))} | {d['型態']} | {s(d['原型'])} | {s(d['等級'])} | {s(d['模擬分'])} | {s(d['二選一'])} | {s((d['成效24h'] or {}).get('views'))} | {'、'.join(d['缺']) or '無'} |" for d in sorted(out,key=lambda d:d['預定'])]
