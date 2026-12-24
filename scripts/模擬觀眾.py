@@ -7,12 +7,14 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JOBS=['工廠作業員','護理師','超商店員','國小老師','工程師','業務','會計','家庭主婦','美髮師','外送員','公務員','設計師','餐飲內場','保險業務','自營小店老闆','行政助理','物流司機','牙助','房仲','倉管','待業中']
 LIKES=['追劇','貓狗','棒球','動漫','美妝','育兒','股票','旅遊','咖啡','健身','手遊','韓團','做菜','汽機車','星座','迷因','烘焙','植物','登山','什麼都看一點']
 FAMILY=['單身獨居','跟爸媽住','有伴侶沒結婚','已婚無小孩','已婚有幼兒','單親','跟室友住']
-MOOD=['極度不耐煩，一秒就滑','上班偷滑，怕被看到','睡前放空','通勤人擠人','心情不好','無聊想找人聊','只想看好笑的','愛吐槽別人','只潛水從不留言','愛標朋友','懷疑是小編或 AI 就滑走','愛講自己的事']
+MOOD=['上班偷滑','睡前放空','通勤','無聊想找人聊','心情不好','等吃飯']
+# 專案指示角色七的十種人；數字是比例，不是平均分（多數人本來就是快速滑過）
+TYPE={'滑很快，一秒沒感覺就走':20,'題材跟自己生活有關就會看完':14,'對家常題材沒興趣':14,'容易心想「我也是」':10,'愛在留言區講話':8,'看到有趣的就傳給朋友':8,'討厭廣告，像在賣東西就滑走':8,'討厭 AI 文，太工整太剛好就滑走':6,'懷疑一切，常覺得是編的':6,'生活經驗或立場跟作者相反':6}
 def person(r,i):
     lo,hi=r.choices([(16,19),(20,24),(25,34),(35,44),(45,54),(55,68)],[8,24,32,20,11,5])[0]; age=r.randint(lo,hi)
     job='學生' if age<20 else r.choice(['大學生','研究生']) if age<25 and r.random()<.4 else '退休' if age>61 else r.choice(JOBS)
     home=r.choice(['跟爸媽住','跟室友住']) if age<25 else r.choice(FAMILY if age<40 else FAMILY+['已婚小孩國中以上']*3)
-    return f"{i+1:03}｜{age}歲{r.choice('男女')}｜{job}｜{home}｜喜歡{'、'.join(r.sample(LIKES,2))}｜{r.choice(MOOD)}"
+    return f"{i+1:03}｜{age}歲{r.choice('男女')}｜{job}｜{home}｜喜歡{'、'.join(r.sample(LIKES,2))}｜{r.choices(list(TYPE),list(TYPE.values()))[0]}｜{r.choice(MOOD)}"
 PER=25
 def build(out,cand,seed,n=500):
     n=int(n)
@@ -32,14 +34,17 @@ def build(out,cand,seed,n=500):
         s+=''.join(f'\n## {i+1:02}\n{items[x]["t"]}\n' for i,x in enumerate(order)); open(f'{out}/feed{b}.md','w').write(s)
     json.dump({'key':key,'kind':{x:items[x]['k'] for x in items},'n':n},open(out.rstrip('/')+'_答案勿給助手.json','w'),ensure_ascii=False)
 def score(out):
-    a=json.load(open(out.rstrip('/')+'_答案勿給助手.json')); S={x:{'停':0,'讚':0,'留言':0,'轉':0,'句':[]} for x in a['kind']}; n=0
+    a=json.load(open(out.rstrip('/')+'_答案勿給助手.json')); S={x:{'停':0,'讚':0,'留言':0,'轉':0,'句':[],'反感':[]} for x in a['kind']}; n=0
     for b in range(len(a['key'])):
         for p in json.load(open(f'{out}/out{b}.json')):
             n+=1; K=a['key'][str(b)]
+            wrong=[i for f in ('stop','like','comment','share','bad') for i in p.get(f,()) if i not in K]
+            if wrong: print(f'{out}/out{b} 第 {p["p"]} 人寫了不存在的題號 {wrong}，略過'); p={f:({i:t for i,t in p.get(f,{}).items() if i in K} if f in ('comment','share','bad') else [i for i in p[f] if i in K]) for f in ('stop','like','comment','share','bad')}
             for i in p['stop']: S[K[i]]['停']+=1
             for i in p['like']: S[K[i]]['讚']+=1
             for i,t in p['comment'].items(): S[K[i]]['留言']+=1; S[K[i]]['句'].append(t)
             for i in p['share']: S[K[i]]['轉']+=1
+            for i,t in p.get('bad',{}).items(): S[K[i]]['反感'].append('→'.join(t) if isinstance(t,list) else t)
     assert n==a['n'],f'{out} 只有 {n} 人'
     for v in S.values(): v['總']=100*(v['讚']+3*v['轉'])/n  # 每 100 人。只算讚和轉：56 篇舊文回測，模擬留言和停留跟實際瀏覽關係弱（J-23，紀錄/回測_12-25.md）
     return a['kind'],S
@@ -53,5 +58,7 @@ def report(dirs):
     for x in sorted((x for x in kind if kind[x]=='N'),key=lambda x:-m[x]):
         s=[r[x] for _,r in R if x in r]; w='過' if m[x]>=max(mid,top) else '邊緣' if m[x]>=min(mid,top) else '重改'
         print(f"{w}　{x[2:]}　{m[x]:.0f} {[round(y) for y in avg[x]]}　停{sum(v['停'] for v in s)} 讚{sum(v['讚'] for v in s)} 留{sum(v['留言'] for v in s)} 轉{sum(v['轉'] for v in s)}　{' / '.join(t for v in s for t in v['句'])[:100]}")
+        bad=[t for v in s for t in v['反感']]
+        if bad: print(f"　　反感 {len(bad)}：{'｜'.join(bad[:4])}")
 if __name__=='__main__':
     build(*sys.argv[2:6]) if sys.argv[1]=='建' else report(sys.argv[2:])
