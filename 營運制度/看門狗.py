@@ -27,7 +27,8 @@ def proof(e,t,snap):
         p=os.path.join(R,fill(e['檔案'],t)); name=os.path.basename(p)
         if not os.path.exists(p): return '缺',f'沒有 {name}'
         n=open(p,encoding='utf-8').read().count(fill(e['含'],t)) if e['含'] else 1; need=e.get('至少',1)
-        return ('ok','') if n>=need else ('缺',f'{name} 裡 {t:%m-%d} 的紀錄只有 {n} 筆，至少要 {need}')
+        if n>=need: return 'ok',f"{e['報數']} {n} 則" if '報數' in e else ''
+        return ('查不到' if '可以沒有' in e else '缺'),f'{name} 裡 {t:%m-%d} 的紀錄只有 {n} 筆，至少要 {need}'+('，'+e['可以沒有'] if '可以沒有' in e else '')
     v=snap.get(e['快照'])
     if not v: return '查不到',f'快照沒有「{e["快照"]}」'
     if e.get('晚於排定'): return ('ok','') if T(v)>=t-dt.timedelta(minutes=5) else ('缺',f'最後一次是 {T(v):%m-%d %H:%M}')
@@ -40,8 +41,9 @@ def routines(snap,now):
         if not s: out.append(('🔴',f'{tag}：排程不見了')); continue
         if not s['enabled']: out.append(('🔴',f'{tag}：排程被關掉')); continue
         fired=s.get('last_fired_at') and T(s['last_fired_at'])>=t-dt.timedelta(minutes=5)
-        res=[proof(e,t,snap) for e in r['證據']]; bad=[x[1] for x in res if x[0]=='缺']; unk=[x[1] for x in res if x[0]=='查不到']
-        if bad: out.append(('🔴',f"{tag}：{'有叫醒但沒產出' if fired else '沒有叫醒'}，{'；'.join(bad)}"+('（這項要 Josh 電腦開著）' if r['要電腦'] else '')))
+        res=[proof(e,t,snap) for e in r['證據']]; bad=[x[1] for x in res if x[0]=='缺']; unk=[x[1] for x in res if x[0]=='查不到']; cnt=[x[1] for x in res if x[0]=='ok' and x[1]]
+        if cnt: tag+='［新增 '+'、'.join(cnt)+'］'
+        if bad: out.append(('🔴',f"{tag}：{'有叫醒但沒產出' if fired else '沒有叫醒'}，{'；'.join(bad+unk)}"+('（這項要 Josh 電腦開著）' if r['要電腦'] else '')))
         elif not fired: out.append(('🟡',f'{tag}：這次沒有叫醒紀錄'))
         elif unk: out.append(('🟡',f"{tag}：{'；'.join(unk)}"))
         else: out.append(('✅',tag+('' if r['證據'] else '：只確認有叫醒，'+r['只看排程'])))
