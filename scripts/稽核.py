@@ -1,11 +1,14 @@
 # 每日稽核＋發文履歷。用法：
 #   python3 -I 稽核.py <成效快照.json> [今天日期 YYYY-MM-DD]
 # 成效快照＝每天由 Claude 用 M 的 get_top_posts（days=8, limit=50, metric=views）讀每個帳號，存成
-#   {"抓取時間": "...Z", "accounts": {"@帳號": [M 回傳的 posts...]}}
+#   {"抓取時間": "...Z", "粉絲": {"@帳號": 數字}, "accounts": {"@帳號": [M 回傳的 posts...]}}   粉絲＝list_accounts 的 stats.followers
+#   text 要存 M 回傳的完整原文，不准寫摘要：摘要對不到產線紀錄，會被誤判成「沒走產線」。
 # 這支程式做三件事（都不靠 AI 判斷）：
 #   1. 發文履歷：每篇文一筆，記下 24 小時、7 天的成效（第一次看到它滿 24h／7d 時的數字）。
 #   2. 稽核：產線帳號發出的文，有沒有對到「產線紀錄」裡擋稿過關的稿；對不到或對到沒過關的就標紅。
 #   3. 沒爆檢討（L-07）：每篇滿 24h 的文，跟帳號最近 10 篇瀏覽中位數比，判定 爆／正常／文章問題／帳號問題／帳號未暖。
+#   4. 早讀：發了 12–24 小時的文先列出來。自家舊資料：這時的瀏覽已是 38 小時後的 96%（22 篇的中位，最低 61%），只拿來提早看方向，判定仍等滿 24 小時。
+#   5. 帳號近況：每個帳號最近 7 天和再前 7 天的篇數、瀏覽中位、最高，以及粉絲數（存 紀錄/粉絲數.json）。
 # 產線帳號清單在 紀錄/產線帳號.json，格式 {"@帳號":"從哪天起 YYYY-MM-DD（台北）"}：從那天起每篇都要走產線，不然標紅；其他帳號只記成效。
 # M 網頁排的稿（1 元文、導購串文）看 紀錄/網頁排程.json：同帳號、時間差 15 分鐘內就算我們排的。
 import json,sys,os,re,statistics,datetime as dt
@@ -73,6 +76,20 @@ def main():
     for acct,e in rows:
         h=e["24h"]; out.append(f"| {acct} | {e['published_at'][5:16]} | {norm(e['text'])[:14]} | {h['views']} | {h['likes']} | {h['replies']} | {h['小時']} | {e['判定']} | {e['產線']} |")
     if not rows: out.append("| — | — | 今天沒有新滿 24 小時的文 | | | | | | |")
+    early=[(a,p,(now-T(p["published_at"])).total_seconds()/3600) for a,ps in snap["accounts"].items() for p in ps]
+    early=sorted((x for x in early if 12<=x[2]<24),key=lambda x:-x[1]["views"])
+    out+=["\n## 早讀（發了 12–24 小時，瀏覽通常已跑完九成以上；只看方向，不下判定）\n| 帳號 | 開頭 | 瀏覽 | 已發幾小時 |\n|---|---|---|---|"]+[f"| {a} | {norm(p['text'])[:14]} | {p['views']} | {h:.0f} |" for a,p,h in early]
+    fp=os.path.join(L,'粉絲數.json'); fans=load(fp,{})
+    if snap.get("粉絲"): fans[day]=snap["粉絲"]; json.dump(dict(sorted(fans.items())),open(fp,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    else: out.append("\n- 🟡 快照沒有「粉絲」，這天的粉絲數沒記到")
+    def week(es,a,b):
+        v=[e["24h"]["views"] for e in es if "24h" in e and a<=(now-T(e["published_at"])).days<b]
+        return f"{len(v)} 篇／{statistics.median(v):.0f}／{max(v)}" if v else "—"
+    past=[d for d in sorted(fans) if d<=(dt.date.fromisoformat(day)-dt.timedelta(days=7)).isoformat()]; first=past[-1] if past else min(fans,default=None)
+    out.append("\n## 帳號近況（篇數／瀏覽中位／最高，滿 24 小時的文）\n| 帳號 | 最近 7 天 | 再前 7 天 | 粉絲 | 粉絲變化 |\n|---|---|---|---|---|")
+    for a in sorted(by,key=lambda a:-(fans.get(day,{}).get(a) or 0)):
+        f=fans.get(day,{}).get(a); f0=fans.get(first,{}).get(a) if first else None
+        out.append(f"| {a} | {week(by[a],0,7)} | {week(by[a],7,14)} | {'—' if f is None else f} | {'—' if f is None or f0 is None or first==day else f'{f-f0:+d}（從 {first}）'} |")
     open(os.path.join(L,'日報',f'{day}.md'),'w',encoding='utf-8').write("\n".join(out)+"\n")
     print("\n".join(out))
 if __name__=="__main__": main()
