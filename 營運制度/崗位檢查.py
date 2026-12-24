@@ -14,7 +14,7 @@ _s=importlib.util.spec_from_file_location('full',os.path.join(B,'scripts/全程�
 def diary(D):
     """當天檢討紀錄那段，整理成 {行首: 內容}"""
     t=''.join(p for p in re.split(r'^(?=## )',read(os.path.join(B,'每日檢討紀錄.md')),flags=re.M) if p.startswith(f'## {D}'))
-    return {k:v.strip() for k,v in re.findall(r'^[-\s*]*(爆文|策略|真實留言|依數據改|M 四項|少發|時事|海巡)：(.*)$',t,re.M)}
+    return {k:v.strip() for k,v in re.findall(r'^[-\s*]*(爆文|策略|真實留言|依數據改|M 四項|少發|時事|海巡|退稿)：(.*)$',t,re.M)}
 words=lambda t:re.sub(r'\W','',t.replace('\\n',''))
 def raw(day,word,new):
     """評審或模擬的原始分數檔在不在。發文日資料夾：檔名帶「評審」「模擬」；整批資料夾（2026-12-26至28）：評審/ 要有 ≥10 份分數、模擬/ 要有 ≥20 份作答（每份 25 人，共 500 人），而且每篇新稿的字都在裡面，舊的一批才不會替新稿過關"""
@@ -47,6 +47,13 @@ def check(D):
     web=[w for w in js(f'{L}/網頁排程.json',[]) if w['when'].startswith(N)]
     cnt={s:sum(p['帳號']==a for p in P)+sum(w['acct']==s for w in web) for a,s in MAIN.items()}; low=[f'{a} {c} 篇' for a,c in cnt.items() if c<2]
     why=d.get('少發','無'); add('寫手','✅' if not low else '🟡' if why!='無' else '🔴',f'{N} 每個主力帳號至少 2 篇'+(f"：{'、'.join(low)}不到；{'原因：'+why if why!='無' else '沒寫原因'}" if low else '，有做到'))
+    if D>='2026-12-26':  # J-25、J-26：之前的稿沒有這些欄位
+        fs=[os.path.basename(f) for f in glob.glob(f'{L}/評分原始/*') if (m:=re.fullmatch(r'(\d{4}-\d\d-)(\d\d)(?:至(\d\d))?',os.path.basename(f))) and N.startswith(m[1]) and m[2]<=N[-2:]<=(m[3] or m[2]) and m[0]!='2026-12-25至28']
+        got={json.loads(l)['批次'] for l in read(f'{L}/退稿紀錄.jsonl').split('\n') if l.strip()}
+        lack=[f'{f} 沒收進退稿紀錄' for f in fs if not any(g.startswith(f) for g in got)]+([] if d.get('退稿') else ['檢討紀錄沒寫「退稿：」'])
+        add('評審','🔴' if lack else '✅','退稿理由回饋寫手（J-25）：'+('、'.join(lack) or '有收、有寫'))
+        lack=[p for p in new if N>'2026-12-28' and not re.search(r'^預估瀏覽：\s*\d',read(f'{L}/送終審/{N}.md').split(p['M編號'])[-1].split('\n## ')[0],re.M)]
+        add('內容策略總監','🔴' if lack else '✅',f'沒寫「預估瀏覽：」的 {len(lack)} 篇（J-26）')
     for job,w in (('評審','評審'),('模擬觀眾','模擬')):
         ok=raw(N,w,new); add(job,'✅' if ok else '🔴' if P else '🟡',f'{N} 的稿，每一位的原始分數'+('有存' if ok else '沒存') if P else f'{N} 沒有稿可評')
     bad=[p for p in P if p['模擬分'] is None or p['及格線'] and p['模擬分']<p['及格線']]; add('模擬觀眾','🔴' if bad else '✅',f'沒有模擬分數或沒過線的 {len(bad)} 篇')
