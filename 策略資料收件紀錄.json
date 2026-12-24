@@ -58,10 +58,10 @@
    "type": "官方",
    "sample_size": "平台自家資料（2024 上半年）",
    "key_points": "回覆本身也是貼文，也會被推薦；回覆約占全站瀏覽近一半",
-   "我們怎麼用": "回覆是我們幾乎沒認真用的流量來源；要改海巡設定需 Josh 同意",
+   "我們怎麼用": "回覆是我們幾乎沒認真用的流量來源；KP、YI、CE 海巡 Josh 12-25 已同意調整",
    "level": "研究資料",
    "affects_rules": "",
-   "decision": "待 Josh 決定",
+   "decision": "強化",
    "trial_accounts": "四個主力帳號",
    "review_date": "2027-01-25",
    "result": ""
@@ -333,7 +333,7 @@
    "我們怎麼用": "我們自己的海巡只有平均 56–400，而且集中在一兩則；差別可能在挑的貼文熱度和回覆好不好笑",
    "level": "研究資料",
    "affects_rules": "",
-   "decision": "待 Josh 決定",
+   "decision": "強化",
    "trial_accounts": "四個主力帳號",
    "review_date": "2027-01-25",
    "result": ""
@@ -349,7 +349,7 @@
    "我們怎麼用": "瀏覽集中在少數熱門貼文底下；看前五名的回覆內容，多半在附和，沒有梗",
    "level": "研究資料",
    "affects_rules": "",
-   "decision": "待 Josh 決定",
+   "decision": "強化",
    "trial_accounts": "四個主力帳號",
    "review_date": "2027-01-25",
    "result": ""
