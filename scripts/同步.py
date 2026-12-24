@@ -9,7 +9,7 @@
 #   5. 倉庫是公開的（Josh 12-25 決定維持公開）→ 任何檔案裡有金鑰就停下來，不複製。
 import sys,os,json,subprocess,fnmatch,shutil
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S='/mnt/project-files/business/AI寫文資料庫'
-SHARED=['模型實發試驗紀錄_KP阿哲.md','照發試驗紀錄_CE柚子.md','每日檢討紀錄.md','紀錄/主力帳號成效.md','紀錄/爆點筆記.md',
+SHARED=['模型實發試驗紀錄_KP阿哲.md','照發試驗紀錄_CE柚子.md','每日檢討紀錄.md','紀錄/主力帳號成效.md','紀錄/爆點筆記.md','紀錄/自家互動.jsonl',
         '紀錄/網頁排程.json','紀錄/M排程快照.json','紀錄/GPT排程_撤下備份_*.md','紀錄/送終審/*.md','紀錄/崗位日報/*.md','紀錄/評分原始/*','素材庫/每日爆文池.jsonl']
 UNION=['紀錄/產線紀錄.jsonl','素材庫/爆文知識庫.jsonl','素材庫/對照案例庫.jsonl','素材庫/真實留言.jsonl']
 def merge(f,a,b):

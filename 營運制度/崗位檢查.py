@@ -26,6 +26,7 @@ def check(D):
     add=lambda job,c,t:out.append((job,c,t))
     pool=rows_('每日爆文池.jsonl'); kb=rows_('爆文知識庫.jsonl'); code={e['貼文代碼'] for e in kb}
     n=sum(e['蒐集日']==D for e in pool); add('爆文研究','✅' if n>=40 else '🟡' if n>=20 or d.get('爆文') else '🔴',f'今天蒐集 {n} 篇（目標 40）'+(f"；{d['爆文']}" if n<40 and d.get('爆文') else ''))
+    W=str(dt.date.fromisoformat(D)-dt.timedelta(days=6)); n=sum(W<=e['蒐集日']<=D and e.get('語言','中文')!='中文' for e in kb); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天外語爆文進知識庫 {n} 篇（至少 5，Josh 12-20）')
     n=sum(r['date']==D for r in js(os.path.join(B,'策略資料收件紀錄.json'),{'records':[]})['records']); add('策略研究','✅' if n else '🟡' if d.get('策略') else '🔴',f'今天新增策略 {n} 條'+(f"；{d['策略']}" if not n and d.get('策略') else ''))
     left=[e for e in pool if e['蒐集日']<=D and e.get('貼文代碼') not in code and not e.get('不收原因')]; add('知識庫管理','🔴' if left else '✅',f'爆文池還有 {len(left)} 篇沒進知識庫也沒寫不收原因')
     side=rows_('對照案例庫.jsonl'); sc={e['貼文代碼'] for e in side}; led=js(f'{L}/發文履歷.json',{})
@@ -33,6 +34,8 @@ def check(D):
     P=[p for p in full.drafts() if p['預定'].startswith(N)]; new=[p for p in P if not (p['六題'] or '').endswith('（補填）')]
     bad=[p for p in new if not(p['六題'] and p['原型'] and p['等級'] and p['策略']) or p['原型'] not in code]; old=len(P)-len(new)
     add('內容策略總監','🔴' if bad or not P else '🟡' if old else '✅',f'{N} 的稿 {len(P)} 篇，沒答六題、沒寫原型策略等級，或原型查不到的 {len(bad)} 篇'+(f'；{old} 篇是制度上線前寫的，六題事後補填' if old else '')+''.join(f"；{p['帳號']} {p['預定'][-5:]}" for p in bad))
+    # Josh 12-24 的清單圖卡（懸念標題＋多張圖卡）每週 1 篇，第一篇最晚 12-29
+    F=str(dt.date.fromisoformat(N)-dt.timedelta(days=6)); n=sum('型態：清單圖卡' in read(f) for f in glob.glob(f'{L}/送終審/*.md') if F<=os.path.basename(f)[:10]<=N); add('內容策略總監','✅' if n else '🔴' if N>='2026-12-29' else '🟡',f'近 7 天清單圖卡 {n} 篇（每週至少 1）')
     web=[w for w in js(f'{L}/網頁排程.json',[]) if w['when'].startswith(N)]
     cnt={s:sum(p['帳號']==a for p in P)+sum(w['acct']==s for w in web) for a,s in MAIN.items()}; low=[f'{a} {c} 篇' for a,c in cnt.items() if c<2]
     why=d.get('少發','無'); add('寫手','✅' if not low else '🟡' if why!='無' else '🔴',f'{N} 每個主力帳號至少 2 篇'+(f"：{'、'.join(low)}不到；{'原因：'+why if why!='無' else '沒寫原因'}" if low else '，有做到'))
@@ -44,6 +47,7 @@ def check(D):
     snap=js(f'{L}/M排程快照.json',{}); t=snap.get('抓取時間'); ok=t and str(dt.datetime.fromisoformat(t.replace('Z','+00:00')).astimezone(TPE).date())>=D and snap.get('待發數')
     lack=[k for k,v in (('當天的排程快照',ok),('「M 四項」檢查結果',d.get('M 四項'))) if not v]; add('M 操作','🔴' if lack else '✅','缺：'+'、'.join(lack) if lack else '排程快照和四項設定都查了')
     a=sum(e['蒐集日']==D for e in rows_('真實留言.jsonl')); b=sum(e['蒐集日']==D for e in side); add('資料蒐集','✅' if a>=5 and b>=5 else '🟡' if d.get('真實留言') else '🔴',f'今天新增真實留言 {a} 則、對照案例 {b} 篇（各至少 5）'+(f"；{d['真實留言']}" if min(a,b)<5 and d.get('真實留言') else ''))
+    who={json.loads(l)['帳號'] for l in read(f'{L}/自家互動.jsonl').split('\n') if l.strip() and json.loads(l)['日期']==D}; lack=[s for a,s in MAIN.items() if a[1:] not in who]; add('資料蒐集','🔴' if lack else '✅','自家貼文的真人留言，今天沒查：'+'、'.join(lack) if lack else '四個主力帳號貼文的真人留言今天都查了')
     q=js(f'{S}/佇列.json',{'項目':[]})['項目']; late=[x for x in q if x['狀態']!='完成' and x.get('期限') and x['期限']<D]; lack=[f'{len(late)} 件待辦過期'] if late else []
     if D>'2026-12-25' and not read(f'{S}/日誌/{Y}.md'): lack.append('沒有前一天的巡查日誌')
     add('營運總監','🔴' if lack or not q else '✅','；'.join(lack) or '待辦沒有過期，巡查日誌有寫')
