@@ -1,0 +1,85 @@
+# 看門狗：查「該做的例行有沒有真的產出」「排定的稿有沒有真的發」「佇列有沒有過期」。只看證據，不看誰說做完了。
+# 用法：python3 -I 看門狗.py <快照.json> [現在時間 ISO，測試用]
+# 快照由巡查的對話用工具讀好存檔（缺哪一項就標 🟡 查不到，不會當成正常）：
+#   {"抓取時間":"...Z",
+#    "排程":{"trig_...":{"enabled":true,"last_fired_at":"...Z"}},          ← 排程清單裡 enabled 的每日／每週排程全部放
+#    "主表L1":"主表「Claude 排程」L1 全文", "導購報表最後回覆":"...Z",      ← 該串最後一則回報的時間
+#    "已發":["M 編號",...], "發文失敗":["帳號 時間 原因",...]}             ← M list_events 近 48 小時；已發用 data.post_id
+# 結束碼 1＝有 🔴。
+import json,sys,os,re,datetime as dt
+H=os.path.dirname(os.path.abspath(__file__)); R=os.environ.get('CUI_ROOT','/mnt/project-files')
+S=os.path.join(R,'governance/營運制度'); TPE=dt.timezone(dt.timedelta(hours=8))
+T=lambda s:dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(TPE)
+def last_due(r,now):
+    """最近一次「排定時間＋寬限」已經過了的那一次"""
+    h,m=map(int,r['時間'].split(':'))
+    for k in range(8):
+        t=(now-dt.timedelta(days=k)).replace(hour=h,minute=m,second=0,microsecond=0)
+        if t+dt.timedelta(minutes=r['寬限'])<=now and t.isoweekday() in r.get('星期',range(1,8)): return t
+def fill(s,t):
+    n=t+dt.timedelta(days=1)
+    return s.replace('{D+1}',f'{n:%Y-%m-%d}').replace('{D}',f'{t:%Y-%m-%d}').replace('{md}',f'{t:%m-%d}').replace('{m/d}',f'{t:%m/%d}')
+def proof(e,t,snap):
+    """回傳 (狀態, 說明)；狀態 ok／缺／查不到"""
+    if '檔案' in e:
+        p=os.path.join(R,fill(e['檔案'],t)); name=os.path.basename(p)
+        if not os.path.exists(p): return '缺',f'沒有 {name}'
+        n=open(p,encoding='utf-8').read().count(fill(e['含'],t)) if e['含'] else 1; need=e.get('至少',1)
+        return ('ok','') if n>=need else ('缺',f'{name} 裡 {t:%m-%d} 的紀錄只有 {n} 筆，至少要 {need}')
+    v=snap.get(e['快照'])
+    if not v: return '查不到',f'快照沒有「{e["快照"]}」'
+    if e.get('晚於排定'): return ('ok','') if T(v)>=t-dt.timedelta(minutes=5) else ('缺',f'最後一次是 {T(v):%m-%d %H:%M}')
+    return ('ok','') if fill(e['含'],t) in v else ('查不到' if '可以沒有' in e else '缺',f'{e["快照"]} 找不到「{fill(e["含"],t)}」'+('，'+e['可以沒有'] if '可以沒有' in e else ''))
+def routines(snap,now):
+    out=[]; cfg=json.load(open(os.path.join(H,'例行清單.json'),encoding='utf-8'))['例行']; trig=snap.get('排程')
+    for r in cfg:
+        t=last_due(r,now); tag=f"{r['名稱']}（{t:%m-%d %H:%M}，{r['負責']}）"; s=(trig or {}).get(r['排程'])
+        if trig is None: out.append(('🟡',f'{tag}：快照沒有排程清單，查不到')); continue
+        if not s: out.append(('🔴',f'{tag}：排程不見了')); continue
+        if not s['enabled']: out.append(('🔴',f'{tag}：排程被關掉')); continue
+        fired=s.get('last_fired_at') and T(s['last_fired_at'])>=t-dt.timedelta(minutes=5)
+        res=[proof(e,t,snap) for e in r['證據']]; bad=[x[1] for x in res if x[0]=='缺']; unk=[x[1] for x in res if x[0]=='查不到']
+        if bad: out.append(('🔴',f"{tag}：{'有叫醒但沒產出' if fired else '沒有叫醒'}，{'；'.join(bad)}"+('（這項要 Josh 電腦開著）' if r['要電腦'] else '')))
+        elif not fired: out.append(('🟡',f'{tag}：這次沒有叫醒紀錄'))
+        elif unk: out.append(('🟡',f"{tag}：{'；'.join(unk)}"))
+        else: out.append(('✅',tag+('' if r['證據'] else '：只確認有叫醒，'+r['只看排程'])))
+    known={r['排程'] for r in cfg}
+    out+=[('🟡',f'有一個沒登記的例行排程 {i}（{v.get("name","")}），請補進例行清單') for i,v in (trig or {}).items() if i not in known and v['enabled'] and not v.get('制度自己的')]
+    return out
+def posts(snap,now):
+    if '已發' not in snap: return [('🟡','快照沒有 M 發文紀錄，查不到有沒有漏發')]
+    out=[('🔴','發文失敗：'+x) for x in snap.get('發文失敗',[])]; done=set(snap['已發']); n=0
+    for k in (1,0):
+        d=now-dt.timedelta(days=k); p=os.path.join(R,f'business/AI寫文資料庫/紀錄/送終審/{d:%Y-%m-%d}.md')
+        if not os.path.exists(p): continue
+        for a,h,m,i in re.findall(r'^## (\S+) (\d\d):(\d\d)（.*?M id：(\S+)',open(p,encoding='utf-8').read(),re.M):
+            w=d.replace(hour=int(h),minute=int(m),second=0,microsecond=0)
+            if not now-dt.timedelta(hours=40)<w<now-dt.timedelta(minutes=20): continue
+            n+=1
+            if i not in done: out.append(('🔴',f'{a} {w:%m-%d %H:%M} 該發沒發（M 編號 {i}）'))
+    return out or [('✅',f'送終審檔裡已到時間的 {n} 篇都發了，沒有失敗')]
+def queue(now):
+    p=os.path.join(S,'佇列.json')
+    if not os.path.exists(p): return [('🔴','佇列.json 不見了')]
+    out=[]; q=json.load(open(p,encoding='utf-8'))['項目']; day=now.date(); D=dt.date.fromisoformat
+    for x in q:
+        tag=f"#{x['編號']} {x['事項']}"
+        if x['狀態']=='完成':
+            if not x.get('證據'): out.append(('🔴',f'{tag}：寫完成但沒有證據'))
+            continue
+        if x.get('期限'):
+            left=(D(x['期限'])-day).days
+            if left<0: out.append(('🔴',f'{tag}：過期 {-left} 天')); continue
+            if left<=x.get('提前提醒',2): out.append(('🟡',f'{tag}：剩 {left} 天'))
+        if x['狀態']=='進行中' and (day-D(x['更新日'])).days>4: out.append(('🟡',f'{tag}：進行中但 {(day-D(x["更新日"])).days} 天沒動'))
+    return out+[('✅',f"佇列：{'、'.join(f'{s} {sum(x["狀態"]==s for x in q)}' for s in ('待辦','進行中','等 Josh','完成'))}")]
+def main():
+    snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE); out=[]
+    if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
+    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('佇列',queue(now))):
+        out.append((None,title)); out+=rows
+    n=lambda c:sum(a==c for a,_ in out)
+    print(f'看門狗 {now:%Y-%m-%d %H:%M}（台北）：🔴 {n("🔴")}、🟡 {n("🟡")}、✅ {n("✅")}')
+    for a,b in out: print(f'\n【{b}】' if a is None else f'{a} {b}')
+    sys.exit(n('🔴')>0)
+main()
