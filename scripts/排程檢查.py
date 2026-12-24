@@ -86,6 +86,19 @@ def main():
         for x,y in zip(P,P[1:]):
             gap=(y['when']-x['when']).total_seconds()/60
             if y['when']>now and gap<60: red.append(f"{y['name']}：和前一篇只隔 {gap:.0f} 分鐘（W-24）")
+    # 同帳號 7 天內開頭不重複（W-18）、另一半／我媽／主管／婆婆同一天最多 1 篇（W-22）。只看主力帳號；題材看主文前 40 字
+    TOPIC={'另一半':'老公|老婆|先生說|男友|女友','媽媽':'我媽|你媽','主管':'主管|老闆','婆婆':'婆婆'}
+    flow=[dict(p,字=norm(p['text'])) for p in posts if p['text'] and p['acct'] in MAIN]+[{'acct':AT[e['account']],'when':T(e['published_at']),'name':'已發的那篇','字':norm(e['text'])} for e in led if AT.get(e['account'])]
+    flow.sort(key=lambda p:p['when'])
+    for i,p in enumerate(flow):
+        if p['when']<=now: continue
+        for q in flow[:i]:
+            if q['acct']!=p['acct'] or (p['when']-q['when']).days>=7: continue
+            w=q['when'].astimezone(TPE)
+            if q['字'][:4]==p['字'][:4]: (yel if q['name']=='已發的那篇' else red).append(f"{p['name']}：開頭和 {w:%m-%d %H:%M} 那篇一樣「{p['字'][:4]}」（W-18）")
+            if w.date()==p['when'].astimezone(TPE).date():
+                for k,v in TOPIC.items():
+                    if re.search(v,p['字'][:40]) and re.search(v,q['字'][:40]): red.append(f"{p['name']}：同一天已有「{k}」題材（{w:%H:%M}，W-22）")
     n={k:sum(p['型態']==k and p['acct'] in MAIN for p in posts) for k in ('純文字','圖','影片')}; tot=sum(n.values()) or 1
     print('待發主力流量文：'+'、'.join(f'{k} {v} 篇（{v/tot:.0%}）' for k,v in n.items())+'；目標 40/30/30（A-15）')
     print(f'檢查 {len(posts)} 篇，🔴 {len(red)}、🟡 {len(yel)}'); [print('🔴',x) for x in red]; [print('🟡',x) for x in yel]
