@@ -62,6 +62,9 @@ def main():
             m,o=cnt.get(a,0),mine.get(a,0)
             if m>o: red.append(f'{a}：M 說待發 {m} 篇，我們只有 {o} 篇的紀錄，有 {m-o} 篇來路不明（M-01）；到 M 網頁排程頁找出來，補進 網頁排程.json')
             elif m<o: red.append(f'{a}：M 說待發 {m} 篇，我們有 {o} 篇的紀錄，有 {o-m} 篇可能被刪或沒排成')
+    # 酷澎 1 元活動只到 12/31（B-03）；之後確認有延長才改這個日期
+    for p in posts:
+        if p['text'] and str(p['when'].astimezone(TPE).date())>'2026-12-31' and re.search(r'(首購|新用戶|新戶|酷澎).{0,20}1 ?元|1 ?元.{0,20}(首購|新用戶|新戶|酷澎)',p['text'],re.S): red.append(f"{p['name']}：1 元活動只到 12/31，這篇在那之後發（B-03）")
     # 擋稿：和同帳號近 7 天已發的、以及其他待發稿比（W-18）
     led=[e for e in load('發文履歷.json',{}).values() if (now-T(e['published_at'])).days<7]
     for p in posts:
