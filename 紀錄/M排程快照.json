@@ -1,5 +1,5 @@
 {
- "抓取時間": "2026-12-24T20:55:00Z",
+ "抓取時間": "2026-12-24T23:02:21Z",
  "schedules": [
   {
    "id": "x4l2P9U4pKGuKarYYDD6",
@@ -18,12 +18,6 @@
    "account": "CE",
    "publish_at": "2026-12-27T04:40:00.000Z",
    "開頭": "我買按摩椅回家"
-  },
-  {
-   "id": "qSt5JYEAEmdJZH5It2JR",
-   "account": "YI",
-   "publish_at": "2026-12-27T12:00:00.000Z",
-   "開頭": "上班時監視器一直跳通"
   },
   {
    "id": "6sT85yqrB6ImJ6qfnD52",
@@ -56,12 +50,6 @@
    "開頭": "我老公找二十分鐘了"
   },
   {
-   "id": "J7rxkD3GQO76IG32bEVr",
-   "account": "CE",
-   "publish_at": "2026-12-25T10:00:00.000Z",
-   "開頭": "已經在路上了"
-  },
-  {
    "id": "WY0KlPcbjiaLfBoRCmsq",
    "account": "KP",
    "publish_at": "2026-12-26T12:30:00.000Z",
@@ -92,12 +80,6 @@
    "開頭": "我老婆十分鐘沒講話"
   },
   {
-   "id": "6GPIXZB39Qi0ArnlWhD3",
-   "account": "柚子",
-   "publish_at": "2026-12-25T14:30:00.000Z",
-   "開頭": "我每天出門都很捨不得"
-  },
-  {
    "id": "2GgedUrS9lBQU1ZcrwaT",
    "account": "CE",
    "publish_at": "2026-12-25T13:40:00.000Z",
@@ -108,12 +90,6 @@
    "account": "KP",
    "publish_at": "2026-12-28T11:30:00.000Z",
    "開頭": "剛跟我兒子的導師講電"
-  },
-  {
-   "id": "WQGTUjZosQmTRKSYtySt",
-   "account": "YI",
-   "publish_at": "2026-12-25T13:00:00.000Z",
-   "開頭": "剛剛衝到管理室說我機"
   },
   {
    "id": "VrCJrGiQfpdSIWVDW1ao",
@@ -192,17 +168,30 @@
    "account": "YI",
    "publish_at": "2026-12-28T04:40:00.000Z",
    "開頭": "拆錯對門的包裹，我寫"
+  },
+  {
+   "id": "fiCgenZOBUdnGkVXb194",
+   "account": "YI",
+   "publish_at": "2026-12-25T13:00:00.000Z",
+   "開頭": "機車不見了，衝去管理室"
+  },
+  {
+   "id": "1lIzN2nn9zU1zlnLbgD4",
+   "account": "CE",
+   "publish_at": "2026-12-25T10:00:00.000Z",
+   "開頭": "已經在路上了"
   }
  ],
  "待發數": {
   "KP": 12,
-  "YI": 7,
+  "YI": 6,
   "CE": 15,
-  "柚子": 10,
+  "柚子": 9,
   "佳妍": 0,
   "李欣妍": 0,
   "黃欣妍": 0,
   "昔峻": 0,
   "阿哲": 0
- }
+ },
+ "備註": "12-25 07:3x API 清單重讀後更新（網頁稿 API 看不到，照 網頁排程.json）"
 }
