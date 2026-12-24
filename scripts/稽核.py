@@ -9,6 +9,7 @@
 #   3. 沒爆檢討（L-07）：每篇滿 24h 的文，跟帳號最近 10 篇瀏覽中位數比，判定 爆／正常／文章問題／帳號問題／帳號未暖。
 #   4. 早讀：發了 12–24 小時的文先列出來。自家舊資料：這時的瀏覽已是 38 小時後的 96%（22 篇的中位，最低 61%），只拿來提早看方向，判定仍等滿 24 小時。
 #   5. 帳號近況：每個帳號最近 7 天和再前 7 天的篇數、瀏覽中位、最高，以及粉絲數（存 紀錄/粉絲數.json）。
+#   6. 四個主力帳號判「爆了」「文章問題」的文，自動收進 素材庫/對照案例庫.jsonl（自家表現好／自家低曝光），原因由週一檢討補。
 # 產線帳號清單在 紀錄/產線帳號.json，格式 {"@帳號":"從哪天起 YYYY-MM-DD（台北）"}：從那天起每篇都要走產線，不然標紅；其他帳號只記成效。
 # M 網頁排的稿（1 元文、導購串文）看 紀錄/網頁排程.json：同帳號、時間差 15 分鐘內就算我們排的。
 import json,sys,os,re,statistics,datetime as dt
@@ -19,6 +20,7 @@ def load(p,default):
     return json.load(open(p,encoding='utf-8')) if os.path.exists(p) else default
 def T(s): return dt.datetime.fromisoformat(s.replace('Z','+00:00'))
 
+MAIN={'@hange440','@kp888168','@threadsengine01','@yingwei.security'}
 def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8'))
     now=T(snap["抓取時間"]); day=sys.argv[2] if len(sys.argv)>2 else now.astimezone(dt.timezone(dt.timedelta(hours=8))).date().isoformat()
@@ -69,6 +71,14 @@ def main():
                 e["帳號基準"]=base
             rows.append((acct,e))
     json.dump(ledger,open(ledger_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    # 判定收進對照案例庫（S-17），同一篇不重複收
+    cp=os.path.join(os.path.dirname(L),'素材庫','對照案例庫.jsonl'); cases=[json.loads(l) for l in open(cp,encoding='utf-8') if l.strip()]; seen={c['貼文代碼'] for c in cases}; added=0
+    with open(cp,'a',encoding='utf-8') as f:
+        for pid,e in ledger.items():
+            kind='自家表現好' if e.get('判定','').startswith('爆了') else '自家低曝光' if e.get('判定','').startswith('文章問題') else None
+            if not kind or pid in seen or e['account'] not in MAIN or not e['text'].strip(): continue
+            c=dict.fromkeys(cases[0]); c.update(貼文代碼=pid,類別=kind,作者=e['account'],讚數=e['24h']['likes'],瀏覽=e['24h']['views'],原文=e['text'],發文日=T(e['published_at']).astimezone(tpe).date().isoformat(),來源='M 後台滿 24 小時',蒐集日=day,文字能獨立=None,帳號基準=e.get('帳號基準'),原因='')
+            f.write(json.dumps(c,ensure_ascii=False)+'\n'); added+=1
     # 日報
     out=[f"# 日報 {day}（台北）\n",f"成效抓取時間：{snap['抓取時間']}（M 成效每 30 分鐘更新）\n"]
     out.append("## 稽核\n"+("\n".join("- 🔴 "+a for a in alarms) if alarms else "- 產線帳號沒有發現沒走產線或沒過擋稿的文")+"\n")
@@ -76,6 +86,7 @@ def main():
     for acct,e in rows:
         h=e["24h"]; out.append(f"| {acct} | {e['published_at'][5:16]} | {norm(e['text'])[:14]} | {h['views']} | {h['likes']} | {h['replies']} | {h['小時']} | {e['判定']} | {e['產線']} |")
     if not rows: out.append("| — | — | 今天沒有新滿 24 小時的文 | | | | | | |")
+    out.append(f"\n今天收進對照案例庫：{added} 篇")
     early=[(a,p,(now-T(p["published_at"])).total_seconds()/3600) for a,ps in snap["accounts"].items() for p in ps]
     early=sorted((x for x in early if 12<=x[2]<24),key=lambda x:-x[1]["views"])
     out+=["\n## 早讀（發了 12–24 小時，瀏覽通常已跑完九成以上；只看方向，不下判定）\n| 帳號 | 開頭 | 瀏覽 | 已發幾小時 |\n|---|---|---|---|"]+[f"| {a} | {norm(p['text'])[:14]} | {p['views']} | {h:.0f} |" for a,p,h in early]

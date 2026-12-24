@@ -5,6 +5,8 @@
 # 判定（L-14）與等級（L-16）的門檻是用自家 60 篇成績重抽 2 萬次估的，見 紀錄/回測_12-25.md。
 import json,os,statistics as st
 L=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'紀錄')
+# 盲標對照（94 篇爆文比 122 篇普通文，紀錄/知識庫檢視_2026-12-25.md）：普通文反而明顯更常用的寫法，爆過再多次也最多算 B
+WEAK={'吐槽抱怨'}
 MAIN={'@hange440','@kp888168','@threadsengine01','@yingwei.security'}
 load=lambda n:json.load(open(os.path.join(L,n),encoding='utf-8'))
 views=lambda e:(e.get('24h') or e['最新'])['views']
@@ -29,17 +31,17 @@ def main():
             if j=='停用': stop.add(n)
             out.append(f'| {n} | {len(v)} | {st.median(r[4] for r in v):.2f} | {st.median(r[3] for r in v):.0f} | {max(r[3] for r in v)} | {j} |')
         out.append('')
-    # 等級：題材＋寫法的組合。S＝自家 3 篇以上破千；A＝知識庫有 5 位以上不同作者爆過；B＝1–4 位；C＝還沒有證據；D＝寫法已停用
+    # 等級：題材＋寫法的組合。S＝自家 3 篇以上破千；A＝知識庫有 5 位以上不同作者爆過（作者不明的不算）；B＝1–4 位，或寫法在 WEAK 裡；C＝還沒有證據；D＝寫法已停用
     kb={}
     for l in open(os.path.join(os.path.dirname(L),'素材庫','爆文知識庫.jsonl'),encoding='utf-8'):
-        if l.strip(): e=json.loads(l); kb.setdefault((e['題材'],e['寫法']),set()).add(e['作者'])
+        if l.strip(): e=json.loads(l); kb.setdefault((e['題材'],e['寫法']),set()).update([e['作者']] if e['作者'] else [])
     big={}
     for r in rows: big[r[1],r[2]]=big.get((r[1],r[2]),0)+(r[3]>=1000)
-    def grade(c): n=len(kb.get(c,())); return 'D' if c[1] in stop else 'S' if big.get(c,0)>=3 else 'A' if n>=5 else 'B' if n else 'C'
+    def grade(c): n=len(kb.get(c,())); return 'D' if c[1] in stop else 'S' if big.get(c,0)>=3 else 'A' if n>=5 and c[1] not in WEAK else 'B' if n else 'C'
     G={}
     for c in set(kb)|set(big):
         if c[1]!='導購': G.setdefault(grade(c),[]).append(c)
-    out+=['## 等級（L-16）','','S＝自家至少 3 篇破千；A＝5 位以上不同作者爆過；B＝1–4 位；C＝沒有證據；D＝停用。A、B 是別人爆過，不代表我們會爆。','']
+    out+=['## 等級（L-16）','','S＝自家至少 3 篇破千；A＝5 位以上不同作者爆過；B＝1–4 位，或吐槽抱怨（盲標顯示普通文更常用）；C＝沒有證據；D＝停用。A、B 是別人爆過，不代表我們會爆。','']
     for g in 'SABCD':
         cs=sorted(G.get(g,[]),key=lambda c:-len(kb.get(c,())))
         out.append(f'- **{g}（{len(cs)} 種）**：'+('、'.join(f'{a}×{b}（{len(kb.get((a,b),()))}）' for a,b in cs) if g!='B' else '用 scripts/爆文庫.py 找，不逐一列') if cs else f'- **{g}**：目前沒有')
