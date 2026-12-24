@@ -2,7 +2,7 @@
 # 1. python3 -I scripts/模擬觀眾.py 建 <輸出目錄> <候選.json> <種子> [人數，預設 500]   候選.json：{"名稱":"主文\n[圖 絕對路徑]", ...}
 # 2. 每 25 人開一個獨立助手（500 人＝20 個），第 b 個讀 scripts/prompts/模擬觀眾.md 和 <輸出目錄>/feed<b>.md，輸出 <輸出目錄>/out<b>.json
 # 3. python3 -I scripts/模擬觀眾.py 算 <輸出目錄> [<另一批目錄> ...]   多批會取平均
-import json,os,random,re,shutil,sys
+import json,os,random,re,shutil,statistics,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JOBS=['工廠作業員','護理師','超商店員','國小老師','工程師','業務','會計','家庭主婦','美髮師','外送員','公務員','設計師','餐飲內場','保險業務','自營小店老闆','行政助理','物流司機','牙助','房仲','倉管','待業中']
 LIKES=['追劇','貓狗','棒球','動漫','美妝','育兒','股票','旅遊','咖啡','健身','手遊','韓團','做菜','汽機車','星座','迷因','烘焙','植物','登山','什麼都看一點']
@@ -34,31 +34,37 @@ def build(out,cand,seed,n=500):
         s+=''.join(f'\n## {i+1:02}\n{items[x]["t"]}\n' for i,x in enumerate(order)); open(f'{out}/feed{b}.md','w').write(s)
     json.dump({'key':key,'kind':{x:items[x]['k'] for x in items},'n':n},open(out.rstrip('/')+'_答案勿給助手.json','w'),ensure_ascii=False)
 def score(out):
-    a=json.load(open(out.rstrip('/')+'_答案勿給助手.json')); S={x:{'停':0,'讚':0,'留言':0,'轉':0,'句':[],'反感':[]} for x in a['kind']}; n=0
+    a=json.load(open(out.rstrip('/')+'_答案勿給助手.json')); a['分組']=[]; S={x:{'停':0,'讚':0,'留言':0,'轉':0,'句':[],'反感':[]} for x in a['kind']}; n=0
     for b in range(len(a['key'])):
+        g={}; a['分組'].append(g)  # 每個助手那 25 人給每篇的分數，新舊版比較用
         for p in json.load(open(f'{out}/out{b}.json')):
             n+=1; K=a['key'][str(b)]
             wrong=[i for f in ('stop','like','comment','share','bad') for i in p.get(f,()) if i not in K]
             if wrong: print(f'{out}/out{b} 第 {p["p"]} 人寫了不存在的題號 {wrong}，略過'); p={f:({i:t for i,t in p.get(f,{}).items() if i in K} if f in ('comment','share','bad') else [i for i in p[f] if i in K]) for f in ('stop','like','comment','share','bad')}
             for i in p['stop']: S[K[i]]['停']+=1
-            for i in p['like']: S[K[i]]['讚']+=1
+            for i in p['like']: S[K[i]]['讚']+=1; g[K[i]]=g.get(K[i],0)+1
             for i,t in p['comment'].items(): S[K[i]]['留言']+=1; S[K[i]]['句'].append(t)
-            for i in p['share']: S[K[i]]['轉']+=1
+            for i in p['share']: S[K[i]]['轉']+=1; g[K[i]]=g.get(K[i],0)+3
             for i,t in p.get('bad',{}).items(): S[K[i]]['反感'].append('→'.join(t) if isinstance(t,list) else t)
     assert n==a['n'],f'{out} 只有 {n} 人'
     for v in S.values(): v['總']=100*(v['讚']+3*v['轉'])/n  # 每 100 人。只算讚和轉：56 篇舊文回測，模擬留言和停留跟實際瀏覽關係弱（J-23，紀錄/回測_12-25.md）
-    return a['kind'],S
+    return a['kind'],S,a['分組']
 def report(dirs):
-    R=[score(d) for d in dirs]; kind={k:v for x,_ in R for k,v in x.items()}
-    avg={x:[s[x]['總'] for _,s in R if x in s] for x in kind}; m={x:sum(v)/len(v) for x,v in avg.items()}
+    R=[score(d) for d in dirs]; kind={k:v for x,_,_ in R for k,v in x.items()}
+    avg={x:[s[x]['總'] for _,s,_ in R if x in s] for x in kind}; m={x:sum(v)/len(v) for x,v in avg.items()}
     H=[m[x] for x in kind if kind[x]=='H']; L=[m[x] for x in kind if kind[x]=='L']
     auc=sum((h>l)+.5*(h==l) for h in H for l in L)/(len(H)*len(L))
-    mid=sorted(H)[len(H)//2]; top=max(L)  # 及格線跟同一批的真爆文、真沒流量文比，題數變了也能用
-    print(f'分辨力 {auc:.2f}（0.5＝亂猜；低於 0.70 這批作廢重跑）　真爆文中位 {mid:.0f}　真沒流量文最高 {top:.0f}')
+    mid=statistics.median(H); top=max(L)  # 及格線＝同一場 12 篇真爆文的中位數。以前還跟「真沒流量文最高」取高，常被單獨一篇蘿蔔糕影片左右（紀錄/及格線與評審重考_2026-12-25.md）
+    print(f'分辨力 {auc:.2f}（0.5＝亂猜；低於 0.70 這批作廢重跑）　及格線（真爆文中位）{mid:.1f}　真沒流量文最高 {top:.0f}（影片稿要兩個都過）')
     for x in sorted((x for x in kind if kind[x]=='N'),key=lambda x:-m[x]):
-        s=[r[x] for _,r in R if x in r]; w='過' if m[x]>=max(mid,top) else '邊緣' if m[x]>=min(mid,top) else '重改'
+        s=[r[x] for _,r,_ in R if x in r]; w='過' if m[x]>=mid else '重改'
         print(f"{w}　{x[2:]}　{m[x]:.0f} {[round(y) for y in avg[x]]}　停{sum(v['停'] for v in s)} 讚{sum(v['讚'] for v in s)} 留{sum(v['留言'] for v in s)} 轉{sum(v['轉'] for v in s)}　{' / '.join(t for v in s for t in v['句'])[:100]}")
         bad=[t for v in s for t in v['反感']]
         if bad: print(f"　　反感 {len(bad)}：{'｜'.join(bad[:4])}")
+    # 候選名稱是「某篇」和「某篇舊」時，直接比新舊（同一批人兩版都看過）
+    for x in kind:
+        if x+'舊' not in kind: continue
+        d=[4*(g.get(x,0)-g.get(x+'舊',0)) for k,_,G in R if x in k for g in G]; e=statistics.stdev(d)/len(d)**.5; v=statistics.mean(d)
+        print(f"新舊比　{x[2:]}　新 {m[x]:.0f}、舊 {m[x+'舊']:.0f}，差 {v:+.1f}（誤差 ±{2*e:.1f}）　{'新版真的比較好' if v>2*e else '新版比較差，用舊版或丟掉' if v<-2*e else '看不出差別，不能說改好了'}")
 if __name__=='__main__':
     build(*sys.argv[2:6]) if sys.argv[1]=='建' else report(sys.argv[2:])
