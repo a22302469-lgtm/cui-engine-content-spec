@@ -21,6 +21,8 @@ def same(a,b): return open(a,'rb').read()==open(b,'rb').read()
 def main():
     go=sys.argv[1:]==['做']; back=[];out=[];hold=[];only=[];both=False
     if git('status','--porcelain').stdout.strip() and go: sys.exit('倉庫有還沒 commit 的修改，先 commit 再同步')
+    git('fetch','-q','origin','main')
+    if git('merge-base','--is-ancestor','origin/main','HEAD').returncode: sys.exit('倉庫不是最新：先 git fetch origin main 並合併，否則會用舊版蓋掉共用')
     repo=set(git('ls-files').stdout.splitlines())|set(git('ls-files','-o','--exclude-standard').stdout.splitlines()); repo.discard('.gitignore')
     shared=set(files(S))
     for f in sorted(repo|shared):
