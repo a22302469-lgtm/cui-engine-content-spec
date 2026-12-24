@@ -3,7 +3,7 @@
 #   不給日期：台北 11:53 後查今天，之前查昨天（10:23 例行要跑完才有東西可查）。10:23 收尾時請給當天日期。
 # D＝檢查的日子，N＝隔天（10:23 寫的是隔天的稿）。🔴＝沒交；🟡＝沒達標但有寫原因，或上線前的舊稿。
 # 每日檢討紀錄.md 的「## D」那段要有這幾行，行首字固定：爆文：／策略：／真實留言：／依數據改：／M 四項：／少發：／時事：／海巡：（少發、時事沒有就寫「無」）
-import json,os,re,sys,glob,subprocess,importlib.util,datetime as dt
+import json,os,re,sys,glob,statistics,subprocess,importlib.util,datetime as dt
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); L=os.path.join(B,'紀錄'); TPE=dt.timezone(dt.timedelta(hours=8))
 S=os.path.join(os.environ.get('CUI_ROOT','/mnt/project-files'),'governance/營運制度')
 MAIN={'@threadsengine01':'CE','@kp888168':'KP','@hange440':'柚子','@yingwei.security':'YI'}
@@ -40,7 +40,7 @@ def check(D):
     side=rows_('對照案例庫.jsonl'); sc={e['貼文代碼'] for e in side}; led=js(f'{L}/發文履歷.json',{})
     miss=[i for i,e in led.items() if e['account'] in MAIN and e['published_at'][:10]>='2026-12-24' and re.match('爆了|文章問題',e.get('判定') or '') and i not in sc]; add('知識庫管理','🔴' if miss else '✅',f'自家表現好或差的貼文有 {len(miss)} 篇沒收進對照案例')
     P=[p for p in full.drafts() if p['預定'].startswith(N)]; new=[p for p in P if p['原型'] or N>'2026-12-28' or not (p['六題'] or '').endswith('（補填）')]  # 只有 12-28 以前、連原型都沒有的舊稿才放寬；之後寫「補填」也照新稿查
-    bad=[p for p in new if not(p['六題'] and p['原型'] and p['等級'] and p['策略']) or p['原型'] not in code|{e['貼文代碼'] for e in rows_('對照案例庫.jsonl') if e['類別']=='小帳號爆文'}]; old=len(P)-len(new)
+    bad=[p for p in new if not(p['六題'] and p['原型'] and p['等級'] and p['策略']) or p['原型'] not in code]; old=len(P)-len(new)
     add('內容策略總監','🔴' if bad or not P else '🟡' if old else '✅',f'{N} 的稿 {len(P)} 篇，沒答六題、沒寫原型策略等級，或原型查不到的 {len(bad)} 篇'+(f'；{old} 篇是制度上線前寫的，六題事後補填' if old else '')+''.join(f"；{p['帳號']} {p['預定'][-5:]}" for p in bad))
     # Josh 12-24 的清單圖卡（懸念標題＋多張圖卡）每週 1 篇，第一篇最晚 12-29
     F=str(dt.date.fromisoformat(N)-dt.timedelta(days=6)); n=sum('型態：清單圖卡' in read(f) for f in glob.glob(f'{L}/送終審/*.md') if F<=os.path.basename(f)[:10]<=N); add('內容策略總監','✅' if n else '🔴' if N>='2026-12-29' else '🟡',f'近 7 天清單圖卡 {n} 篇（每週至少 1）')
@@ -81,6 +81,8 @@ def quality():
     for day in sorted(by)[-10:]:
         P=by[day]; k=len(P); f=lambda c:f'{sum(map(bool,c))}/{k}'
         o.append(f"| {day} | {k} | {f(p['原型'] for p in P)} | {f(p['六題'] for p in P)}"+f" | {f(p['模擬分'] is not None and (not p['及格線'] or p['模擬分']>=p['及格線']) for p in P)} | {f(re.search('邊緣|重測',p.get('備註') or '') for p in P)} | {'／'.join(str(sum(p['型態']==t for p in P)) for t in ('文字','圖','影片'))} |")
+    led=js(f'{L}/發文履歷.json',{}); v=[e['最新']['views'] for e in led.values() if e['account'] in MAIN and e['最新']['小時']>=24 and e['published_at'][:10]>=str(max(dt.date.fromisoformat(x['published_at'][:10]) for x in led.values())-dt.timedelta(days=7))]
+    o+=['',f"**成果（四個主力帳號近 7 天、滿 24 小時的 {len(v)} 篇）：瀏覽中位 {statistics.median(v) if v else '無'}，最高 {max(v,default=0)}，破 500 {sum(x>=500 for x in v)} 篇，破 1,000 {sum(x>=1000 for x in v)} 篇。** 上面全綠只代表工作有交，不代表稿子好；好不好看這一行。"]
     return o+['','標準：原型、六題、模擬過線都要全滿；「邊緣或重測才過」越少越好，超過一半就要在檢討紀錄寫原因。']
 def main():
     now=dt.datetime.now(TPE); D=sys.argv[1] if len(sys.argv)>1 else str((now-dt.timedelta(hours=11,minutes=53)).date()); R=check(D); red=sum(c=='🔴' for _,c,_ in R)
