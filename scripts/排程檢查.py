@@ -18,10 +18,11 @@ def finals():
     for f in sorted(glob.glob(os.path.join(L,'送終審','*.md'))):
         for b in re.split(r'\n(?=## )',open(f,encoding='utf-8').read())[1:]:
             h=re.match(r'## (\S+) (\d\d:\d\d)（(.*)）\s*M id：(\S+)',b); m=re.search(r'```\n(.*?)\n```',b,re.S)
+            if b.startswith('## 已撤'): continue
             if not(h and m): print('🟡 送終審檔格式看不懂：',os.path.basename(f),b.split('\n')[0][:60]); continue
             when=dt.datetime.fromisoformat(os.path.basename(f)[:10]+'T'+h[2]).replace(tzinfo=TPE); tail=b[m.end():]
             s=re.search(r'模擬[^0-9；，]*(?:（[^）]*）)?\s*(\d+)',h[3]); line=re.search(r'／線 (\d+)',h[3])
-            out[h[4]]={'acct':h[1],'when':when,'text':m[1],'模擬':s and int(s[1]),'線':line and int(line[1]),
+            out[h[4]]={'acct':h[1],'when':when,'text':m[1],'模擬':s and int(s[1]),'線':line and int(line[1]),'邊緣':'邊緣' in h[3],
                        '型態':'影片' if '影片：' in tail else '圖' if '圖：http' in tail else '純文字'}
     return out
 def main():
@@ -43,7 +44,7 @@ def main():
         if f['acct']!=s['account'] or f['when']!=w: red.append(f'{name}：和送終審檔的帳號或時間不同（{f["acct"]} {f["when"]:%m-%d %H:%M}）')
         if s.get('開頭') and not norm(f['text']).startswith(norm(s['開頭'])): red.append(f'{name}：M 上的字和送終審檔不同')
         if f['模擬'] is None: red.append(f'{name}：沒寫 500 人模擬分數（J-19）')
-        elif f['線'] and f['模擬']<f['線']: red.append(f'{name}：模擬 {f["模擬"]} 低於及格線 {f["線"]}（J-19）')
+        elif f['線'] and f['模擬']<f['線']: (yel if f['邊緣'] else red).append(f'{name}：模擬 {f["模擬"]} 低於及格線 {f["線"]}（J-19）'+('；有註明邊緣，沒有更好的稿才發（百人模擬.md）' if f['邊緣'] else ''))
     for i,f in F.items():
         if f['when']>now and i not in ids: (yel if cut else red).append(f"{f['acct']} {f['when']:%m-%d %H:%M}「{norm(f['text'])[:10]}」：送終審檔有、M 清單沒有")
     for w in W:
@@ -61,6 +62,9 @@ def main():
             m,o=cnt.get(a,0),mine.get(a,0)
             if m>o: red.append(f'{a}：M 說待發 {m} 篇，我們只有 {o} 篇的紀錄，有 {m-o} 篇來路不明（M-01）；到 M 網頁排程頁找出來，補進 網頁排程.json')
             elif m<o: red.append(f'{a}：M 說待發 {m} 篇，我們有 {o} 篇的紀錄，有 {o-m} 篇可能被刪或沒排成')
+    # 酷澎 1 元活動只到 12/31（B-03）；之後確認有延長才改這個日期
+    for p in posts:
+        if p['text'] and str(p['when'].astimezone(TPE).date())>'2026-12-31' and re.search(r'(首購|新用戶|新戶|酷澎).{0,20}1 ?元|1 ?元.{0,20}(首購|新用戶|新戶|酷澎)',p['text'],re.S): red.append(f"{p['name']}：1 元活動只到 12/31，這篇在那之後發（B-03）")
     # 擋稿：和同帳號近 7 天已發的、以及其他待發稿比（W-18）
     led=[e for e in load('發文履歷.json',{}).values() if (now-T(e['published_at'])).days<7]
     for p in posts:
