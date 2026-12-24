@@ -25,7 +25,7 @@ def main():
         out+=[f'## 依{name}','','| 原型 | 篇數 | 倍數中位 | 瀏覽中位 | 最高瀏覽 | 判定 |','|---|---|---|---|---|---|']
         for n,v in sorted(g.items(),key=lambda x:-st.median(r[4] for r in x[1])):
             last=v[-3:]; mid=st.median(r[4] for r in v)
-            j='' if i==1 or n=='導購' else '停用' if len(v)>=10 and mid<0.33 else '優先重測' if max(r[3] for r in v[-5:])>500 else '減量' if len(last)==3 and all(r[4]<1 for r in last) else ''
+            j='' if i==1 or n=='導購' else '停用' if len(v)>=10 and mid<0.33 else '優先重測' if max(r[3] for r in v[-5:])>500 else '減量' if len(v)>=5 and mid<0.5 and all(r[4]<1 for r in last) else ''
             if j=='停用': stop.add(n)
             out.append(f'| {n} | {len(v)} | {st.median(r[4] for r in v):.2f} | {st.median(r[3] for r in v):.0f} | {max(r[3] for r in v)} | {j} |')
         out.append('')
