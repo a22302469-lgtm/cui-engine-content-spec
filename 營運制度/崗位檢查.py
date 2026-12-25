@@ -73,8 +73,8 @@ def check(D):
     bad=[p for p in P if p['模擬分'] is None or p['及格線'] and p['模擬分']<p['及格線']]; add('模擬觀眾','🔴' if bad else '✅',f'沒有模擬分數或沒過線的 {len(bad)} 篇')
     day=read(f'{L}/日報/{D}.md'); tag=js(f'{L}/原型標籤.json',{}); fans=js(f'{L}/粉絲數.json',{}); own=[i for i,e in led.items() if e['account'] in MAIN and e['最新']['小時']>=24 and i not in tag]
     lack=[k for k,v in (('日報',day),('早讀','## 早讀' in day),('粉絲數',D in fans),('「依數據改」',d.get('依數據改'))) if not v]; add('數據分析','🔴' if lack or len(own)>5 else '🟡' if own else '✅',('缺：'+'、'.join(lack) if lack else '日報、早讀、粉絲、依數據改都有')+f'；沒標寫法的舊文 {len(own)} 篇')
-    snap=js(f'{L}/M排程快照.json',{}); t=snap.get('抓取時間'); ok=t and str(dt.datetime.fromisoformat(t.replace('Z','+00:00')).astimezone(TPE).date())>=D and snap.get('待發數')
-    lack=[k for k,v in (('當天的排程快照',ok),('「M 四項」檢查結果',d.get('M 四項'))) if not v]; add('M 操作','🔴' if lack else '✅','缺：'+'、'.join(lack) if lack else '排程快照和四項設定都查了')
+    snap=js(f'{L}/M排程快照.json',{}); t=snap.get('抓取時間') or ''; ok=re.fullmatch(r'[\d-]+T[\d:.]+(Z|[+-]\d\d:\d\d)',t) and str(dt.datetime.fromisoformat(t.replace('Z','+00:00')).astimezone(TPE).date())>=D and snap.get('待發數')
+    lack=[k for k,v in (('當天的排程快照（或抓取時間格式不對）',ok),('「M 四項」檢查結果',d.get('M 四項'))) if not v]; add('M 操作','🔴' if lack else '✅','缺：'+'、'.join(lack) if lack else '排程快照和四項設定都查了')
     # 海巡開著不代表有在送（12-18～24 KP、YI 一週 0 則沒人發現）；時事每天要看過一次（Josh 12-09、12-10）
     sent={s:re.search(s+r'\s*(\d+)',d.get('海巡','')) for s in MAIN.values()}; lack=[s for s,m in sent.items() if not m]; zero=[s for s,m in sent.items() if m and m[1]=='0']
     add('M 操作','🔴' if lack or zero else '✅','海巡：'+('沒寫 '+'、'.join(lack)+' 昨天送出幾則' if lack else f"{'、'.join(zero)} 昨天 0 則；{d['海巡']}" if zero else d['海巡']))
