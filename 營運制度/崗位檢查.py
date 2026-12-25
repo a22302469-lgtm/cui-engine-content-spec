@@ -48,7 +48,7 @@ def check(D):
     # Josh 12-24 的清單圖卡（懸念標題＋多張圖卡）每週 1 篇，第一篇最晚 12-29
     F=str(dt.date.fromisoformat(N)-dt.timedelta(days=6)); n=sum('型態：清單圖卡' in read(f) for f in glob.glob(f'{L}/送終審/*.md') if F<=os.path.basename(f)[:10]<=N); add('內容策略總監','✅' if n else '🔴' if N>='2026-12-29' else '🟡',f'近 7 天清單圖卡 {n} 篇（每週至少 1）')
     web=[w for w in js(f'{L}/網頁排程.json',[]) if w['when'].startswith(N)]
-    bad=[f"{w['acct']} {w['when'][5:16].replace('T',' ')} {w['說明'][:12]}" for w in js(f'{L}/網頁排程.json',[]) if w['when'][:10]>=N and (not w.get('text') or '待重審' in w.get('狀態',''))]; near=[w for w in web if not w.get('text') or '待重審' in w.get('狀態','')]
+    bad=[f"{w['acct']} {w['when'][5:16].replace('T',' ')} {w['說明'][:12]}" for w in js(f'{L}/網頁排程.json',[]) if w['when'][:10]>=N and (not w.get('text') or re.search('待.{0,2}審',w.get('狀態') or ''))]; near=[w for w in web if not w.get('text') or re.search('待.{0,2}審',w.get('狀態') or '')]
     add('M 操作','🔴' if near else '🟡' if bad else '✅',f'網頁上排的稿，沒有全文或還沒審完的 {len(bad)} 篇'+('：'+'、'.join(bad) if bad else ''))
     cnt={s:sum(p['帳號']==a for p in P)+sum(w['acct']==s for w in web) for a,s in MAIN.items()}; low=[f'{a} {c} 篇' for a,c in cnt.items() if c<2]
     why=d.get('少發','無'); add('寫手','✅' if not low else '🟡' if why!='無' else '🔴',f'{N} 每個主力帳號至少 2 篇'+(f"：{'、'.join(low)}不到；{'原因：'+why if why!='無' else '沒寫原因'}" if low else '，有做到'))
