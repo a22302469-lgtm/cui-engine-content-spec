@@ -141,6 +141,8 @@ def jobs(now):
     return [(c,f'{D:%m-%d} {a}：{t}') for a,c,t in check(str(D))]
 def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE); out=[]
+    if len(sys.argv)<3:  # 存下當時的資料，別人才能重跑同一次：python3 -I 看門狗.py <存檔> <檔名上的時間>
+        os.makedirs(f'{S}/快照存檔',exist_ok=True); json.dump(snap,open(f'{S}/快照存檔/{now:%Y-%m-%dT%H%M}.json','w',encoding='utf-8'),ensure_ascii=False)
     if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
     for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('崗位',jobs(now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
         out.append((None,title)); out+=rows
