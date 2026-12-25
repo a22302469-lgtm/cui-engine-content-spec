@@ -86,6 +86,8 @@ def main():
                 else: e["判定"]="正常"
                 e["帳號基準"]=base
             rows.append((acct,e))
+    for _,e in rows: e["判定日"]=day
+    rows=[(e["account"],e) for e in ledger.values() if e.get("判定日")==day]  # 同一天重跑，早上判過的也要列
     json.dump(ledger,open(ledger_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
     # 判定收進對照案例庫（S-17），同一篇不重複收
     cp=os.path.join(os.path.dirname(L),'素材庫','對照案例庫.jsonl'); cases=[json.loads(l) for l in open(cp,encoding='utf-8') if l.strip()]; seen={c['貼文代碼'] for c in cases}; added=0
