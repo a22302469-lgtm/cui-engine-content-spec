@@ -18,8 +18,9 @@ def diary(D):
 words=lambda t:re.sub(r'\W','',t.replace('\\n',''))
 def raw(day,word,new):
     """評審或模擬的原始分數檔在不在。發文日資料夾：檔名帶「評審」「模擬」；整批資料夾（2026-12-26至28）：評審/ 要有 ≥10 份分數、模擬/ 要有 ≥20 份作答（每份 25 人，共 500 人），而且每篇新稿的字都在裡面，舊的一批才不會替新稿過關"""
+    got=''  # 同一天的稿可能來自兩批，合起來比
     for f in glob.glob(f'{L}/評分原始/*'):
-        n=os.path.basename(f); m=re.fullmatch(r'(\d{4}-\d\d-)(\d\d)至(\d\d)',n)
+        n=os.path.basename(f); m=re.fullmatch(r'(\d{4}-\d\d-)(\d\d)至(\d\d)補?',n)
         if n==day and any(word in x for x in os.listdir(f)): return True
         if not(m and day.startswith(m[1]) and m[2]<=day[-2:]<=m[3]): continue
         if not new:
@@ -27,7 +28,8 @@ def raw(day,word,new):
             continue
         t=words(''.join(read(x) for x in glob.glob(f'{f}/{word}/*.json')+glob.glob(f'{f}/{word}/*.md')))
         done=len(glob.glob(f'{f}/評審/分數_*.json'))>=10 if word=='評審' else len(glob.glob(f'{f}/模擬/*/out*.json'))>=20
-        if done and all(words(p['主文'])[:15] in t for p in new): return True
+        if done: got+=t
+    return bool(new) and all(words(p['主文'])[:15] in got for p in new)
 def check(D):
     N=str(dt.date.fromisoformat(D)+dt.timedelta(days=1)); Y=str(dt.date.fromisoformat(D)-dt.timedelta(days=1)); d=diary(D); out=[]
     add=lambda job,c,t:out.append((job,c,t))
@@ -46,15 +48,26 @@ def check(D):
     # Josh 12-24 的清單圖卡（懸念標題＋多張圖卡）每週 1 篇，第一篇最晚 12-29
     F=str(dt.date.fromisoformat(N)-dt.timedelta(days=6)); n=sum('型態：清單圖卡' in read(f) for f in glob.glob(f'{L}/送終審/*.md') if F<=os.path.basename(f)[:10]<=N); add('內容策略總監','✅' if n else '🔴' if N>='2026-12-29' else '🟡',f'近 7 天清單圖卡 {n} 篇（每週至少 1）')
     web=[w for w in js(f'{L}/網頁排程.json',[]) if w['when'].startswith(N)]
+    bad=[f"{w['acct']} {w['when'][5:16].replace('T',' ')} {w['說明'][:12]}" for w in js(f'{L}/網頁排程.json',[]) if w['when'][:10]>=N and (not w.get('text') or '待重審' in w.get('狀態',''))]; near=[w for w in web if not w.get('text') or '待重審' in w.get('狀態','')]
+    add('M 操作','🔴' if near else '🟡' if bad else '✅',f'網頁上排的稿，沒有全文或還沒審完的 {len(bad)} 篇'+('：'+'、'.join(bad) if bad else ''))
     cnt={s:sum(p['帳號']==a for p in P)+sum(w['acct']==s for w in web) for a,s in MAIN.items()}; low=[f'{a} {c} 篇' for a,c in cnt.items() if c<2]
     why=d.get('少發','無'); add('寫手','✅' if not low else '🟡' if why!='無' else '🔴',f'{N} 每個主力帳號至少 2 篇'+(f"：{'、'.join(low)}不到；{'原因：'+why if why!='無' else '沒寫原因'}" if low else '，有做到'))
     if D>='2026-12-26':  # J-25、J-26：之前的稿沒有這些欄位
-        fs=[os.path.basename(f) for f in glob.glob(f'{L}/評分原始/*') if (m:=re.fullmatch(r'(\d{4}-\d\d-)(\d\d)(?:至(\d\d))?',os.path.basename(f))) and N.startswith(m[1]) and m[2]<=N[-2:]<=(m[3] or m[2]) and m[0]!='2026-12-25至28']
+        fs=[os.path.basename(f) for f in glob.glob(f'{L}/評分原始/*') if (m:=re.fullmatch(r'(\d{4}-\d\d-)(\d\d)(?:至(\d\d))?補?',os.path.basename(f))) and N.startswith(m[1]) and m[2]<=N[-2:]<=(m[3] or m[2]) and m[0]!='2026-12-25至28']
         got={json.loads(l)['批次'] for l in read(f'{L}/退稿紀錄.jsonl').split('\n') if l.strip()}
         lack=[f'{f} 沒收進退稿紀錄' for f in fs if not any(g.startswith(f) for g in got)]+([] if d.get('退稿') else ['檢討紀錄沒寫「退稿：」'])
         add('評審','🔴' if lack else '✅','退稿理由回饋寫手（J-25）：'+('、'.join(lack) or '有收、有寫'))
         lack=[p for p in new if N>'2026-12-28' and not re.search(r'^預估瀏覽：\s*\d',read(f'{L}/送終審/{N}.md').split(p['M編號'])[-1].split('\n## ')[0],re.M)]
         add('內容策略總監','🔴' if lack else '✅',f'沒寫「預估瀏覽：」的 {len(lack)} 篇（J-26）')
+        psy=js(os.path.join(B,'scripts/prompts/心理學角色.json'),{}); lack=[]
+        for f in fs:
+            if f in ('2026-12-26至28','2026-12-27至28補'): continue  # 規定出來前做的，重驗結果_2026-12-25.md 已判沒過
+            t=js(f'{L}/評分原始/{f}/題目.json',[]); see=js(f'{L}/評分原始/{f}/看意思.json',{})
+            if not t: lack.append(f'{f} 沒有題目.json'); continue
+            if len({x.get('六題') for x in t})<len(t): lack.append(f'{f} 有人的六題和別人一字不差')
+            if not any(k in x.get('角色','') for x in t for k in psy): lack.append(f'{f} 沒有心理學角色')
+            if not see or any(len(v.get('逐題',{}))<13 for v in see.values()): lack.append(f'{f} 看意思沒有 13 題逐題回答')
+        add('寫手','🔴' if lack else '✅','題目與看意思：'+('、'.join(lack) or '六題各寫各的、有心理學角色、13 題都答了'))
     for job,w in (('評審','評審'),('模擬觀眾','模擬')):
         ok=raw(N,w,new); add(job,'✅' if ok else '🔴' if P else '🟡',f'{N} 的稿，每一位的原始分數'+('有存' if ok else '沒存') if P else f'{N} 沒有稿可評')
     bad=[p for p in P if p['模擬分'] is None or p['及格線'] and p['模擬分']<p['及格線']]; add('模擬觀眾','🔴' if bad else '✅',f'沒有模擬分數或沒過線的 {len(bad)} 篇')
