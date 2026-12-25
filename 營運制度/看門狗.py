@@ -5,6 +5,7 @@
 #    "排程":{"trig_...":{"enabled":true,"last_fired_at":"...Z"}},          ← 排程清單裡 enabled 的每日／每週排程全部放
 #    "主表L1":"主表「Claude 排程」L1 全文", "導購報表最後回覆":"...Z",      ← 該串最後一則回報的時間
 #    "已發":[["M 編號","Threads 編號"],...], "已發起點":"...Z", "事件筆數":45,   ← M list_events 近 48 小時的 post.published：
+#    "海巡":{"CE":{"enabled":true,"keywords":[...],"review_before_reply":false,"daily_cap":10,"persona":"..."},...},  ← M get_cloud_patrol 原樣，四個主力帳號
 #    "發文失敗":["帳號 時間 原因",...]}                                       data.post_id、data.threads_post_id；筆數照 M 回傳的 count 填（含失敗），用來抓抄漏
 # 結束碼 1＝有 🔴。
 import json,sys,os,re,datetime as dt
@@ -139,12 +140,21 @@ def jobs(now):
     D=(now-dt.timedelta(hours=11,minutes=53)).date()
     if D<dt.date(2026,12,25): return []
     return [(c,f'{D:%m-%d} {a}：{t}') for a,c,t in check(str(D))]
+def patrol(snap):
+    """海巡設定有沒有被改掉（12-26 凌晨 KP、YI 被脆引擎的 C 引擎蓋回舊關鍵字，只數則數看不出原因）"""
+    ok=json.load(open(os.path.join(H,'海巡核准值.json'),encoding='utf-8')); now_=snap.get('海巡') or {}; out=[]
+    for a,w in ok['帳號'].items():
+        g=now_.get(a)
+        if not g: out.append(('🟡',f'{a} 海巡設定查不到（快照沒放）')); continue
+        bad=[n for n,x in (('關鍵字',set(g.get('keywords') or [])==set(w['關鍵字'])),('先審',g.get('review_before_reply')==w['先審']),('每日上限',g.get('daily_cap')==w['每日上限']),('開關',g.get('enabled')==w['開著']),('指示少了 Josh 同意的那兩句',ok['指示結尾'] in (g.get('persona') or ''))) if not x]
+        out.append(('🔴',f"{a} 海巡設定和 Josh 核准的不同：{'、'.join(bad)}") if bad else ('✅',f'{a} 海巡設定和核准的一樣'))
+    return out
 def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE); out=[]
     if len(sys.argv)<3:  # 存下當時的資料，別人才能重跑同一次：python3 -I 看門狗.py <存檔> <檔名上的時間>
         os.makedirs(f'{S}/快照存檔',exist_ok=True); json.dump(snap,open(f'{S}/快照存檔/{now:%Y-%m-%dT%H%M}.json','w',encoding='utf-8'),ensure_ascii=False)
     if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
-    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('崗位',jobs(now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
+    for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('海巡',patrol(snap)),('崗位',jobs(now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
         out.append((None,title)); out+=rows
     n=lambda c:sum(a==c for a,_ in out)
     print(f'看門狗 {now:%Y-%m-%d %H:%M}（台北）：🔴 {n("🔴")}、🟡 {n("🟡")}、✅ {n("✅")}')
