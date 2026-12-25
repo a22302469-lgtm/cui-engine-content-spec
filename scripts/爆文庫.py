@@ -4,8 +4,8 @@
 #   python3 -I scripts/爆文庫.py 對照 <類別或原文字詞> [篇數]   對照案例庫：普通、低互動、小帳號爆文、自家低曝光、自家高曝光低互動、自家評審高分低曝光、自家表現好
 #   python3 -I scripts/爆文庫.py 留言 <貼文代碼、題材或寫法> [則數]   真實留言（真人寫的，跟知識庫的「推測留言」分開）
 #   python3 -I scripts/爆文庫.py 收原文 <檔案> <日期>    瀏覽器蒐集.js 的結果檔（工具自動存的那個檔直接給路徑就行），篩選去重加進 素材庫/爆文原文庫.jsonl（還沒標註的第二層）
-#   python3 -I scripts/爆文庫.py 待讀 [篇數]             印出還沒有人讀過意思的貼文全文（知識庫、原文庫、對照案例庫）
-#   python3 -I scripts/爆文庫.py 讀完 <檔案> <日期>      檔案是 {"貼文代碼":"留" 或 "政治"／"刑案"／"死亡或失蹤"／"重病"／"其他"}，每篇都要自己讀過才寫；不是「留」的從庫裡拿掉，全文和原因存到 BACK
+#   python3 -I scripts/爆文庫.py 待讀 [篇數]             印出還沒有人讀過意思的貼文作者和全文（知識庫、原文庫、對照案例庫）
+#   python3 -I scripts/爆文庫.py 讀完 <檔案> <日期>      檔案是 {"貼文代碼":"留" 或 "政治"／"刑案"／"死亡或失蹤"／"重病"／"廣告"／"其他"}（廣告＝廣告、業配、抽獎、接案、店家推銷、活動宣傳、叫人追蹤或湊讚；政治含政治人物和政府機關發的日常文），每篇都要自己讀過才寫；不是「留」的從庫裡拿掉，全文和原因存到 BACK
 #   python3 -I scripts/爆文庫.py 原文 <字詞> [篇數]       在原文庫找含這個詞的真爆文，讚多的在前
 # 目標（Josh 12-25 03:17）：知識庫＋原文庫合計一萬則，不花錢、每天加（他按卡）。原文庫只保證真的爆過、有全文；寫稿引用原型仍以標註過的知識庫為準。
 # 檔案 素材庫/爆文知識庫.jsonl，一行一篇。必填欄位見 MUST；最高讚留言和同作者沒爆的文拿得到就填，拿不到留空，不准編；貼文網址＝https://www.threads.com/t/代碼。
@@ -18,9 +18,9 @@ def today(L):
     L=list(L); random.Random(str(datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).date())).shuffle(L); return L
 RAW=os.path.join(os.path.dirname(P),'爆文原文庫.jsonl')
 SEEN=os.path.join(os.path.dirname(P),'讀意思紀錄.jsonl'); BACK=os.path.join(os.environ.get('CUI_ROOT','/mnt/project-files'),'governance/營運制度/知識庫剔除備份.jsonl')  # 備份有別人的私事，不放公開倉庫
-LIBS=[P,RAW,os.path.join(os.path.dirname(P),'對照案例庫.jsonl')]; WHY=('政治','刑案','死亡或失蹤','重病','其他')
+LIBS=[P,RAW,os.path.join(os.path.dirname(P),'對照案例庫.jsonl')]; WHY=('政治','刑案','死亡或失蹤','重病','廣告','其他')
 rows=lambda p:[json.loads(l) for l in open(p,encoding='utf-8').read().split('\n') if l.strip()] if os.path.exists(p) else []
-SKIP=re.compile(r'[\u3040-\u30ff\uac00-\ud7af]|[这们说买觉给让谁钱妈爱发现孩儿]|[嘅喺咗唔冇佢哋啲嗰]|過世|往生|離世|告別式|靈骨塔|頭七|安寧病房|化療|中風|截肢|加護病房|癌|安樂死|自殺|性侵|家暴|撞死|罷免|選輸|選完|立委|議員|市長|總統|選舉|候選|沈伯洋|賴瑞隆|賴清德|蔣萬安|柯文哲|韓國瑜|盧秀燕|陳其邁|謝龍介|民進黨|國民黨|民眾黨|共產黨|綠營|藍營|中共|統戰|政治|政見|政府|政黨|市政|衛福|選務|前瞻|移工|殉職|抗議|死刑|闢謠|致死|害死|疫情|主委|小水滴|青鳥|飄帶|洋流|李四川|世堅|盧嬤|朝方|噗馬|撲馬|競總|謝票|選務|外勞|兇嫌|石虎|開幕|下單|團購|抽獎|[Ll]ine ?[Ii][Dd]|09\d{2}[- ]?\d{3}[- ]?\d{3}|https?://')
+SKIP=re.compile(r'[\u3040-\u30ff\uac00-\ud7af]|[这们说买觉给让谁钱妈爱发现孩儿]|[嘅喺咗唔冇佢哋啲嗰]|過世|往生|離世|告別式|靈骨塔|頭七|安寧病房|化療|中風|截肢|加護病房|癌|安樂死|自殺|性侵|家暴|撞死|罷免|選輸|選完|立委|議員|市長|總統|選舉|候選|沈伯洋|賴瑞隆|賴清德|蔣萬安|柯文哲|韓國瑜|盧秀燕|陳其邁|謝龍介|民進黨|國民黨|民眾黨|共產黨|綠營|藍營|中共|統戰|政治|政見|政府|政黨|市政|衛福|選務|前瞻|移工|殉職|抗議|死刑|闢謠|致死|害死|疫情|主委|小水滴|青鳥|飄帶|洋流|李四川|世堅|盧嬤|朝方|噗馬|撲馬|競總|謝票|選務|外勞|兇嫌|石虎|開幕|下單|團購|抽獎|抽\d+位|免費入場|快閃店|追蹤我|歡迎追蹤|先追蹤|\d+ ?個?讚|[Ll]ine ?[Ii][Dd]|09\d{2}[- ]?\d{3}[- ]?\d{3}|https?://')
 def unread():
     seen={e['貼文代碼'] for e in rows(SEEN)}; return [e for p in LIBS for e in rows(p) if e['貼文代碼'] not in seen]
 def judged(f,day):
@@ -58,7 +58,7 @@ def main():
     if sys.argv[1]=='讀完': return judged(sys.argv[2],sys.argv[3])
     if sys.argv[1]=='待讀':
         L=unread(); n=int(sys.argv[2]) if len(sys.argv)>2 else len(L)
-        for e in L[:n]: print(e['貼文代碼'],'|',e['原文'].replace('\n','/'))
+        for e in L[:n]: print(e['貼文代碼'],'|',e.get('作者'),'|',e['原文'].replace('\n','/'))
         return print(f'還沒讀 {len(L)} 篇，印出 {min(n,len(L))} 篇')
     if sys.argv[1]=='原文':
         new={e['貼文代碼'] for e in unread()}; hit=sorted((e for e in rows(RAW) if sys.argv[2] in e['原文'] and e['貼文代碼'] not in new),key=lambda e:-e['讚數']); n=int(sys.argv[3]) if len(sys.argv)>3 else 8
