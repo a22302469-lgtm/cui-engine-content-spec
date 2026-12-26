@@ -7,6 +7,7 @@
 #    "已發":[["M 編號","Threads 編號"],...], "已發起點":"...Z", "事件筆數":45,   ← M list_events 近 48 小時的 post.published：
 #    "海巡":{"CE":{"enabled":true,"keywords":[...],"review_before_reply":false,"daily_cap":10,"persona":"..."},...},  ← M get_cloud_patrol 原樣，四個主力帳號
 #    "發文失敗":["帳號 時間 原因",...]}                                       data.post_id、data.threads_post_id；筆數照 M 回傳的 count 填（含失敗），用來抓抄漏
+# 重跑某一次：tar xzf <時間>_當時資料.tar.gz -C 空資料夾；CUI_ROOT=那個資料夾 python3 -I 那個資料夾/business/AI寫文資料庫/營運制度/看門狗.py <時間>.json <時間，例 2026-12-26T12:19:00+08:00>
 # 結束碼 1＝有 🔴。
 import json,sys,os,re,tarfile,datetime as dt
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); R=os.environ.get('CUI_ROOT','/mnt/project-files')
@@ -150,14 +151,13 @@ def patrol(snap):
         out.append(('🔴',f"{a} 海巡設定和 Josh 核准的不同：{'、'.join(bad)}") if bad else ('✅',f'{a} 海巡設定和核准的一樣'))
     return out
 def main():
-    snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE); out=[]
+    snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE).replace(second=0,microsecond=0); out=[]
     if len(sys.argv)<3:  # 存下當時的資料，別人才能重跑同一次：python3 -I 看門狗.py <存檔> <檔名上的時間>
         os.makedirs(f'{S}/快照存檔',exist_ok=True); json.dump(snap,open(f'{S}/快照存檔/{now:%Y-%m-%dT%H%M}.json','w',encoding='utf-8'),ensure_ascii=False)
-        # 連同當時的佇列和看門狗會讀的資料一起存（約 1 MB），別人之後才能重跑對答案（重驗 12-26 第 17 站）
+        # 連同當時的佇列、日誌和整個資料庫（不含圖、影片、壓縮檔）一起存，約 4 MB，別人之後才能重跑對答案（重驗 12-26 第 17 站）
+        skip=lambda i:None if re.search(r'\.(png|jpe?g|gif|mp4|wav|xz|zip|gz)$|__pycache__|/(快照存檔|備份)$',i.name) else i
         with tarfile.open(f'{S}/快照存檔/{now:%Y-%m-%dT%H%M}_當時資料.tar.gz','w:gz') as z:
-            z.add(f'{S}/佇列.json','佇列.json'); z.add(H,'營運制度')
-            for f in ('素材庫/爆文知識庫.jsonl','素材庫/爆文原文庫.jsonl','素材庫/對照案例庫.jsonl','素材庫/真實留言.jsonl','素材庫/讀意思紀錄.jsonl','素材庫/每日爆文池.jsonl','每日檢討紀錄.md','紀錄/送終審','紀錄/發文履歷.json','紀錄/網頁排程.json','紀錄/M排程快照.json','紀錄/自家互動.jsonl','紀錄/崗位日報'):
-                if os.path.exists(os.path.join(R,'business/AI寫文資料庫',f)): z.add(os.path.join(R,'business/AI寫文資料庫',f),f)
+            for f in ['business/AI寫文資料庫','governance/營運制度']+['business/'+x for x in os.listdir(os.path.join(R,'business')) if x.startswith('B導購') and x.endswith('.md')]: z.add(os.path.join(R,f),f,filter=skip)
     if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
     for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('海巡',patrol(snap)),('崗位',jobs(now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
         out.append((None,title)); out+=rows
