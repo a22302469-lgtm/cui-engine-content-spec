@@ -74,8 +74,10 @@ def main():
             if ex and ex['擋稿原因'] in v: yel.append(f"{p['name']}：{v}（例外：{ex['為什麼']}）")
             else: red.append(f"{p['name']}：{v}")
     # 過擋稿的稿記進產線紀錄（開工卡二：沒有紀錄的稿不能發；每日稽核靠這份比對）
-    lp=os.path.join(L,'產線紀錄.jsonl'); seen={norm(x.get('post')) for l in open(lp,encoding='utf-8') for x in json.loads(l)['results']}
-    ok=[p for p in posts if p['text'] and norm(p['text']) not in seen and not any(r.startswith(p['name']) for r in red)]
+    lp=os.path.join(L,'產線紀錄.jsonl'); last={}
+    for t,k,v in sorted((r['time'],norm(x.get('post')),bool(x.get('pass'))) for r in map(json.loads,open(lp,encoding='utf-8')) for x in r['results']): last[k]=v
+    # 最近一次是過的才不重記；先前沒過、這次總檢查過了要補一筆，不然稽核會誤報「沒過擋稿」（12-26 CE、YI 兩篇）
+    ok=[p for p in posts if p['text'] and not last.get(norm(p['text'])) and not any(r.startswith(p['name']) for r in red)]
     with open(lp,'a',encoding='utf-8') as h:
         for p in ok: h.write(json.dumps({'time':now.isoformat(),'mode':'排程檢查','acct':p['acct'],'likes':'0','source':'','results':[{'writer':'claude-in-session','kind':'送終審定稿','post':p['text'],'gate':'程式擋稿','veto':[],'pass':True}]},ensure_ascii=False)+'\n')
     # 每帳號每天 ≤4 篇、間隔 ≥60 分（W-24）；今天已發的也算

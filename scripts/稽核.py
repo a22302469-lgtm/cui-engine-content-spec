@@ -40,8 +40,7 @@ def main():
     made={}
     lp=os.path.join(L,'產線紀錄.jsonl')
     if os.path.exists(lp):
-        for line in open(lp,encoding='utf-8'):
-            r=json.loads(line)
+        for r in sorted(map(json.loads,open(lp,encoding='utf-8')),key=lambda r:r["time"]):  # 同一篇以最近一次為準；檔案會被合併，順序不可靠
             for x in r.get("results",[]):
                 if x.get("post"): made[norm(x["post"])]={"pass":x.get("pass"),"writer":x.get("writer"),"time":r["time"],"source":r.get("source","")[:60]}
     alarms=[]; rows=[]
@@ -58,8 +57,8 @@ def main():
             e["最新"]=dict(met,抓取=snap["抓取時間"],小時=round(age,1))
             if age>=24 and "24h" not in e: e["24h"]=dict(met,小時=round(age,1))
             if age>=168 and "7d" not in e: e["7d"]=dict(met,小時=round(age,1))
-            if acct in pipeline_accts and T(p["published_at"]).astimezone(tpe).date().isoformat()>=pipeline_accts[acct] and e["產線"] not in ("過擋稿","網頁排程稿","手動發") and not e.get("已警報"):
-                alarms.append(f"{acct} {p['published_at'][:16]}「{norm(p['text'])[:20]}…」：{e['產線']}"); e["已警報"]=True
+            if acct in pipeline_accts and T(p["published_at"]).astimezone(tpe).date().isoformat()>=pipeline_accts[acct] and e["產線"] not in ("過擋稿","網頁排程稿","手動發") and e.get("已警報",day)==day:  # 記第一次標紅的日子，同一天重跑要照樣標，隔天才不重複
+                alarms.append(f"{acct} {p['published_at'][:16]}「{norm(p['text'])[:20]}…」：{e['產線']}"); e["已警報"]=day
     # 沒爆檢討（L-07）
     by={}
     for pid,e in ledger.items(): by.setdefault(e["account"],[]).append(e)
