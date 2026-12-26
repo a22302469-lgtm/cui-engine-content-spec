@@ -1,5 +1,5 @@
 {
- "抓取時間": "2026-12-26T05:05:00Z",
+ "抓取時間": "2026-12-26T15:10:00Z",
  "schedules": [
   {
    "id": "4h1TRKh5IgtyGTH57Ur4",
@@ -12,12 +12,6 @@
    "account": "YI",
    "publish_at": "2026-12-27T12:00:00Z",
    "開頭": "開會時我手機螢幕朝上放在桌上。"
-  },
-  {
-   "id": "bDhpk5ik1gtUxU1guplo",
-   "account": "YI",
-   "publish_at": "2026-12-28T04:40:00Z",
-   "開頭": "拆錯對門的包裹，我寫紙條道歉貼在他門上"
   },
   {
    "id": "y0jpcJWr8UJZzMzuhZJN",
@@ -50,30 +44,6 @@
    "開頭": "剛跟我兒子的導師講電話，講他水壺忘在學校"
   },
   {
-   "id": "x5zIJMWU2PMNQcJVOxY3",
-   "account": "CE",
-   "publish_at": "2026-12-26T13:40:00Z",
-   "開頭": "我阿嬤把我的炸雞退掉了"
-  },
-  {
-   "id": "YffxUavu2CTlZPeTMDDU",
-   "account": "柚子",
-   "publish_at": "2026-12-26T13:20:00Z",
-   "開頭": "剛剛在獸醫院，護理師問最近一次大便是什麼時候"
-  },
-  {
-   "id": "9PpImM9Jjpo0goB4MDEZ",
-   "account": "YI",
-   "publish_at": "2026-12-26T13:00:00Z",
-   "開頭": "男友說想看我手機，我很大方，密碼直接給他"
-  },
-  {
-   "id": "5OnLwpU9agMiflR0yMzT",
-   "account": "KP",
-   "publish_at": "2026-12-26T11:30:00Z",
-   "開頭": "我把冰淇淋藏在冷凍庫的毛豆袋子裡，半年了全家沒人發現"
-  },
-  {
    "id": "yCN5cR6ZGke94YjDQ8Gf",
    "account": "CE",
    "publish_at": "2026-12-28T11:50:00Z",
@@ -86,18 +56,6 @@
    "開頭": "上禮拜婆婆來家裡，問我新鍋子多少錢"
   },
   {
-   "id": "MvDWxU5IbW7vXIkBs7LZ",
-   "account": "李欣妍",
-   "publish_at": "2026-12-26T12:20:00Z",
-   "開頭": "我媽剛傳訊息問我"
-  },
-  {
-   "id": "egZ7g8eBiyTDjV91IdR9",
-   "account": "黃欣妍",
-   "publish_at": "2026-12-26T14:20:00Z",
-   "開頭": "我媽唸我保養品買一堆都沒在用"
-  },
-  {
    "id": "31MaX0StPEQRt1ZEwPh2",
    "account": "CE",
    "publish_at": "2026-12-27T13:40:00Z",
@@ -108,18 +66,6 @@
    "account": "柚子",
    "publish_at": "2026-12-27T04:10:00Z",
    "開頭": "我媽視訊問我：「過年要不要帶男朋友回來？」"
-  },
-  {
-   "id": "o1qqAJUYsqU3n79y1uD6",
-   "account": "阿哲",
-   "publish_at": "2026-12-26T11:50:00Z",
-   "開頭": "保母說我女兒午睡都不睡"
-  },
-  {
-   "id": "AbXmBi3UfUzzVdOxdxP1",
-   "account": "柚子",
-   "publish_at": "2026-12-26T07:40:00Z",
-   "開頭": "寒流早上七點，我家狗在大門口踩煞車"
   },
   {
    "id": "8khy1sZtXjeF2tA6u7gU",
@@ -144,18 +90,24 @@
    "account": "YI",
    "publish_at": "2026-12-27T04:40:00Z",
    "開頭": "上禮拜教會我媽，監視器可以用手機轉方向。"
+  },
+  {
+   "id": "VaMnpDWsHfQvX1JW33D0",
+   "account": "YI",
+   "publish_at": "2026-12-28T04:40:00Z",
+   "開頭": "我沒看名字，把對門的包裹拆了，裡面是除毛球機"
   }
  ],
  "待發數": {
-  "KP": 5,
-  "YI": 5,
-  "CE": 5,
-  "柚子": 6,
+  "KP": 4,
+  "YI": 4,
+  "CE": 4,
+  "柚子": 4,
   "佳妍": 0,
-  "李欣妍": 1,
-  "黃欣妍": 1,
+  "李欣妍": 0,
+  "黃欣妍": 0,
   "昔峻": 0,
-  "阿哲": 1
+  "阿哲": 0
  },
  "說明": "schedules＝list_schedules（API 排的 22 篇）；待發數＝analytics_insights breakdown.scheduled（含網頁排的）",
  "備註": "12-26 10:25 例行第 0 步重讀 M；10:30 排冷帳號 4 篇後加入（publish 回傳 id）；12-26 上午補 CE 12/27 21:40、柚子 12/27 12:10，CE、柚子已用 list_schedules 重讀對上"
