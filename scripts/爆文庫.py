@@ -27,6 +27,8 @@ def judged(f,day):
     ans=json.load(open(f,encoding='utf-8')); have={e['貼文代碼'] for p in LIBS for e in rows(p)}
     bad=[c for c,v in ans.items() if v not in ('留',)+WHY or c not in have]
     if bad: sys.exit(f'沒有存：這些代碼不在庫裡，或原因不是 留／{"／".join(WHY)}：{bad}')
+    own={e['貼文代碼'] for e in rows(LIBS[2]) if e['類別'].startswith('自家')}  # 自家貼文是成績紀錄，看不懂也要留（12-26 有 2 篇被當「其他」剔掉）
+    ans={c:'留' if c in own else v for c,v in ans.items()}
     out={c for c,v in ans.items() if v!='留'}
     for p in LIBS+[os.path.join(os.path.dirname(P),'真實留言.jsonl')]:
         L=rows(p); cut=[e for e in L if e['貼文代碼'] in out]
