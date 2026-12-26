@@ -8,7 +8,7 @@
 #    "海巡":{"CE":{"enabled":true,"keywords":[...],"review_before_reply":false,"daily_cap":10,"persona":"..."},...},  ← M get_cloud_patrol 原樣，四個主力帳號
 #    "發文失敗":["帳號 時間 原因",...]}                                       data.post_id、data.threads_post_id；筆數照 M 回傳的 count 填（含失敗），用來抓抄漏
 # 結束碼 1＝有 🔴。
-import json,sys,os,re,datetime as dt
+import json,sys,os,re,tarfile,datetime as dt
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); R=os.environ.get('CUI_ROOT','/mnt/project-files')
 S=os.path.join(R,'governance/營運制度'); TPE=dt.timezone(dt.timedelta(hours=8))
 T=lambda s:dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(TPE)
@@ -153,6 +153,11 @@ def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(TPE); out=[]
     if len(sys.argv)<3:  # 存下當時的資料，別人才能重跑同一次：python3 -I 看門狗.py <存檔> <檔名上的時間>
         os.makedirs(f'{S}/快照存檔',exist_ok=True); json.dump(snap,open(f'{S}/快照存檔/{now:%Y-%m-%dT%H%M}.json','w',encoding='utf-8'),ensure_ascii=False)
+        # 連同當時的佇列和看門狗會讀的資料一起存（約 1 MB），別人之後才能重跑對答案（重驗 12-26 第 17 站）
+        with tarfile.open(f'{S}/快照存檔/{now:%Y-%m-%dT%H%M}_當時資料.tar.gz','w:gz') as z:
+            z.add(f'{S}/佇列.json','佇列.json'); z.add(H,'營運制度')
+            for f in ('素材庫/爆文知識庫.jsonl','素材庫/爆文原文庫.jsonl','素材庫/對照案例庫.jsonl','素材庫/真實留言.jsonl','素材庫/讀意思紀錄.jsonl','素材庫/每日爆文池.jsonl','每日檢討紀錄.md','紀錄/送終審','紀錄/發文履歷.json','紀錄/網頁排程.json','紀錄/M排程快照.json','紀錄/自家互動.jsonl','紀錄/崗位日報'):
+                if os.path.exists(os.path.join(R,'business/AI寫文資料庫',f)): z.add(os.path.join(R,'business/AI寫文資料庫',f),f)
     if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
     for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('海巡',patrol(snap)),('崗位',jobs(now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
         out.append((None,title)); out+=rows

@@ -55,6 +55,15 @@ def put(b):
 
 IT = 'hook value real emo reply share tw flow fresh fit'.split()
 
+def gate(d, suf=''):
+    """這場評審的分辨力（真爆文贏普通文的比例），各評審平均；低於 0.70 這場不能用。"""
+    J = lambda f: json.load(open(f, encoding='utf-8')); K = J(f'{d}/評審/' + ('_終稿答案勿給評審.json' if suf else '_答案勿給評審.json')); out = []
+    for n in K:
+        s = collections.defaultdict(list)
+        for q, v in J(f'{d}/評審/分數_{suf}{n}.json').items(): s[K[n][q][0]].append(v['score'] if 'score' in v else sum(v[t] for t in IT))
+        out.append(statistics.mean((h > l) + (h == l) / 2 for h in s['H'] for l in s['L']))
+    return statistics.mean(out)
+
 def collect(d):
     d = d.rstrip('/'); name = os.path.basename(d); J = lambda f: json.load(open(f, encoding='utf-8')); day = name[:10]
     sent = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(R, '紀錄/送終審/*.md')))
@@ -77,6 +86,8 @@ def collect(d):
         line['偏心'] = line['自家平均'] - line['真爆文平均']
         old = open(BIAS, encoding='utf-8').read() if os.path.exists(BIAS) else ''
         if json.dumps(batch, ensure_ascii=False) not in old: open(BIAS, 'a', encoding='utf-8').write(json.dumps(line, ensure_ascii=False) + '\n')
+        g = gate(d, suf)
+        print(f"{batch}：評審合計分辨力 {g:.3f}" + ('' if g >= .7 else '　🔴 低於 0.70：這場分數不能用，換一組校準題或換評審重評，過了才能選稿'))
         print(f"{batch}：自家平均 {line['自家平均']}、真爆文 {line['真爆文平均']}、普通文 {line['普通文平均']}" + ('　🔴 評審給自家比真爆文高 10 分以上：這批分數只能淘汰最差的，不能拿來說稿子好' if line['偏心'] >= 10 else ''))
     if os.path.exists(f'{d}/互批/編號對照.json'):
         K = J(f'{d}/互批/編號對照.json'); W = {x['id']: x for f in glob.glob(f'{d}/寫手/*.json') for x in J(f)}; fs = sorted(glob.glob(f'{d}/互批/C*.json')); o = collections.defaultdict(list)
