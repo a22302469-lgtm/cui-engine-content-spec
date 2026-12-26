@@ -1,0 +1,78 @@
+昔峻 [
+ {
+  "writer": "claude-in-session",
+  "kind": "原創",
+  "post": "這輩子第一次看到有人吃火鍋\n先把蛋整顆丟下去\n\n有 我男友\n\n連殼一起",
+  "cost": 0,
+  "gate": "程式擋稿",
+  "veto": [],
+  "pass": true,
+  "next": "程式通過後由 Claude 照開工卡三之四審核並排名"
+ }
+]
+
+佳妍 [
+ {
+  "writer": "claude-in-session",
+  "kind": "原創",
+  "post": "都已經刷卡進公司了\n才發現我背的是我媽的包包\n\n裡面有一盒剝好的柚子\n跟一張紙條：記得吃",
+  "cost": 0,
+  "gate": "程式擋稿",
+  "veto": [],
+  "pass": true,
+  "next": "程式通過後由 Claude 照開工卡三之四審核並排名"
+ }
+]
+
+李欣妍 [
+ {
+  "writer": "claude-in-session",
+  "kind": "原創",
+  "post": "我媽剛傳訊息問我\n「你爸的老花眼鏡是不是在你那」\n\n我人在高雄出差\n她在台北\n\n然後我摸了一下我的頭頂",
+  "cost": 0,
+  "gate": "程式擋稿",
+  "veto": [],
+  "pass": true,
+  "next": "程式通過後由 Claude 照開工卡三之四審核並排名"
+ }
+]
+
+黃欣妍 [
+ {
+  "writer": "claude-in-session",
+  "kind": "原創",
+  "post": "我媽唸我保養品買一堆都沒在用\n\n我打開她的冷凍庫\n最裡面有一包年糕\n上面寫 2023",
+  "cost": 0,
+  "gate": "程式擋稿",
+  "veto": [],
+  "pass": true,
+  "next": "程式通過後由 Claude 照開工卡三之四審核並排名"
+ }
+]
+
+[
+ {
+  "writer": "claude-in-session",
+  "kind": "原創",
+  "post": "托嬰老師說我女兒午睡都不睡\n躺在那邊一直講話\n\n我回家正準備跟她好好談\n我老婆在旁邊小聲說：\n「跟你一樣啊，每天半夜十二點還在跟我講公司的事」",
+  "cost": 0,
+  "gate": "程式擋稿",
+  "veto": [
+   "簡體字：托"
+  ],
+  "pass": false,
+  "next": "程式通過後由 Claude 照開工卡三之四審核並排名"
+ }
+]
+[
+ {
+  "writer": "claude-in-session",
+  "kind": "原創",
+  "post": "保母說我女兒午睡都不睡\n躺在那邊一直講話\n\n我回家正準備跟她好好談\n我老婆在旁邊小聲說：\n「跟你一樣啊，每天半夜十二點還在跟我講公司的事」",
+  "cost": 0,
+  "gate": "程式擋稿",
+  "veto": [],
+  "pass": true,
+  "next": "程式通過後由 Claude 照開工卡三之四審核並排名"
+ }
+]
