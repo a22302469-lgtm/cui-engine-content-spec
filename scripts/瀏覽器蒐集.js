@@ -54,6 +54,11 @@ window.查留言 = async (posts) => {
     try {
       const page = await 讀頁(`/@${user}/post/${code}`);
       if (!page[code]) { 結果.失敗.push(code); continue; }
+      // 貼文頁每則留言下面只附一部分回覆，要再開那則留言的頁面，我們的回覆才數得齊（12-26 查到少算）
+      for (const c of Object.keys(page).filter((c) => page[c].作者 !== user && page[c].回覆給 === user).slice(0, 30)) {
+        try { Object.assign(page, await 讀頁(`/@${page[c].作者}/post/${c}`)); } catch (e) { 結果.失敗.push(c); }
+        await 停(300);
+      }
       const all = Object.values(page).filter((p) => p.回覆給);
       結果.留言[code] = {
         帳號: user, 讚: page[code].讚, 留言數: page[code].留言, 原文: page[code].原文.slice(0, 40),
