@@ -1,18 +1,6 @@
 {
- "抓取時間": "2026-12-25T04:42:00Z",
+ "抓取時間": "2026-12-26T11:01:01+08:00",
  "schedules": [
-  {
-   "id": "kPntNaQpPT883JwtBP9s",
-   "account": "黃欣妍",
-   "publish_at": "2026-12-25T14:20:00Z",
-   "開頭": "我爸第一次用語音輸入傳訊息給我"
-  },
-  {
-   "id": "RGB0k6FQ5srK4WJsN51J",
-   "account": "李欣妍",
-   "publish_at": "2026-12-25T12:20:00Z",
-   "開頭": "我室友每天早上都會跟她的植物說早安"
-  },
   {
    "id": "4h1TRKh5IgtyGTH57Ur4",
    "account": "YI",
@@ -24,18 +12,6 @@
    "account": "YI",
    "publish_at": "2026-12-27T12:00:00Z",
    "開頭": "開會時我手機螢幕朝上放在桌上。"
-  },
-  {
-   "id": "fiCgenZOBUdnGkVXb194",
-   "account": "YI",
-   "publish_at": "2026-12-25T13:00:00Z",
-   "開頭": "機車不見了，衝去管理室拜託總幹事調監視器"
-  },
-  {
-   "id": "1lIzN2nn9zU1zlnLbgD4",
-   "account": "CE",
-   "publish_at": "2026-12-25T10:00:00Z",
-   "開頭": "已經在路上了"
   },
   {
    "id": "bDhpk5ik1gtUxU1guplo",
@@ -98,22 +74,10 @@
    "開頭": "我現在要怎麼跟警衛說"
   },
   {
-   "id": "2GgedUrS9lBQU1ZcrwaT",
-   "account": "CE",
-   "publish_at": "2026-12-25T13:40:00Z",
-   "開頭": "上禮拜陪我朋友罵她男友罵到半夜兩點半"
-  },
-  {
    "id": "iH1g2qe5m3KwvpQ4koj6",
    "account": "KP",
    "publish_at": "2026-12-28T11:30:00Z",
    "開頭": "剛跟我兒子的導師講電話，講他水壺忘在學校"
-  },
-  {
-   "id": "VrCJrGiQfpdSIWVDW1ao",
-   "account": "KP",
-   "publish_at": "2026-12-25T07:20:00Z",
-   "開頭": "老公說要下樓移個車，移了快半小時"
   },
   {
    "id": "x5zIJMWU2PMNQcJVOxY3",
@@ -170,23 +134,65 @@
    "開頭": "我跟我兒子說"
   },
   {
-   "id": "CwzmbCmkUEvIwJTIyQgA",
+   "id": "DQ3m1lrbSbYEWLiVLRkD",
+   "account": "昔峻",
+   "publish_at": "2026-12-26T04:10:00Z",
+   "開頭": "這輩子第一次看到有人吃火鍋"
+  },
+  {
+   "id": "QASPYjNQ8Q6NbQnZLoY1",
+   "account": "佳妍",
+   "publish_at": "2026-12-26T04:30:00Z",
+   "開頭": "都已經刷卡進公司了"
+  },
+  {
+   "id": "MvDWxU5IbW7vXIkBs7LZ",
+   "account": "李欣妍",
+   "publish_at": "2026-12-26T12:20:00Z",
+   "開頭": "我媽剛傳訊息問我"
+  },
+  {
+   "id": "egZ7g8eBiyTDjV91IdR9",
+   "account": "黃欣妍",
+   "publish_at": "2026-12-26T14:20:00Z",
+   "開頭": "我媽唸我保養品買一堆都沒在用"
+  },
+  {
+   "id": "31MaX0StPEQRt1ZEwPh2",
+   "account": "CE",
+   "publish_at": "2026-12-27T13:40:00Z",
+   "開頭": "今天在公司樓下被抓到劈腿。"
+  },
+  {
+   "id": "EN46MgW1fqTQ0BjicpFM",
    "account": "柚子",
-   "publish_at": "2026-12-25T07:40:00Z",
-   "開頭": "剛剛遛狗在公園大喊「主任！不可以吃大便！」"
+   "publish_at": "2026-12-27T04:10:00Z",
+   "開頭": "我媽視訊問我：「過年要不要帶男朋友回來？」"
+  },
+  {
+   "id": "o1qqAJUYsqU3n79y1uD6",
+   "account": "阿哲",
+   "publish_at": "2026-12-26T11:50:00Z",
+   "開頭": "保母說我女兒午睡都不睡"
+  },
+  {
+   "id": "AbXmBi3UfUzzVdOxdxP1",
+   "account": "柚子",
+   "publish_at": "2026-12-26T07:40:00Z",
+   "開頭": "寒流早上七點，我家狗在大門口踩煞車"
   }
  ],
  "待發數": {
-  "KP": 9,
-  "YI": 7,
-  "CE": 7,
-  "柚子": 5,
-  "佳妍": 0,
+  "KP": 7,
+  "YI": 6,
+  "CE": 6,
+  "柚子": 6,
+  "佳妍": 1,
   "李欣妍": 1,
   "黃欣妍": 1,
-  "昔峻": 0,
-  "阿哲": 0
+  "昔峻": 1,
+  "阿哲": 1
  },
- "說明": "schedules＝list_schedules（API 排的 30 篇）；待發數＝analytics_insights breakdown.scheduled（含網頁排的）",
- "備註": "12-25 12:41 撤稿後整份重讀 M（list_schedules 30 篇＋9 帳號 analytics）；CE 12:40 那篇 12:42 重讀已發出，拿掉"
+ "說明": "schedules＝list_schedules（API 排的 22 篇）；待發數＝analytics_insights breakdown.scheduled（含網頁排的）",
+ "備註": "12-26 10:25 例行第 0 步重讀 M；10:30 排冷帳號 4 篇後加入（publish 回傳 id）；12-26 上午補 CE 12/27 21:40、柚子 12/27 12:10，CE、柚子已用 list_schedules 重讀對上"
 }
