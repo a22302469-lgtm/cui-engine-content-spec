@@ -49,7 +49,8 @@ def main():
     if both: print('兩邊合併：'+'、'.join(both))
     if go:
         lines=lambda x,f:[l for l in open(os.path.join(x,f),encoding='utf-8').read().split('\n') if l.strip()] if os.path.exists(os.path.join(x,f)) else []
-        gone={e['貼文代碼'] for x in (R,S) for e in map(json.loads,lines(x,UNION[7])) if e['結果']!='留'}; kb={json.loads(l)['貼文代碼'] for x in (R,S) for l in lines(x,UNION[1])}
+        gone={c for c,v in {e['貼文代碼']:e['結果'] for e in map(json.loads,merge(UNION[7],lines(R,UNION[7]),lines(S,UNION[7])))}.items() if v!='留'}  # 重讀過改判「留」的，以最後一筆為準
+        kb={json.loads(l)['貼文代碼'] for x in (R,S) for l in lines(x,UNION[1])}
         for f in both:
             L=merge(f,lines(R,f),lines(S,f))
             if f in LIBS: L=[l for l in L if json.loads(l)['貼文代碼'] not in gone and not (f==UNION[4] and json.loads(l)['貼文代碼'] in kb)]  # 標註後搬進知識庫的，原文庫不再留一份

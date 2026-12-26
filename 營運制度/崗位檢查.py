@@ -11,6 +11,30 @@ read=lambda p:open(p,encoding='utf-8').read() if os.path.exists(p) else ''
 js=lambda p,d:json.loads(read(p) or json.dumps(d))
 rows_=lambda n:[json.loads(l) for l in read(os.path.join(B,'素材庫',n)).split('\n') if l.strip()]
 _s=importlib.util.spec_from_file_location('full',os.path.join(B,'scripts/全程紀錄.py')); full=importlib.util.module_from_spec(_s); _s.loader.exec_module(full)
+_s=importlib.util.spec_from_file_location('tui',os.path.join(B,'scripts/退稿.py')); tui=importlib.util.module_from_spec(_s); _s.loader.exec_module(tui)
+OLD=('2026-12-26至28','2026-12-27至28補','2026-12-27至27補','2026-12-26時事寒流')  # 12-26 重驗前做的，重驗結果已經判過，下面新加的欄位不回頭查
+def batch(f,N):
+    """一批稿的紀錄夠不夠讓別人重查：等級、策略、想過的梗、評審合計分辨力（重驗結果_2026-12-26.md 第 5、6、9 站）"""
+    d=f'{L}/評分原始/{f}'; t=js(f'{d}/題目.json',[]); out=[]
+    if any(x.get('等級') not in list('SABCD') for x in t): out.append(f'{f} 題目沒寫等級')
+    if t and all((x.get('策略') or '無').startswith('無') for x in t): out.append(f'{f} 策略全部填無')
+    few=[x['寫手'] for x in t if len(js(f"{d}/梗/{x['寫手']}.json",[]))<30]
+    if few: out.append(f"{f} 想過的梗沒存滿 30 個：{'、'.join(few)}")
+    return out
+def spread(N,P):
+    """主角與題材類看實際排上去的稿：同帳號 4 天內同一種主角最多一半；長輩、監視器類各最多當天三成"""
+    tag={}
+    for k in range(4):
+        day=str(dt.date.fromisoformat(N)-dt.timedelta(days=k))
+        for part in re.split(r'^## ',read(f'{L}/送終審/{day}.md'),flags=re.M)[1:]:
+            i=re.search(r'M id：(\S+)',part.split('\n')[0]); m=re.search(r'^主角：(\S+?)｜類：(長輩|監視器|其他)',part,re.M)
+            if i and m and not part.startswith('已撤'): tag[i[1]]=(day,part.split()[0],m[1],m[2])
+    out=[f"{p['帳號']} {p['預定'][-5:]} 沒寫「主角：」" for p in P if p['帳號'] in MAIN and p['M編號'] not in tag]
+    for a in MAIN.values():
+        T=[v[2] for v in tag.values() if v[1]==a]
+        out+=[f'{a} 4 天 {len(T)} 篇，{x} 當主角 {T.count(x)} 篇' for x in set(T) if len(T)>=4 and T.count(x)*2>len(T)]
+    T=[v[3] for v in tag.values() if v[0]==N and v[1] in MAIN.values()]
+    return out+[f'{N} {x}類 {T.count(x)}／{len(T)} 篇，超過三成' for x in ('長輩','監視器') if T.count(x)>1 and T.count(x)>.3*len(T)]
 def diary(D):
     """當天檢討紀錄那段，整理成 {行首: 內容}"""
     t=''.join(p for p in re.split(r'^(?=## )',read(os.path.join(B,'每日檢討紀錄.md')),flags=re.M) if p.startswith(f'## {D}'))
@@ -59,7 +83,7 @@ def check(D):
         add('評審','🔴' if lack else '✅','退稿理由回饋寫手（J-25）：'+('、'.join(lack) or '有收、有寫'))
         lack=[p for p in new if N>'2026-12-28' and not re.search(r'^預估瀏覽：\s*\d',read(f'{L}/送終審/{N}.md').split(p['M編號'])[-1].split('\n## ')[0],re.M)]
         add('內容策略總監','🔴' if lack else '✅',f'沒寫「預估瀏覽：」的 {len(lack)} 篇（J-26）')
-        psy=js(os.path.join(B,'scripts/prompts/心理學角色.json'),{}); lack=[]
+        psy=js(os.path.join(B,'scripts/prompts/心理學角色.json'),{}); lack=[]; low=[]; seen=set()
         for f in fs:
             if f in ('2026-12-26至28','2026-12-27至28補'): continue  # 規定出來前做的，重驗結果_2026-12-25.md 已判沒過
             t=js(f'{L}/評分原始/{f}/題目.json',[]); see=js(f'{L}/評分原始/{f}/看意思.json',{})
@@ -67,6 +91,15 @@ def check(D):
             if len({x.get('六題') for x in t})<len(t): lack.append(f'{f} 有人的六題和別人一字不差')
             if not any(k in x.get('角色','') for x in t for k in psy): lack.append(f'{f} 沒有心理學角色')
             if not see or any(len(v.get('逐題',{}))<13 for v in see.values()): lack.append(f'{f} 看意思沒有 13 題逐題回答')
+        for f in [os.path.basename(x) for x in glob.glob(f'{L}/評分原始/{N}*')+[f'{L}/評分原始/{x}' for x in fs]]:
+            if f in OLD or f in seen: continue
+            seen.add(f); lack+=batch(f,N) if os.path.exists(f'{L}/評分原始/{f}/題目.json') else []
+            if os.path.exists(f'{L}/評分原始/{f}/評審/_答案勿給評審.json') and (g:=tui.gate(f'{L}/評分原始/{f}'))<.7: low.append(f'{f} 評審合計 {g:.3f}')
+        add('評審','🔴' if low else '✅','這場評審分得出好壞（合計 ≥0.70）：'+('、'.join(low)+'，不能拿來選稿' if low else '有達標或沒有新的一場'))
+        if N>'2026-12-28':
+            got={words(v.get('看過的文字','')) for f in glob.glob(f'{L}/評分原始/*/看意思*.json') for v in js(f,{}).values() if isinstance(v,dict)}
+            miss=[p for p in P if words(p['主文']) not in got]; add('寫手','🔴' if miss else '✅','看意思看過的文字和要發的一字不差：'+('、'.join(f"{p['帳號']} {p['預定'][-5:]}" for p in miss)+' 對不上，要重看' if miss else '都對得上'))
+            w=spread(N,P); add('內容策略總監','🔴' if w else '✅','主角和題材分散（看實際排的稿）：'+('、'.join(w) or '有做到'))
         add('寫手','🔴' if lack else '✅','題目與看意思：'+('、'.join(lack) or '六題各寫各的、有心理學角色、13 題都答了'))
     for job,w in (('評審','評審'),('模擬觀眾','模擬')):
         ok=raw(N,w,new); add(job,'✅' if ok else '🔴' if P else '🟡',f'{N} 的稿，每一位的原始分數'+('有存' if ok else '沒存') if P else f'{N} 沒有稿可評')
