@@ -1,6 +1,48 @@
 {
- "抓取時間": "2026-12-26T15:10:00Z",
+ "抓取時間": "2026-12-27T02:47:00Z",
  "schedules": [
+  {
+   "id": "VaMnpDWsHfQvX1JW33D0",
+   "account": "YI",
+   "publish_at": "2026-12-28T04:40:00Z",
+   "開頭": "我沒看名字，把對門的包裹拆了"
+  },
+  {
+   "id": "SBXwUg80JFUxGIjkNCIE",
+   "account": "YI",
+   "publish_at": "2026-12-27T04:40:00Z",
+   "開頭": "上禮拜教會我媽，監視器可以用"
+  },
+  {
+   "id": "wXfWRPziO0hxhw46T812",
+   "account": "柚子",
+   "publish_at": "2026-12-28T11:50:00Z",
+   "開頭": "我妹不敢直接跟我講的話"
+  },
+  {
+   "id": "2lxjzvEhsTzdDKmChISB",
+   "account": "柚子",
+   "publish_at": "2026-12-28T04:10:00Z",
+   "開頭": "男友一直說貓比較愛他"
+  },
+  {
+   "id": "8khy1sZtXjeF2tA6u7gU",
+   "account": "CE",
+   "publish_at": "2026-12-28T13:40:00Z",
+   "開頭": "今天開了兩個小時的會"
+  },
+  {
+   "id": "EN46MgW1fqTQ0BjicpFM",
+   "account": "柚子",
+   "publish_at": "2026-12-27T04:10:00Z",
+   "開頭": "我媽視訊問我"
+  },
+  {
+   "id": "31MaX0StPEQRt1ZEwPh2",
+   "account": "CE",
+   "publish_at": "2026-12-27T13:40:00Z",
+   "開頭": "今天在公司樓下被抓到劈腿"
+  },
   {
    "id": "4h1TRKh5IgtyGTH57Ur4",
    "account": "YI",
@@ -23,13 +65,13 @@
    "id": "n7IWlSfiKYCjlhX0euiX",
    "account": "柚子",
    "publish_at": "2026-12-27T11:50:00Z",
-   "開頭": "管理員把我攔下來，壓低聲音說有住戶反映我晚上罵男友罵太兇"
+   "開頭": "管理員把我攔下來"
   },
   {
    "id": "H0owGIgM6WaQDEHn4obR",
    "account": "KP",
    "publish_at": "2026-12-28T04:30:00Z",
-   "開頭": "我在廚房站了兩個小時，五菜一湯"
+   "開頭": "我在廚房站了兩個小時"
   },
   {
    "id": "kaTzPxADMyfVi6dHvHCm",
@@ -41,74 +83,62 @@
    "id": "iH1g2qe5m3KwvpQ4koj6",
    "account": "KP",
    "publish_at": "2026-12-28T11:30:00Z",
-   "開頭": "剛跟我兒子的導師講電話，講他水壺忘在學校"
+   "開頭": "剛跟我兒子的導師講電話"
   },
   {
    "id": "yCN5cR6ZGke94YjDQ8Gf",
    "account": "CE",
    "publish_at": "2026-12-28T11:50:00Z",
-   "開頭": "公司新來的嘉義同事中午吃涼麵，問我有沒有白醋"
+   "開頭": "公司新來的嘉義同事"
   },
   {
    "id": "dUxS5mpucTguLamRuSuX",
    "account": "KP",
    "publish_at": "2026-12-27T11:30:00Z",
-   "開頭": "上禮拜婆婆來家裡，問我新鍋子多少錢"
+   "開頭": "上禮拜婆婆來家裡"
   },
   {
-   "id": "31MaX0StPEQRt1ZEwPh2",
-   "account": "CE",
-   "publish_at": "2026-12-27T13:40:00Z",
-   "開頭": "今天在公司樓下被抓到劈腿。"
-  },
-  {
-   "id": "EN46MgW1fqTQ0BjicpFM",
-   "account": "柚子",
+   "id": "5sLwgkhQCMTIiPTIQ2sd",
+   "account": "昔峻",
    "publish_at": "2026-12-27T04:10:00Z",
-   "開頭": "我媽視訊問我：「過年要不要帶男朋友回來？」"
+   "開頭": "我男友說他最近在節食"
   },
   {
-   "id": "8khy1sZtXjeF2tA6u7gU",
+   "id": "znTvkuq9Zqqm8X7tZraY",
+   "account": "阿哲",
+   "publish_at": "2026-12-27T11:50:00Z",
+   "開頭": "老婆說我抱女兒的姿勢不對"
+  },
+  {
+   "id": "uaxXjM8V0wYJ4xWumVki",
+   "account": "李欣妍",
+   "publish_at": "2026-12-27T12:20:00Z",
+   "開頭": "我爸說今年開始"
+  },
+  {
+   "id": "mSp4CK0oAG2K5II8Icpq",
+   "account": "黃欣妍",
+   "publish_at": "2026-12-27T14:20:00Z",
+   "開頭": "室友養了一隻貓"
+  },
+  {
+   "id": "r6xuhCBpYf1iS9FgtdY6",
    "account": "CE",
-   "publish_at": "2026-12-28T13:40:00Z",
-   "開頭": "今天開了兩個小時的會，我筆記抄了四頁"
-  },
-  {
-   "id": "2lxjzvEhsTzdDKmChISB",
-   "account": "柚子",
-   "publish_at": "2026-12-28T04:10:00Z",
-   "開頭": "男友一直說貓比較愛他"
-  },
-  {
-   "id": "wXfWRPziO0hxhw46T812",
-   "account": "柚子",
-   "publish_at": "2026-12-28T11:50:00Z",
-   "開頭": "我妹不敢直接跟我講的話，都會抱著貓講。"
-  },
-  {
-   "id": "SBXwUg80JFUxGIjkNCIE",
-   "account": "YI",
-   "publish_at": "2026-12-27T04:40:00Z",
-   "開頭": "上禮拜教會我媽，監視器可以用手機轉方向。"
-  },
-  {
-   "id": "VaMnpDWsHfQvX1JW33D0",
-   "account": "YI",
    "publish_at": "2026-12-28T04:40:00Z",
-   "開頭": "我沒看名字，把對門的包裹拆了，裡面是除毛球機"
+   "開頭": "我阿嬤用我手機回了我前男友"
   }
  ],
  "待發數": {
+  "CE": 5,
   "KP": 4,
-  "YI": 4,
-  "CE": 4,
   "柚子": 4,
+  "YI": 4,
   "佳妍": 0,
-  "李欣妍": 0,
-  "黃欣妍": 0,
-  "昔峻": 0,
-  "阿哲": 0
+  "昔峻": 1,
+  "李欣妍": 1,
+  "黃欣妍": 1,
+  "阿哲": 1
  },
  "說明": "schedules＝list_schedules（API 排的 22 篇）；待發數＝analytics_insights breakdown.scheduled（含網頁排的）",
- "備註": "12-26 10:25 例行第 0 步重讀 M；10:30 排冷帳號 4 篇後加入（publish 回傳 id）；12-26 上午補 CE 12/27 21:40、柚子 12/27 12:10，CE、柚子已用 list_schedules 重讀對上"
+ "備註": "12-27 10:47 收尾重讀 M：清單 21 篇，id 全部對上（開工 16＋冷帳號 4＋CE 12/28 12:40 第二集 1）"
 }
