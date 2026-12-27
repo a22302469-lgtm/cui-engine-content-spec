@@ -3,7 +3,7 @@
 #   不給日期：台北 11:53 後查今天，之前查昨天（10:23 例行要跑完才有東西可查）。10:23 收尾時請給當天日期。
 # D＝檢查的日子，N＝隔天（10:23 寫的是隔天的稿）。🔴＝沒交；🟡＝沒達標但有寫原因，或上線前的舊稿。
 # 每日檢討紀錄.md 的「## D」那段要有這幾行，行首字固定：爆文：／策略：／真實留言：／依數據改：／M 四項：／少發：／時事：／海巡：（少發、時事沒有就寫「無」）
-import json,os,re,sys,glob,statistics,subprocess,importlib.util,datetime as dt
+import json,os,re,sys,glob,tarfile,statistics,subprocess,importlib.util,datetime as dt
 H=os.path.dirname(os.path.abspath(__file__)); B=os.path.dirname(H); L=os.path.join(B,'紀錄'); TPE=dt.timezone(dt.timedelta(hours=8))
 S=os.path.join(os.environ.get('CUI_ROOT','/mnt/project-files'),'governance/營運制度')
 MAIN={'@threadsengine01':'CE','@kp888168':'KP','@hange440':'柚子','@yingwei.security':'YI'}
@@ -40,20 +40,19 @@ def diary(D):
     t=''.join(p for p in re.split(r'^(?=## )',read(os.path.join(B,'每日檢討紀錄.md')),flags=re.M) if p.startswith(f'## {D}'))
     return {k:v.strip() for k,v in re.findall(r'^[-\s*]*(爆文|策略|真實留言|依數據改|M 四項|少發|時事|海巡|退稿)：(.*)$',t,re.M)}
 words=lambda t:re.sub(r'\W','',t.replace('\\n',''))
-def raw(day,word,new):
-    """評審或模擬的原始分數檔在不在。發文日資料夾：檔名帶「評審」「模擬」；整批資料夾（2026-12-26至28）：評審/ 要有 ≥10 份分數、模擬/ 要有 ≥20 份作答（每份 25 人，共 500 人），而且每篇新稿的字都在裡面，舊的一批才不會替新稿過關"""
-    got=''  # 同一天的稿可能來自兩批，合起來比
-    for f in glob.glob(f'{L}/評分原始/*'):
-        n=os.path.basename(f); m=re.fullmatch(r'(\d{4}-\d\d-)(\d\d)至(\d\d)補?',n)
-        if n==day and any(word in x for x in os.listdir(f)): return True
-        if not(m and day.startswith(m[1]) and m[2]<=day[-2:]<=m[3]): continue
-        if not new:
-            if '原始分數.tar.xz' in os.listdir(f): return True
-            continue
-        t=words(''.join(read(x) for x in glob.glob(f'{f}/{word}/*.json')+glob.glob(f'{f}/{word}/*.md')))
-        done=len(glob.glob(f'{f}/評審/分數_*.json'))>=10 if word=='評審' else len(glob.glob(f'{f}/模擬/*/out*.json'))>=20
-        if done: got+=t
-    return bool(new) and all(words(p['主文'])[:15] in got for p in new)
+def raw(P,word):
+    """哪幾篇找不到評審或模擬的原始檔。照文字找，不看資料夾名字（稿會改排到別天、用舊批次的備用）：
+    同一個資料夾裡要有主文，而且評審 ≥10 份分數、模擬 ≥20 份作答（每份 25 人，共 500 人）。12-25至28 那批壓縮成一包、沒存全文，用稿子代號找"""
+    A=f'{L}/評分原始'; t=[]
+    for f in {os.path.dirname(x) for x in glob.glob(f'{A}/**/'+('分數_*.json' if word=='評審' else 'out*.json'),recursive=True)}:
+        if len(glob.glob(f+('/分數_*.json' if word=='評審' else '/out*.json')))>=(10 if word=='評審' else 20): t.append(words(''.join(read(x) for x in glob.glob(f'{f}/*.json')+glob.glob(f'{f}/*.md'))))
+    old=''
+    if os.path.exists(f'{A}/2026-12-25至28/原始分數.tar.xz'):
+        with tarfile.open(f'{A}/2026-12-25至28/原始分數.tar.xz') as z: old=''.join(z.extractfile(m).read().decode('utf-8','ignore') for m in z if m.isfile() and word in m.name)
+    def saved(p):
+        s=[words(l) for l in p['主文'].split('\n') if words(l)]; c=p['代號']  # 評完只改一兩個錯字的，八成以上的行一樣就算
+        return any(sum(l in x for l in s)>=.8*len(s) for x in t) or bool(re.fullmatch('[A-Z]{1,2}-[A-Z]{1,2}',c) and re.search(f'(?<![A-Z]){c}(?![A-Z])',old))
+    return [p for p in P if not saved(p)]
 def check(D):
     N=str(dt.date.fromisoformat(D)+dt.timedelta(days=1)); Y=str(dt.date.fromisoformat(D)-dt.timedelta(days=1)); d=diary(D); out=[]
     add=lambda job,c,t:out.append((job,c,t))
@@ -102,7 +101,7 @@ def check(D):
             w=spread(N,P); add('內容策略總監','🔴' if w else '✅','主角和題材分散（看實際排的稿）：'+('、'.join(w) or '有做到'))
         add('寫手','🔴' if lack else '✅','題目與看意思：'+('、'.join(lack) or '六題各寫各的、有心理學角色、13 題都答了'))
     for job,w in (('評審','評審'),('模擬觀眾','模擬')):
-        ok=raw(N,w,new); add(job,'✅' if ok else '🔴' if P else '🟡',f'{N} 的稿，每一位的原始分數'+('有存' if ok else '沒存') if P else f'{N} 沒有稿可評')
+        miss=raw(P,w); add(job,'🔴' if miss else '✅' if P else '🟡',(f'{N} 的稿，每一位的原始分數'+('找不到：'+'、'.join(f"{p['帳號']} {p['預定'][-5:]}" for p in miss) if miss else '有存')) if P else f'{N} 沒有稿可評')
     bad=[p for p in P if p['模擬分'] is None or p['及格線'] and p['模擬分']<p['及格線']]; add('模擬觀眾','🔴' if bad else '✅',f'沒有模擬分數或沒過線的 {len(bad)} 篇')
     day=read(f'{L}/日報/{D}.md'); tag=js(f'{L}/原型標籤.json',{}); fans=js(f'{L}/粉絲數.json',{}); own=[i for i,e in led.items() if e['account'] in MAIN and e['最新']['小時']>=24 and i not in tag]
     lack=[k for k,v in (('日報',day),('早讀','## 早讀' in day),('粉絲數',D in fans),('「依數據改」',d.get('依數據改'))) if not v]; add('數據分析','🔴' if lack or len(own)>5 else '🟡' if own else '✅',('缺：'+'、'.join(lack) if lack else '日報、早讀、粉絲、依數據改都有')+f'；沒標寫法的舊文 {len(own)} 篇')
