@@ -5,6 +5,7 @@
 import json,os,re,glob,statistics as st
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); L=os.path.join(R,'紀錄')
 norm=lambda t:re.sub(r'\s+','',t or '')
+SHAPE='故事反轉'
 ACC={'CE':'@threadsengine01','KP':'@kp888168','柚子':'@hange440','YI':'@yingwei.security'}
 def rank(v):
     s=sorted(v); return [sum(x<a for x in s)+(sum(x==a for x in s)-1)/2 for a in v]
@@ -23,10 +24,10 @@ def drafts():
             m=re.match(r'(\S+) (\d\d:\d\d)（(.*)）　M id：(\S+)',part)
             if not m: continue
             note=m[3]; text=re.search(r'```\n(.*?)```',part,re.S); code=re.match(r'[A-Z]{1,2}-[A-Z一-鿿a-z]+',note)
-            sim=re.search(r'模擬 (\d+)',note); line=re.search(r'線 (\d+)',note); src=re.search(r'^原型：(\S+?)｜策略：(\S+?)｜等級：([SABCD])',part,re.M)
+            sim=re.search(r'模擬 (\d+)',note); won=re.search(r'3 人互比 (\d+)/12',note); avg=re.search(r'評審平均 ?(\d+)',note); line=re.search(r'線 (\d+)',note); src=re.search(r'^原型：(\S+?)｜策略：(\S+?)｜等級：([SABCD])',part,re.M)
             six=re.search(r'^六題：(.+)$',part,re.M)
             yield dict(M編號=m[4],帳號=ACC.get(m[1],m[1]),預定=f'{day} {m[2]}',代號=code[0] if code else '',型態='影片' if note.startswith('影片') else '圖' if '圖：http' in part else '文字',
-                主文=text[1].strip() if text else '',模擬分=int(sim[1]) if sim else None,及格線=int(line[1]) if line else None,備註=note,二選一=duel.get(code[0]) if code else None,
+                主文=text[1].strip() if text else '',模擬分=int(sim[1]) if sim else None,及格線=int(line[1]) if line else None,備註=note,二選一=int(won[1]) if won else duel.get(code[0]) if code else None,評審平均=int(avg[1]) if avg else None,
                 原型=src[1] if src else None,策略=src[2] if src else None,等級=src[3] if src else None,六題=six[1] if six and len([x for x in six[1].split('｜') if x.strip()])>=5 else None)
 def main():
     led=json.load(open(f'{L}/發文履歷.json',encoding='utf-8')); tag=json.load(open(f'{L}/原型標籤.json',encoding='utf-8')); out=[]
@@ -38,15 +39,18 @@ def main():
     json.dump(out,open(f'{L}/全程紀錄.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     done=[d for d in out if d['成效24h']]; v=lambda D:[d['成效24h']['views'] for d in D]
     main4=[e for e in led.values() if e['account'] in ACC.values() and '24h' in e]; allv=[e['24h']['views'] for e in main4]
-    sim=[d for d in done if d['模擬分'] is not None]; du=[d for d in done if d['二選一'] is not None]; f=lambda x:'樣本不足' if x is None else x
+    sim=[d for d in done if d['模擬分'] is not None]; du=[d for d in done if d['二選一'] is not None]; av=[d for d in done if d['評審平均'] is not None]; f=lambda x:'樣本不足' if x is None else x
     o=['# 全程紀錄（程式產生，不要手改）','一篇一列，編號是 M 編號。',f'\n共 {len(out)} 篇走完整流程的稿，{len(done)} 篇已滿 24 小時。','\n## 考核數字','| 看誰 | 數字 | 目標 |','|---|---|---|',
        f'| 寫手（四個主力帳號全部舊文） | {len(allv)} 篇，24 小時瀏覽中位 {st.median(allv) if allv else "無"}，最高 {max(allv,default=0)}，破千 {sum(x>=1000 for x in allv)} 篇 | 中位 ≥300，先有 1 篇破千 |',
        f'| 寫手（走完整流程的稿） | {len(done)} 篇，中位 {st.median(v(done)) if done else "還沒有"} | 要高於上一列 |',
        f'| 評審（二選一名次對實際瀏覽） | {f(corr([d["二選一"] for d in du],v(du)))}（{len(du)} 篇） | ≥0.3；滿 15 篇才下結論 |',
+       f'| 評審（12 位平均分對實際瀏覽） | {f(corr([d["評審平均"] for d in av],v(av)))}（{len(av)} 篇，不同批混算） | ≥0.3；滿 15 篇才下結論 |',
        f'| 模擬觀眾（分數對實際瀏覽） | {f(corr([d["模擬分"] for d in sim],v(sim)))}（{len(sim)} 篇，不同批混算，僅供參考） | ≥0.3；<0.2 停用 |',
        f'| 紀錄完整（有寫原型和策略；12-28 以前那 25 篇是舊稿） | {sum(d["原型"] is not None for d in out)}/{len(out)} | 12-25 10:23 起寫的稿 100% |',
        f'| 內容策略總監（寫稿前有答六題，不算事後補填） | {sum(bool(d["六題"]) and not d["六題"].endswith("（補填）") for d in out)}/{len(out)} | 12-25 10:23 起寫的稿 100% |',
        '\n## 每一篇','| 預定 | 帳號 | 代號 | 型態 | 原型 | 策略等級 | 模擬 | 二選一 | 24h 瀏覽 | 缺 |','|---|---|---|---|---|---|---|---|---|---|']
+    # 同寫法才能比：舊稿裡有很多早就停用的寫法（導購、一句話、徵答），拿全部舊稿比會高估流程的功勞
+    ran={d['Threads編號'] for d in done}; o.insert(-3,f'| 流程有沒有幫上忙（只比「{SHAPE}」、滿 24 小時的） | '+'；'.join(f'{n} {len(x)} 篇中位 {st.median(x) if x else "無"}' for n,x in (('走流程',[e['24h']['views'] for i,e in led.items() if i in ran and tag.get(i,{}).get('shape')==SHAPE and e['account'] in ACC.values()]),('沒走流程',[e['24h']['views'] for i,e in led.items() if i not in ran and '24h' in e and tag.get(i,{}).get('shape')==SHAPE and e['account'] in ACC.values()])))+' | 走流程要明顯高，每組 30 篇才下結論 |')
     s=lambda x:'—' if x is None or x=='' else str(x)
     o+=[f"| {d['預定']} | {d['帳號']} | {s(d['代號'] or d['主文'][:8].replace(chr(10),' '))} | {d['型態']} | {s(d['原型'])} | {s(d['等級'])} | {s(d['模擬分'])} | {s(d['二選一'])} | {s((d['成效24h'] or {}).get('views'))} | {'、'.join(d['缺']) or '無'} |" for d in sorted(out,key=lambda d:d['預定'])]
     open(f'{L}/全程紀錄.md','w',encoding='utf-8').write('\n'.join(o)+'\n'); print('\n'.join(o[:14]))
