@@ -147,7 +147,7 @@ def patrol(snap):
     for a,w in ok['帳號'].items():
         g=now_.get(a)
         if not g: out.append(('🟡',f'{a} 海巡設定查不到（快照沒放）')); continue
-        bad=[n for n,x in (('關鍵字',set(g.get('keywords') or [])==set(w['關鍵字'])),('先審',g.get('review_before_reply')==w['先審']),('每日上限',g.get('daily_cap')==w['每日上限']),('開關',g.get('enabled')==w['開著']),('指示少了 Josh 同意的那兩句',ok['指示結尾'] in (g.get('persona') or ''))) if not x]
+        bad=[n for n,x in (('關鍵字',set(g.get('keywords') or [])==set(w['關鍵字'])),('先審',g.get('review_before_reply')==w['先審']),('每日上限',g.get('daily_cap')==w['每日上限']),('開關',g.get('enabled')==w['開著']),('指示少了 Josh 同意的那幾句',ok['指示結尾'] in (g.get('persona') or ''))) if not x]
         out.append(('🔴',f"{a} 海巡設定和 Josh 核准的不同：{'、'.join(bad)}") if bad else ('✅',f'{a} 海巡設定和核准的一樣'))
     return out
 def main():
