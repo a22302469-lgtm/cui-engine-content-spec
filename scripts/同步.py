@@ -10,7 +10,7 @@
 import sys,os,re,json,subprocess,fnmatch,shutil
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S='/mnt/project-files/business/AI寫文資料庫'
 SHARED=['模型實發試驗紀錄_KP阿哲.md','照發試驗紀錄_CE柚子.md','每日檢討紀錄.md','紀錄/主力帳號成效.md','紀錄/爆點筆記.md','紀錄/寫手教材.md','紀錄/自家互動.jsonl',
-        '紀錄/網頁排程.json','紀錄/M排程快照.json','紀錄/GPT排程_撤下備份_*.md','紀錄/送終審/*.md','紀錄/崗位日報/*.md','紀錄/評分原始/*','素材庫/每日爆文池.jsonl']
+        '紀錄/網頁排程.json','紀錄/M排程快照.json','紀錄/GPT排程_撤下備份_*.md','紀錄/送終審/*.md','紀錄/崗位日報/*.md','紀錄/評分原始/*','素材庫/每日爆文池.jsonl','素材庫/導購範例庫.jsonl']
 UNION=['紀錄/產線紀錄.jsonl','素材庫/爆文知識庫.jsonl','素材庫/對照案例庫.jsonl','素材庫/真實留言.jsonl','素材庫/爆文原文庫.jsonl','紀錄/退稿紀錄.jsonl','紀錄/評審偏心.jsonl','素材庫/讀意思紀錄.jsonl']
 LIBS=[UNION[1],UNION[2],UNION[4],UNION[3]]  # 讀過意思決定不收的，從這四個檔拿掉後不准因為合併又跑回來
 def merge(f,a,b):

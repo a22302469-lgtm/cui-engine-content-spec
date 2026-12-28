@@ -85,6 +85,7 @@ def check(D):
     raw_=rows_('爆文原文庫.jsonl'); read_={e['貼文代碼'] for e in rows_('讀意思紀錄.jsonl') if e['結果']=='留'}; n=sum(e['蒐集日']==D and e['貼文代碼'] in read_ for e in raw_); T=len(({e['貼文代碼'] for e in raw_}|code)&read_); add('爆文研究','✅' if n>=200 or T>=10000 else '🟡' if n else '🔴',f'爆文合計 {T}／10000（Josh 12-25 03:17），今天原文庫加 {n} 篇（每天至少 200）；只算有人讀過意思的')
     n=len(({e['貼文代碼'] for e in raw_+rows_('對照案例庫.jsonl')}|code)-read_); add('知識庫管理','🔴' if n else '✅',f'還沒有人讀過意思的貼文 {n} 篇（字表擋不到政治暗語和悲劇，讀完才算數）')
     W=str(dt.date.fromisoformat(D)-dt.timedelta(days=6)); n=sum(W<=e['蒐集日']<=D and e.get('語言','中文')!='中文' for e in kb); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天外語爆文進知識庫 {n} 篇（至少 5，Josh 12-20）')
+    n=sum(W<=e['蒐集日']<=D for e in rows_('導購範例庫.jsonl')); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天導購成功範例 {n} 篇（至少 5，S-19）')
     n=sum(r['date']==D for r in js(os.path.join(B,'策略資料收件紀錄.json'),{'records':[]})['records']); add('策略研究','✅' if n else '🟡' if d.get('策略') else '🔴',f'今天新增策略 {n} 條'+(f"；{d['策略']}" if not n and d.get('策略') else ''))
     left=[e for e in pool if e['蒐集日']<=D and e.get('貼文代碼') not in code and not e.get('不收原因')]; add('知識庫管理','🔴' if left else '✅',f'爆文池還有 {len(left)} 篇沒進知識庫也沒寫不收原因')
     side=rows_('對照案例庫.jsonl'); sc={e['貼文代碼'] for e in side}; led=js(f'{L}/發文履歷.json',{})
