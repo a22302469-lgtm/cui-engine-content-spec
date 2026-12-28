@@ -55,14 +55,21 @@ window.查留言 = async (posts) => {
       const page = await 讀頁(`/@${user}/post/${code}`);
       if (!page[code]) { 結果.失敗.push(code); continue; }
       // 貼文頁每則留言下面只附一部分回覆，要再開那則留言的頁面，我們的回覆才數得齊（12-26 查到少算）
-      for (const c of Object.keys(page).filter((c) => page[c].作者 !== user && page[c].回覆給 === user).slice(0, 30)) {
+      // 我們的回覆底下如果還有人回，也要再開一層（12-28）
+      const opened = new Set([code]);
+      for (let k = 0; k < 40; k++) {
+        const c = Object.keys(page).find((x) => !opened.has(x) && page[x].回覆給 && (page[x].留言 > 0 || (page[x].作者 !== user && page[x].回覆給 === user)));
+        if (!c) break;
+        opened.add(c);
         try { Object.assign(page, await 讀頁(`/@${page[c].作者}/post/${c}`)); } catch (e) { 結果.失敗.push(c); }
         await 停(300);
       }
       const all = Object.values(page).filter((p) => p.回覆給);
       結果.留言[code] = {
         帳號: user, 讚: page[code].讚, 留言數: page[code].留言, 原文: page[code].原文.slice(0, 40),
-        別人留言: all.filter((p) => p.作者 !== user && p.回覆給 === user).map((p) => ({ 留言: p.原文, 讚: p.讚 })),
+        // 讀者回讀者的也收（12-28 重驗：炸雞文 13 讚的那則漏掉）
+        別人留言: all.filter((p) => p.作者 !== user).map((p) => ({ 留言: p.原文, 讚: p.讚 })),
+        看不到: Math.max(0, page[code].留言 - all.filter((p) => p.回覆給 === user).length), // 未登入只給一部分留言（12-28 炸雞文 9 則只看得到 5 則）
         我們回覆: all.filter((p) => p.作者 === user && p.回覆給 !== user).map((p) => p.原文),
       };
     } catch (e) { 結果.失敗.push(code); }
@@ -82,5 +89,5 @@ window.查自家 = async () => {
   await 查留言(posts);
 };
 window.匯出自家 = (day) => Object.entries(結果.留言).map(([c, v]) => JSON.stringify({
-  日期: day, 貼文代碼: c, 帳號: v.帳號, 讚: v.讚, 別人留言: v.別人留言.length, 我們回覆: v.我們回覆.length, 原文開頭: v.原文,
+  日期: day, 貼文代碼: c, 帳號: v.帳號, 讚: v.讚, 別人留言: v.別人留言.length, 我們回覆: v.我們回覆.length, 看不到: v.看不到, 原文開頭: v.原文,
 })).join('\n');

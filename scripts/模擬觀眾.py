@@ -16,10 +16,20 @@ def person(r,i):
     home=r.choice(['跟爸媽住','跟室友住']) if age<25 else r.choice(FAMILY if age<40 else FAMILY+['已婚小孩國中以上']*3)
     return f"{i+1:03}｜{age}歲{r.choice('男女')}｜{job}｜{home}｜喜歡{'、'.join(r.sample(LIKES,2))}｜{r.choices(list(TYPE),list(TYPE.values()))[0]}｜{r.choice(MOOD)}"
 PER=25
+def pairs(names):
+    """新舊版配對：「W01-2舊」配「W01-2」或「W01-2v2」這種。配不到就停，不准默默略過（12-28：W11-3v2 配 W11-3舊 沒印新舊比，看不出差別的稿就排了）"""
+    out=[]
+    for o in names:
+        if not o.endswith('舊'): continue
+        new=[x for x in names if re.fullmatch(re.escape(o[:-1])+r'(v\d+)?',x)]
+        if not new: sys.exit(f'「{o}」找不到對應的新版，候選名稱要取成「{o[:-1]}」或「{o[:-1]}v2」')
+        out+=[(x,o) for x in new]
+    return out
 def build(out,cand,seed,n=500):
     n=int(n)
     r=random.Random(int(seed)); os.makedirs(out,exist_ok=True)
     items=json.load(open(f'{ROOT}/素材庫/校準題/校準題.json')); items={k:dict(v,t=v['t'].replace('{根}',ROOT)) for k,v in items.items()}
+    pairs(list(json.load(open(cand))))
     items.update({'N_'+k:{'k':'N','t':t} for k,t in json.load(open(cand)).items()})
     names={}  # 圖改成中性檔名，助手才看不出哪張是我們的
     def hide(m):
@@ -62,10 +72,9 @@ def report(dirs):
         bad=[t for v in s for t in v['反感']]
         if bad: print(f"　　反感 {len(bad)}：{'｜'.join(bad[:4])}")
     only=[x[2:] for x in kind if kind[x]=='N' and mid<=m[x]<old]; print('只過新線、沒過舊線：'+('、'.join(only) or '無')+'　（圖文送終審檔標題括號內註明「只過新線」，結算時單獨看瀏覽；影片算沒過）')
-    # 候選名稱是「某篇」和「某篇舊」時，直接比新舊（同一批人兩版都看過）
-    for x in kind:
-        if x+'舊' not in kind: continue
-        d=[4*(g.get(x,0)-g.get(x+'舊',0)) for k,_,G in R if x in k for g in G]; e=statistics.stdev(d)/len(d)**.5; v=statistics.mean(d)
-        print(f"新舊比　{x[2:]}　新 {m[x]:.0f}、舊 {m[x+'舊']:.0f}，差 {v:+.1f}（誤差 ±{2*e:.1f}）　{'新版真的比較好' if v>2*e else '新版比較差，用舊版或丟掉' if v<-2*e else '看不出差別，不能說改好了'}")
+    # 候選名稱是「某篇」（或「某篇v2」）和「某篇舊」時，直接比新舊（同一批人兩版都看過）
+    for x,o in pairs(list(kind)):
+        d=[4*(g.get(x,0)-g.get(o,0)) for k,_,G in R if x in k and o in k for g in G]; e=statistics.stdev(d)/len(d)**.5; v=statistics.mean(d)
+        print(f"新舊比　{x[2:]}　新 {m[x]:.0f}、舊 {m[o]:.0f}，差 {v:+.1f}（誤差 ±{2*e:.1f}）　{'新版真的比較好' if v>2*e else '新版比較差，用舊版或丟掉' if v<-2*e else '看不出差別，不能說改好了，不准排'}")
 if __name__=='__main__':
     build(*sys.argv[2:6]) if sys.argv[1]=='建' else report(sys.argv[2:])
