@@ -28,6 +28,23 @@ def batch(f,N):
     few=[x['寫手'] for x in t if len(js(f"{d}/梗/{x['寫手']}.json",[]))<30]
     if few: out.append(f"{f} 想過的梗沒存滿 30 個：{'、'.join(few)}")
     return out
+def source(P,fs,N):
+    """送終審寫的原型，要和寫手檔真正用的、題目.json 派的一樣；不一樣就要在那一段寫「原型改了」和原因。不是寫手寫的稿（臨時換題）也要先補題目.json。有圖的稿，看意思要連圖上的字一起看（重驗結果_2026-12-28.md 第 5 站、漏洞 1）"""
+    out=[]; T={}; W={}; seen={}
+    for f in fs:
+        T.update({x['寫手']:x for x in js(f'{L}/評分原始/{f}/題目.json',[])})
+        for w in glob.glob(f'{L}/評分原始/{f}/寫手/*.json'): W.update({x['id']:x for x in js(w,[]) if isinstance(x,dict) and 'id' in x})
+    for g in glob.glob(f'{L}/評分原始/*/看意思*.json'): seen.update({words(v['看過的文字']):v for v in js(g,{}).values() if isinstance(v,dict) and v.get('看過的文字')})
+    text=read(f'{L}/送終審/{N}.md')
+    for p in P:
+        part=next((x for x in re.split(r'^## ',text,flags=re.M) if p['M編號'] in x.split('\n')[0]),''); name=f"{p['帳號']} {p['預定'][-5:]}"
+        i=re.match(r'(W\d+)-\d',p['備註']); img=re.search(r'^圖：(.*)$',part,re.M)
+        if img and not img[1].startswith('無') and not (seen.get(words(p['主文'])) or {}).get('圖上的字','').strip(): out.append(f'{name} 看意思沒看圖上的字')
+        if i and i[0] in W:
+            used=set(re.findall(r'(?<![\w-])D[\w-]{10}(?![\w-])',W[i[0]].get('proto','')))
+            if (p['原型'] not in used or T.get(i[1],{}).get('原型代碼')!=p['原型']) and '原型改了' not in part: out.append(f'{name} 原型和寫手檔或題目不同，沒寫「原型改了」')
+        elif p['備註'].split('，')[0] not in T: out.append(f'{name} 這批沒有寫手檔也沒有題目，換題要先補題目.json')
+    return out
 def spread(N,P):
     """主角與題材類看實際排上去的稿：同帳號 4 天內同一種主角最多一半；長輩、監視器類各最多當天三成"""
     tag={}
@@ -103,6 +120,7 @@ def check(D):
         if N>'2026-12-28':
             got={words(v.get('看過的文字','')) for f in glob.glob(f'{L}/評分原始/*/看意思*.json') for v in js(f,{}).values() if isinstance(v,dict)}
             miss=[p for p in P if words(p['主文']) not in got]; add('寫手','🔴' if miss else '✅','看意思看過的文字和要發的一字不差：'+('、'.join(f"{p['帳號']} {p['預定'][-5:]}" for p in miss)+' 對不上，要重看' if miss else '都對得上'))
+            if N>'2026-12-29': w=source(P,fs,N); add('內容策略總監','🔴' if w else '✅','原型、題目、圖上的字對得上：'+('、'.join(w) or '有做到'))
             w=spread(N,P); add('內容策略總監','🔴' if w else '✅','主角和題材分散（看實際排的稿）：'+('、'.join(w) or '有做到'))
         add('寫手','🔴' if lack else '✅','題目與看意思：'+('、'.join(lack) or '六題各寫各的、有心理學角色、13 題都答了'))
     for job,w in (('評審','評審'),('模擬觀眾','模擬')):
