@@ -1,6 +1,7 @@
 # 每天查 12 個崗位有沒有交出東西、有沒有交到下一個人手上，順便列每日品質表。只看檔案裡的實際內容，不看誰說做完了。
 # 用法：python3 -I 營運制度/崗位檢查.py [日期 YYYY-MM-DD]     寫 紀錄/崗位日報/<日期>.md；有 🔴 結束碼 1
 #   不給日期：台北 11:53 後查今天，之前查昨天（10:23 例行要跑完才有東西可查）。10:23 收尾時請給當天日期。
+# 用法二：python3 -I 營運制度/崗位檢查.py 題目 <批>     派寫手以前先跑，只看 題目.json；有 🔴 就先補好再派（12-28 派 12-29 批時漏了心理學角色，稿寫完才發現）
 # D＝檢查的日子，N＝隔天（10:23 寫的是隔天的稿）。🔴＝沒交；🟡＝沒達標但有寫原因，或上線前的舊稿。
 # 每日檢討紀錄.md 的「## D」那段要有這幾行，行首字固定：爆文：／策略：／真實留言：／依數據改：／M 四項：／少發：／時事：／海巡：（少發、時事沒有就寫「無」）
 import json,os,re,sys,glob,tarfile,statistics,subprocess,importlib.util,datetime as dt
@@ -13,11 +14,17 @@ rows_=lambda n:[json.loads(l) for l in read(os.path.join(B,'素材庫',n)).split
 _s=importlib.util.spec_from_file_location('full',os.path.join(B,'scripts/全程紀錄.py')); full=importlib.util.module_from_spec(_s); _s.loader.exec_module(full)
 _s=importlib.util.spec_from_file_location('tui',os.path.join(B,'scripts/退稿.py')); tui=importlib.util.module_from_spec(_s); _s.loader.exec_module(tui)
 OLD=('2026-12-26至28','2026-12-27至28補','2026-12-27至27補','2026-12-26時事寒流')  # 12-26 重驗前做的，重驗結果已經判過，下面新加的欄位不回頭查
+def topics(f):
+    """題目.json 本身合不合格：派寫手以前（用法二）和每天檢查用同一套"""
+    t=js(f'{L}/評分原始/{f}/題目.json',[]); psy=js(os.path.join(B,'scripts/prompts/心理學角色.json'),{})
+    if not t: return [f'{f} 沒有題目.json']
+    return ([f'{f} 有人的六題和別人一字不差'] if len({x.get('六題') for x in t})<len(t) else [])+([] if any(k in x.get('角色','') for x in t for k in psy) else [f'{f} 沒有心理學角色'])
+def grades(f):
+    t=js(f'{L}/評分原始/{f}/題目.json',[])
+    return ([f'{f} 題目沒寫等級'] if any(x.get('等級') not in list('SABCD') for x in t) else [])+([f'{f} 策略全部填無'] if t and all((x.get('策略') or '無').startswith('無') for x in t) else [])
 def batch(f,N):
     """一批稿的紀錄夠不夠讓別人重查：等級、策略、想過的梗、評審合計分辨力（重驗結果_2026-12-26.md 第 5、6、9 站）"""
-    d=f'{L}/評分原始/{f}'; t=js(f'{d}/題目.json',[]); out=[]
-    if any(x.get('等級') not in list('SABCD') for x in t): out.append(f'{f} 題目沒寫等級')
-    if t and all((x.get('策略') or '無').startswith('無') for x in t): out.append(f'{f} 策略全部填無')
+    d=f'{L}/評分原始/{f}'; t=js(f'{d}/題目.json',[]); out=grades(f)
     few=[x['寫手'] for x in t if len(js(f"{d}/梗/{x['寫手']}.json",[]))<30]
     if few: out.append(f"{f} 想過的梗沒存滿 30 個：{'、'.join(few)}")
     return out
@@ -82,13 +89,11 @@ def check(D):
         add('評審','🔴' if lack else '✅','退稿理由回饋寫手（J-25）：'+('、'.join(lack) or '有收、有寫'))
         lack=[p for p in new if N>'2026-12-28' and not re.search(r'^預估瀏覽：\s*\d',read(f'{L}/送終審/{N}.md').split(p['M編號'])[-1].split('\n## ')[0],re.M)]
         add('內容策略總監','🔴' if lack else '✅',f'沒寫「預估瀏覽：」的 {len(lack)} 篇（J-26）')
-        psy=js(os.path.join(B,'scripts/prompts/心理學角色.json'),{}); lack=[]; low=[]; seen=set()
+        lack=[]; low=[]; seen=set()
         for f in fs:
             if f in ('2026-12-26至28','2026-12-27至28補'): continue  # 規定出來前做的，重驗結果_2026-12-25.md 已判沒過
-            t=js(f'{L}/評分原始/{f}/題目.json',[]); see=js(f'{L}/評分原始/{f}/看意思.json',{})
-            if not t: lack.append(f'{f} 沒有題目.json'); continue
-            if len({x.get('六題') for x in t})<len(t): lack.append(f'{f} 有人的六題和別人一字不差')
-            if not any(k in x.get('角色','') for x in t for k in psy): lack.append(f'{f} 沒有心理學角色')
+            see=js(f'{L}/評分原始/{f}/看意思.json',{}); lack+=topics(f)
+            if not os.path.exists(f'{L}/評分原始/{f}/題目.json'): continue
             if not see or any(len(v.get('逐題',{}))<13 for v in see.values()): lack.append(f'{f} 看意思沒有 13 題逐題回答')
         for f in [os.path.basename(x) for x in glob.glob(f'{L}/評分原始/{N}*')+[f'{L}/評分原始/{x}' for x in fs]]:
             if f in OLD or f in seen: continue
@@ -131,6 +136,8 @@ def quality():
     o+=['',f"**成果（四個主力帳號近 7 天、滿 24 小時的 {len(v)} 篇）：瀏覽中位 {statistics.median(v) if v else '無'}，最高 {max(v,default=0)}，破 500 {sum(x>=500 for x in v)} 篇，破 1,000 {sum(x>=1000 for x in v)} 篇。** 上面全綠只代表工作有交，不代表稿子好；好不好看這一行。"]
     return o+['','標準：原型、六題、模擬過線都要全滿；「只過新線或重測才過」越少越好，超過一半就要在檢討紀錄寫原因。']
 def main():
+    if sys.argv[1:2]==['題目']:
+        bad=topics(sys.argv[2])+grades(sys.argv[2]); print('🔴 先補好再派寫手：'+'、'.join(bad) if bad else '✅ 題目可以派'); sys.exit(bool(bad))
     now=dt.datetime.now(TPE); D=sys.argv[1] if len(sys.argv)>1 else str((now-dt.timedelta(hours=11,minutes=53)).date()); R=check(D); red=sum(c=='🔴' for _,c,_ in R)
     o=[f'# 崗位日報 {D}（程式產生，不要手改）',f'🔴 {red}、🟡 {sum(c=="🟡" for _,c,_ in R)}、✅ {sum(c=="✅" for _,c,_ in R)}','','| 崗位 | 結果 | 看到什麼 |','|---|---|---|']+[f'| {a} | {c} | {t} |' for a,c,t in R]+['']+quality()
     os.makedirs(f'{L}/崗位日報',exist_ok=True); open(f'{L}/崗位日報/{D}.md','w',encoding='utf-8').write('\n'.join(o)+'\n'); print('\n'.join(o)); sys.exit(red>0)
