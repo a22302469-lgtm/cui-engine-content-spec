@@ -2,6 +2,7 @@
 #   python3 -I 稽核.py <成效快照.json> [今天日期 YYYY-MM-DD]
 # 成效快照＝每天由 Claude 用 M 的 get_top_posts（days=8, limit=50, metric=views）讀每個帳號，存成
 #   {"抓取時間": "...Z", "粉絲": {"@帳號": 數字}, "accounts": {"@帳號": [M 回傳的 posts...]}}   粉絲＝list_accounts 的 stats.followers
+#   "狀態": {"@帳號": "active"}  狀態＝list_accounts 的 status，照抄；不是 active 或帳號不見了就標紅（L-20）
 #   text 要存 M 回傳的完整原文，不准寫摘要：摘要對不到產線紀錄，會被誤判成「沒走產線」。
 # 這支程式做三件事（都不靠 AI 判斷）：
 #   1. 發文履歷：每篇文一筆，記下 24 小時、7 天的成效（第一次看到它滿 24h／7d 時的數字）。
@@ -10,6 +11,7 @@
 #   4. 早讀：發了 12–24 小時的文先列出來。自家舊資料：這時的瀏覽已是 38 小時後的 96%（22 篇的中位，最低 61%）；但那 22 篇都是低瀏覽文，CE「阿嬤退炸雞」12 小時 753、23 小時 5.7 萬，會爆的可能更晚才起來。只拿來提早看方向，判定仍等滿 24 小時。
 #      晚起來的：滿 24 小時後瀏覽又翻倍而且破 1,000 的另外列，避免被當成低曝光反例。
 #   5. 帳號近況：每個帳號最近 7 天和再前 7 天的篇數、瀏覽中位、最高，以及粉絲數（存 紀錄/粉絲數.json）。
+#   7. 帳號狀況（L-20）：授權失效、疑似流量下滑（連兩天每天平均都不到再前 7 天中位的一半）、帳號問題；三種任一種，那個帳號暫停導購。
 #   6. 四個主力帳號判「爆了」「文章問題」的文，自動收進 素材庫/對照案例庫.jsonl（自家表現好／自家低曝光），原因由週一檢討補。
 # 手動發帳號在 紀錄/手動發文帳號.json，格式 {"@帳號":{"起":"YYYY-MM-DD","已確認手動":[文中字串]}}：已確認手動的那幾篇，加上從「起」那天起沒對到產線、網頁排程、M 排程紀錄的貼文標「手動發」，不標紅，也不算進帳號基準與原型成效（Josh 12-25 03:31 按卡：YI 有他或同事自己發的文）。
 #   M 排程紀錄（紀錄/M排程紀錄.json）由每次稽核從 紀錄/M排程快照.json 累積；經 M 發出但沒走流程的照樣標紅。
@@ -25,6 +27,16 @@ def load(p,default):
 def T(s): return dt.datetime.fromisoformat(s.replace('Z','+00:00'))
 
 MAIN={'@hange440','@kp888168','@threadsengine01','@yingwei.security'}
+def slump(es,day):
+    """滿 24 小時的最近兩個發文日（前天、大前天）每天平均都不到再前 7 天中位的一半，回傳說明；手動發的不算，基準不到 20 或不到 3 篇不判"""
+    tpe=dt.timezone(dt.timedelta(hours=8)); d={}
+    for e in es:
+        if "24h" in e and e.get("產線")!="手動發": d.setdefault(T(e["published_at"]).astimezone(tpe).date(),[]).append(e["24h"]["views"])
+    b=dt.date.fromisoformat(day)-dt.timedelta(days=2); a=b-dt.timedelta(days=1)
+    old=[v for k,vs in d.items() if a-dt.timedelta(days=7)<=k<a for v in vs]
+    if a not in d or b not in d or len(old)<3: return None
+    base=statistics.median(old); x,y=statistics.mean(d[a]),statistics.mean(d[b])
+    if base>=20 and x<base/2 and y<base/2: return f"疑似流量下滑：{a:%m-%d} 平均 {x:.0f}、{b:%m-%d} 平均 {y:.0f}，平常 {base:.0f}"
 def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8'))
     now=T(snap["抓取時間"]); day=sys.argv[2] if len(sys.argv)>2 else now.astimezone(dt.timezone(dt.timedelta(hours=8))).date().isoformat()
@@ -113,6 +125,18 @@ def main():
     fp=os.path.join(L,'粉絲數.json'); fans=load(fp,{})
     if snap.get("粉絲"): fans[day]=snap["粉絲"]; json.dump(dict(sorted(fans.items())),open(fp,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
     else: out.append("\n- 🟡 快照沒有「粉絲」，這天的粉絲數沒記到")
+    # 帳號狀況（L-20）
+    state=snap.get("狀態"); prev=[d for d in sorted(fans) if d<day and fans[d]]; bad={}
+    if state is None: out.append("\n- 🟡 快照沒有「狀態」，今天沒查到帳號授權")
+    else:
+        for a in sorted(set(state)|set(snap["accounts"])|set(fans[prev[-1]] if prev else [])):
+            if state.get(a)!="active": bad.setdefault(a,[]).append(f"🔴 疑似要重新授權（M 狀態：{state[a]}）" if a in state else "🔴 從 M 的帳號清單消失")
+    for a in sorted(set(snap["accounts"])):
+        es=by.get(a,[]); w=slump(es,day)
+        if w: bad.setdefault(a,[]).append("🟡 "+w)
+        j=[e for e in es if e.get("判定") and e.get("產線")!="手動發"]
+        if j and j[-1]["判定"].startswith("帳號問題"): bad.setdefault(a,[]).append("🔴 最近一篇判定是帳號問題（連 3 篇低於平常一半）")
+    out.append("\n## 帳號狀況（L-20）\n"+("\n".join(f"- {a}：{'；'.join(w)}" for a,w in bad.items()) or "- 沒有異常")+"\n- 導購暫停："+("、".join(bad) or "無"))
     def week(es,a,b):
         v=[e["24h"]["views"] for e in es if "24h" in e and a<=(now-T(e["published_at"])).days<b]
         return f"{len(v)} 篇／{statistics.median(v):.0f}／{max(v)}" if v else "—"
