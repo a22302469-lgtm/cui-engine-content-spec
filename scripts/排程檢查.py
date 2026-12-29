@@ -24,7 +24,7 @@ def finals():
             when=dt.datetime.fromisoformat(os.path.basename(f)[:10]+'T'+h[2]).replace(tzinfo=TPE); tail=b[m.end():]
             s=re.search(r'模擬[^0-9；，]*(?:（[^）]*）)?\s*(\d+)',h[3]); line=re.search(r'／線 (\d+)',h[3])
             out[h[4]]={'acct':h[1],'when':when,'text':m[1],'模擬':s and int(s[1]),'線':line and int(line[1]),'邊緣':'邊緣' in h[3],
-                       '型態':'影片' if '影片：' in tail else '圖' if '圖：http' in tail else '純文字'}
+                       '型態':'影片' if '影片：' in tail else '圖' if re.search(r'^圖：(?!無|沒)\S',tail,re.M) else '純文字'}
     return out
 def main():
     snap=json.load(open(sys.argv[1],encoding='utf-8')); now=T(sys.argv[2]) if len(sys.argv)>2 else dt.datetime.now(dt.timezone.utc)
