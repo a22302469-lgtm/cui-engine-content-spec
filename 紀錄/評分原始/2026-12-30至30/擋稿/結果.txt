@@ -1,0 +1,8 @@
+W01-2 True []
+W12-2 True []
+W13-1 True []
+W05-3 True []
+W06-1 True []
+W03-3 True []
+W08-2 True []
+W09-1 True []
