@@ -113,13 +113,10 @@ def main():
         if len(X)>=4 and a>len(X)/2: red.append(f'{d:%m-%d} 有 {a}／{len(X)} 篇最後一行是別人講一句話，超過一半，換寫法（W-31）')
         if len(X)>=4 and b>len(X)*3/4: red.append(f'{d:%m-%d} 有 {b}／{len(X)} 篇靠對話，超過四分之三，換寫法（W-31）')
     # 每個時段都要有合格稿（W-32，Josh 12-30）：明天以後的送終審檔，主力帳號少於 2 篇就是空時段；備稿庫要隨時有貨
-    late={}
-    for f in F.values():
-        d=f['when'].astimezone(TPE).date()
-        if d>now.astimezone(TPE).date() and str(d)>='2026-12-31' and f['acct'] in MAIN: late.setdefault(d,[]).append(f['acct'])
-    for d,A in sorted(late.items()):
-        for a in MAIN:
-            if A.count(a)<2: red.append(f'{d:%m-%d} {a} 只有 {A.count(a)} 篇，時段空著：先用 紀錄/備稿庫.json，沒有就當天再寫一輪（W-32）')
+    # 只看明天；18:00 前那批還在寫，先標黃，18:00 後還缺才標紅
+    t8=now.astimezone(TPE); d=t8.date()+dt.timedelta(days=1); A=[f['acct'] for f in F.values() if f['when'].astimezone(TPE).date()==d]
+    for a in MAIN:
+        if A.count(a)<2: (red if t8.hour>=18 else yel).append(f'{d:%m-%d} {a} 只有 {A.count(a)} 篇，時段空著：先用 紀錄/備稿庫.json，沒有就當天再寫一輪（W-32）')
     fresh=[b['帳號'] for b in load('備稿庫.json',[]) if b['狀態'].startswith('可用') and (now.astimezone(TPE).date()-dt.date.fromisoformat(b['測試日'])).days<=14]
     lack=[a for a in MAIN if a not in fresh]
     if lack: yel.append('備稿庫沒有可用的稿：'+'、'.join(lack)+'（W-32，每個主力帳號至少留 1 篇）')
