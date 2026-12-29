@@ -121,7 +121,9 @@ def second(snap,now):
     cfg=json.load(open(os.path.join(H,'例行清單.json'),encoding='utf-8'))['例行']
     # 12-25 凌晨才上路，04:03 以前跑的不算
     due=[r for r in cfg if r['排程'] in trig and trig[r['排程']]['enabled'] and d.isoweekday() in r.get('星期',range(1,8)) and (d>dt.date(2026,12,25) or r['時間']>'04:03')]
-    miss=[r for r in due if f"例行 {r['時間']}" not in s]
+    # 只看每行開頭 40 字（去掉寫紀錄的時間）；「23:13 例行」「15:47＋20:34」兩種寫法也算
+    heads=[h for h in (re.sub(r'^- (\d\d:\d[\dx]｜)?','',l)[:40] for l in s.splitlines()) if '例行' in h]
+    miss=[r for r in due if not any(r['時間'] in h for h in heads)]
     return [('🟡',f"{d:%m-%d} {r['名稱']}（{r['時間']}，{r['負責']}）沒有二次審查紀錄") for r in miss]+[('✅' if s else '🔴',f"{d:%m-%d} 二次審查紀錄 {s.count(chr(10)+'- ')+s.startswith('- ')} 筆")]
 def rounds(now):
     """全面檢查：有沒有按時做、有沒有一直看同樣的角度、上一輪的改善有沒有回頭驗"""
