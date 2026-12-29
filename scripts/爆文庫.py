@@ -82,6 +82,7 @@ def main():
         print('讀者反應',collections.Counter(e['讀者反應'] for e in L).most_common()); print('題材',collections.Counter(e['題材'] for e in L).most_common()); print('寫法',collections.Counter(e['寫法'] for e in L).most_common())
         print('缺欄位',bad or '無','重複',dup or '無','還沒讀過意思',len(unread())); sys.exit(bool(bad or dup or unread()))
     k=sys.argv[2]; n=int(sys.argv[3]) if len(sys.argv)>3 else 8
-    for e in today(e for e in L if k in (e['題材'],e['寫法'],e['讀者反應']))[:n]:
-        print(json.dumps(e,ensure_ascii=False))
+    hit=[e for e in L if k in (e['題材'],e['寫法'],e['讀者反應'])] or [e for e in L if k in e['原文']]
+    for e in today(hit)[:n]: print(json.dumps(e,ensure_ascii=False))
+    if not hit: print('找不到。題材：'+'、'.join(sorted({e['題材'] for e in L}))+'；寫法：'+'、'.join(sorted({e['寫法'] for e in L})))
 main()

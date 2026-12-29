@@ -104,6 +104,14 @@ def main():
             if w.date()==p['when'].astimezone(TPE).date():
                 for k,v in TOPIC.items():
                     if re.search(v,p['字'][:40]) and re.search(v,q['字'][:40]): red.append(f"{p['name']}：同一天已有「{k}」題材（{w:%H:%M}，W-22）")
+    # 同一個殼不能太多（W-31，12-30）：四個主力帳號同一天合起來看。真爆文有對話的只有 20%，我們 12/27～30 是九成，讀者看到第 6～8 篇就膩
+    day={}
+    for p in posts:
+        if p['text'] and p['acct'] in MAIN and str(p['when'].astimezone(TPE).date())>='2026-12-31': day.setdefault(p['when'].astimezone(TPE).date(),[]).append(p['text'])
+    for d,X in sorted(day.items()):
+        a=sum('「' in x.strip().split('\n')[-1] for x in X); b=sum('「' in x for x in X)
+        if len(X)>=4 and a>len(X)/2: red.append(f'{d:%m-%d} 有 {a}／{len(X)} 篇最後一行是別人講一句話，超過一半，換寫法（W-31）')
+        if len(X)>=4 and b>len(X)*3/4: red.append(f'{d:%m-%d} 有 {b}／{len(X)} 篇靠對話，超過四分之三，換寫法（W-31）')
     n={k:sum(p['型態']==k and p['acct'] in MAIN for p in posts) for k in ('純文字','圖','影片')}; tot=sum(n.values()) or 1
     print('待發主力流量文：'+'、'.join(f'{k} {v} 篇（{v/tot:.0%}）' for k,v in n.items())+'；目標 40/30/30（A-15）')
     print(f'檢查 {len(posts)} 篇，🔴 {len(red)}、🟡 {len(yel)}'); [print('🔴',x) for x in red]; [print('🟡',x) for x in yel]
