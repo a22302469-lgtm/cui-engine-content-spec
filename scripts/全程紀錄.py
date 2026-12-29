@@ -26,7 +26,7 @@ def drafts():
             note=m[3]; text=re.search(r'```\n(.*?)```',part,re.S); code=re.match(r'[A-Z]{1,2}-[A-Z一-鿿a-z]+',note)
             sim=re.search(r'模擬 (\d+)',note); won=re.search(r'3 人互比 (\d+)/12',note); avg=re.search(r'評審平均 ?(\d+)',note); line=re.search(r'線 (\d+)',note); src=re.search(r'^原型：(\S+?)｜策略：(\S+?)｜等級：([SABCD])',part,re.M)
             six=re.search(r'^六題：(.+)$',part,re.M)
-            yield dict(M編號=m[4],帳號=ACC.get(m[1],m[1]),預定=f'{day} {m[2]}',代號=code[0] if code else '',型態='影片' if note.startswith('影片') else '圖' if '圖：http' in part else '文字',
+            yield dict(M編號=m[4],帳號=ACC.get(m[1],m[1]),預定=f'{day} {m[2]}',代號=code[0] if code else '',型態='影片' if note.startswith('影片') else '圖' if re.search(r'^圖：(?!無|沒)\S',part,re.M) else '文字',
                 主文=text[1].strip() if text else '',模擬分=int(sim[1]) if sim else None,及格線=int(line[1]) if line else None,備註=note,二選一=int(won[1]) if won else duel.get(code[0]) if code else None,評審平均=int(avg[1]) if avg else None,
                 原型=src[1] if src else None,策略=src[2] if src else None,等級=src[3] if src else None,六題=six[1] if six and len([x for x in six[1].split('｜') if x.strip()])>=5 else None)
 def main():
