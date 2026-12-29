@@ -48,7 +48,7 @@ def score(out):
     for b in range(len(a['key'])):
         g={}; a['分組'].append(g)  # 每個助手那 25 人給每篇的分數，新舊版比較用
         for p in json.load(open(f'{out}/out{b}.json')):
-            n+=1; K=a['key'][str(b)]
+            n+=1; K=a['key'][str(b)]; p={'stop':[],'like':[],'comment':{},'share':{},'bad':{},**p}  # 沒有的欄位有人會整個省略
             wrong=[i for f in ('stop','like','comment','share','bad') for i in p.get(f,()) if i not in K]
             if wrong: print(f'{out}/out{b} 第 {p["p"]} 人寫了不存在的題號 {wrong}，略過'); p={f:({i:t for i,t in p.get(f,{}).items() if i in K} if f in ('comment','share','bad') else [i for i in p[f] if i in K]) for f in ('stop','like','comment','share','bad')}
             for i in p['stop']: S[K[i]]['停']+=1
@@ -64,8 +64,8 @@ def report(dirs):
     avg={x:[s[x]['總'] for _,s,_ in R if x in s] for x in kind}; m={x:sum(v)/len(v) for x,v in avg.items()}
     H=[m[x] for x in kind if kind[x]=='H']; L=[m[x] for x in kind if kind[x]=='L']
     auc=sum((h>l)+.5*(h==l) for h in H for l in L)/(len(H)*len(L))
-    old=statistics.median(H); mid=1.5*old; top=max(L)  # 及格線＝同一場 12 篇真爆文中位數的 1.5 倍（12-30 改：32 篇已發純文字，低於 1.5 倍的 6 篇有 4 篇不到 100 瀏覽，1.5 倍以上 26 篇只有 1 篇；紀錄/文案水準檢視_2026-12-30.md）。舊線＝中位數本身
-    print(f'分辨力 {auc:.2f}（0.5＝亂猜；低於 0.70 這批作廢重跑）　及格線（真爆文中位的 1.5 倍）{mid:.1f}　真沒流量文最高 {top:.0f}（影片稿要兩個都過）　舊線（真爆文中位）{old:.1f}，只供對照')
+    old=statistics.median(H); mid=max(1.5*old,10); top=max(L)  # 及格線＝同一場 12 篇真爆文中位數的 1.5 倍（12-30 改：32 篇已發純文字，低於 1.5 倍的 6 篇有 4 篇不到 100 瀏覽，1.5 倍以上 26 篇只有 1 篇；紀錄/文案水準檢視_2026-12-30.md）。最低 10 分：同場好稿一多，真爆文會被擠到 1.5–3 分、線跟著掉（s42、s45），以前十場的線都在 10.2 以上。舊線＝中位數本身
+    print(f'分辨力 {auc:.2f}（0.5＝亂猜；低於 0.70 這批作廢重跑）　及格線（真爆文中位的 1.5 倍，最低 10）{mid:.1f}　真沒流量文最高 {top:.0f}（影片稿要兩個都過）　舊線（真爆文中位）{old:.1f}，只供對照')
     for x in sorted((x for x in kind if kind[x]=='N'),key=lambda x:-m[x]):
         s=[r[x] for _,r,_ in R if x in r]; w='過' if m[x]>=mid else '重改'
         print(f"{w}　{x[2:]}　{m[x]:.0f} {[round(y) for y in avg[x]]}　舊線{'過' if m[x]>=old else '沒過'}　停{sum(v['停'] for v in s)} 讚{sum(v['讚'] for v in s)} 留{sum(v['留言'] for v in s)} 轉{sum(v['轉'] for v in s)}　{' / '.join(t for v in s for t in v['句'])[:100]}")
