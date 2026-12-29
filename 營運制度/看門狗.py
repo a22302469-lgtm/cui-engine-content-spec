@@ -159,7 +159,10 @@ def main():
         # 連同當時的佇列、日誌和整個資料庫（不含圖、影片、壓縮檔）一起存，約 4 MB，別人之後才能重跑對答案（重驗 12-26 第 17 站）
         skip=lambda i:None if re.search(r'\.(png|jpe?g|gif|mp4|wav|xz|zip|gz)$|__pycache__|/(快照存檔|備份)$',i.name) else i
         with tarfile.open(f'{S}/快照存檔/{now:%Y-%m-%dT%H%M}_當時資料.tar.gz','w:gz') as z:
-            for f in ['business/AI寫文資料庫','governance/營運制度']+['business/'+x for x in os.listdir(os.path.join(R,'business')) if x.startswith('B導購') and x.endswith('.md')]: z.add(os.path.join(R,f),f,filter=skip)
+            # 例行清單裡當證據的檔都要存，新增證據不用再改這裡（重驗 12-30 第 17 站：漏了酷澎成效，重跑多 1 紅）
+            both=['business/AI寫文資料庫','governance/營運制度']; ev={e['檔案'] for r in json.load(open(os.path.join(H,'例行清單.json'),encoding='utf-8'))['例行'] for e in r['證據'] if '檔案' in e}
+            ev|={'business/'+x for x in os.listdir(os.path.join(R,'business')) if x.startswith('B導購') and x.endswith('.md')}
+            for f in both+sorted(x for x in ev if not x.startswith(tuple(both)) and os.path.exists(os.path.join(R,x))): z.add(os.path.join(R,f),f,filter=skip)
     if now-T(snap['抓取時間'])>dt.timedelta(hours=2): out.append(('🔴','快照超過 2 小時，請重抓'))
     for title,rows in (('例行',routines(snap,now)),('發文',posts(snap,now)),('海巡',patrol(snap)),('崗位',jobs(now)),('佇列',queue(now)),('二次審查',second(snap,now)),('全面檢查',rounds(now)),('對外風險',exposed())):
         out.append((None,title)); out+=rows
