@@ -5,6 +5,7 @@
 #   python3 -I scripts/爆文庫.py 留言 <貼文代碼、題材或寫法> [則數]   真實留言（真人寫的，跟知識庫的「推測留言」分開）
 #   python3 -I scripts/爆文庫.py 收原文 <檔案> <日期>    瀏覽器蒐集.js 的結果檔（工具自動存的那個檔直接給路徑就行），篩選去重加進 素材庫/爆文原文庫.jsonl（還沒標註的第二層）
 #   python3 -I scripts/爆文庫.py 待讀 [篇數]             印出還沒有人讀過意思的貼文作者和全文（知識庫、原文庫、對照案例庫）
+#   python3 -I scripts/爆文庫.py 串文清單 <日期>      那天收的「作者:代碼」，給 雲端蒐集.js 看串文 用
 #   python3 -I scripts/爆文庫.py 讀完 <檔案> <日期>      檔案是 {"貼文代碼":"留" 或 "政治"／"刑案"／"死亡或失蹤"／"重病"／"廣告"／"自拍露臉"／"成人"／"醫療偏方"／"其他"}（自拍露臉＝重點是看本人的臉或身材；醫療偏方＝沒根據的治病、瘦身、養生說法；廣告＝廣告、業配、抽獎、接案、店家推銷、活動宣傳、叫人追蹤或湊讚；政治含政治人物和政府機關發的日常文），每篇都要自己讀過才寫；不是「留」的從庫裡拿掉，全文和原因存到 BACK
 #   python3 -I scripts/爆文庫.py 原文 <字詞> [篇數]       在原文庫找含這個詞的真爆文，讚多的在前
 # 目標（Josh 12-25 03:17）：知識庫＋原文庫合計一萬則，不花錢、每天加（他按卡）。原文庫只保證真的爆過、有全文；寫稿引用原型仍以標註過的知識庫為準。
@@ -58,6 +59,8 @@ def take(f,day):
 def main():
     if sys.argv[1]=='收原文': return take(sys.argv[2],sys.argv[3])
     if sys.argv[1]=='讀完': return judged(sys.argv[2],sys.argv[3])
+    if sys.argv[1]=='串文清單':
+        return print(' '.join(dict.fromkeys(f"{e['作者'].lstrip('@')}:{e['貼文代碼']}" for p in LIBS[:2] for e in rows(p) if e['蒐集日']==sys.argv[2])))
     if sys.argv[1]=='待讀':
         L=unread(); n=int(sys.argv[2]) if len(sys.argv)>2 else len(L)
         for e in L[:n]: print(e['貼文代碼'],'|',e.get('作者'),'|',e['原文'].replace('\n','/'))

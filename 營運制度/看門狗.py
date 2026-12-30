@@ -7,7 +7,7 @@
 #    "已發":[["M 編號","Threads 編號"],...], "已發起點":"...Z", "事件筆數":45,   ← M list_events 近 48 小時的 post.published：
 #    "海巡":{"CE":{"enabled":true,"keywords":[...],"review_before_reply":false,"daily_cap":10,"persona":"..."},...},  ← M get_cloud_patrol 原樣，四個主力帳號
 #    "發文失敗":["帳號 時間 原因",...]}                                       data.post_id、data.threads_post_id；筆數照 M 回傳的 count 填（含失敗），用來抓抄漏
-# 重跑某一次：tar xzf <時間>_當時資料.tar.gz -C 空資料夾；CUI_ROOT=那個資料夾 python3 -I 那個資料夾/business/AI寫文資料庫/營運制度/看門狗.py <時間>.json <時間，例 2026-12-26T12:19:00+08:00>
+# 重跑某一次（先 pip install -q opencc-python-reimplemented，沒裝會多一個假紅燈）：tar xzf <時間>_當時資料.tar.gz -C 空資料夾；CUI_ROOT=那個資料夾 python3 -I 那個資料夾/business/AI寫文資料庫/營運制度/看門狗.py <時間>.json <時間，例 2026-12-26T12:19:00+08:00>
 # 結束碼 1＝有 🔴。
 import json,sys,os,re,tarfile,datetime as dt
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); R=os.environ.get('CUI_ROOT','/mnt/project-files')
