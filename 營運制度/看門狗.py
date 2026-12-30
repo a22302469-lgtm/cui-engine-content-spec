@@ -30,6 +30,8 @@ def proof(e,t,snap):
         if not os.path.exists(p): return '缺',f'沒有 {name}'
         n=open(p,encoding='utf-8').read().count(fill(e['含'],t)) if e['含'] else 1; need=e.get('至少',1)
         if n>=need: return 'ok',f"{e['報數']} {n} 則" if '報數' in e else ''
+        if e.get('可晚一天') and proof({k:v for k,v in e.items() if k!='可晚一天'},t-dt.timedelta(days=1),snap)[0]=='ok':   # 報表還沒出、照指示隔天補：第一天黃，連兩天沒有才紅
+            return '查不到',f'{name} 沒有 {t:%m-%d} 的數字，前一天有，隔天要補；連兩天沒有就算缺'
         return ('查不到' if '可以沒有' in e else '缺'),f'{name} 裡 {t:%m-%d} 的紀錄只有 {n} 筆，至少要 {need}'+('，'+e['可以沒有'] if '可以沒有' in e else '')
     v=snap.get(e['快照'])
     if not v: return '查不到',f'快照沒有「{e["快照"]}」'

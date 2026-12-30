@@ -82,7 +82,7 @@ def check(D):
     add=lambda job,c,t:out.append((job,c,t))
     pool=rows_('每日爆文池.jsonl'); kb=rows_('爆文知識庫.jsonl'); code={e['貼文代碼'] for e in kb}
     n=sum(e['蒐集日']==D for e in pool); add('爆文研究','✅' if n>=40 else '🟡' if n>=20 or d.get('爆文') else '🔴',f'今天蒐集 {n} 篇（目標 40）'+(f"；{d['爆文']}" if n<40 and d.get('爆文') else ''))
-    raw_=rows_('爆文原文庫.jsonl'); read_={e['貼文代碼'] for e in rows_('讀意思紀錄.jsonl') if e['結果']=='留'}; n=sum(e['蒐集日']==D and e['貼文代碼'] in read_ for e in raw_); T=len(({e['貼文代碼'] for e in raw_}|code)&read_); add('爆文研究','✅' if n>=200 or T>=10000 else '🟡' if n else '🔴',f'爆文合計 {T}／10000（Josh 12-25 03:17），今天原文庫加 {n} 篇（每天至少 200）；只算有人讀過意思的')
+    raw_=rows_('爆文原文庫.jsonl'); read_={e['貼文代碼'] for e in rows_('讀意思紀錄.jsonl') if e['結果']=='留'}; old={e['貼文代碼'] for e in raw_+kb if e['蒐集日']<D}; n=len({e['貼文代碼'] for e in raw_+kb if e['蒐集日']==D}&read_-old); T=len(({e['貼文代碼'] for e in raw_}|code)&read_); add('爆文研究','✅' if n>=200 or T>=10000 else '🟡' if n else '🔴',f'爆文合計 {T}／10000（Josh 12-25 03:17），今天知識庫＋原文庫加 {n} 篇（每天至少 200，同一篇只算一次）；只算有人讀過意思的')
     n=len(({e['貼文代碼'] for e in raw_+rows_('對照案例庫.jsonl')}|code)-read_); add('知識庫管理','🔴' if n else '✅',f'還沒有人讀過意思的貼文 {n} 篇（字表擋不到政治暗語和悲劇，讀完才算數）')
     W=str(dt.date.fromisoformat(D)-dt.timedelta(days=6)); n=sum(W<=e['蒐集日']<=D and e.get('語言','中文')!='中文' for e in kb); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天外語爆文進知識庫 {n} 篇（至少 5，Josh 12-20）')
     n=sum(W<=e['蒐集日']<=D for e in rows_('導購範例庫.jsonl')); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天導購成功範例 {n} 篇（至少 5，S-19）')
