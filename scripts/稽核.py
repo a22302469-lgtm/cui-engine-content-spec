@@ -48,7 +48,13 @@ def main():
     mlog_p=os.path.join(L,'M排程紀錄.json'); mlog=load(mlog_p,{})
     for s in load(os.path.join(L,'M排程快照.json'),{}).get('schedules',[]): mlog[s['id']]={'account':s['account'],'publish_at':s['publish_at']}
     json.dump(mlog,open(mlog_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
-    via_m=lambda acct,t:any(s['account']==short.get(acct) and abs((T(s['publish_at'])-t).total_seconds())<=900 for s in mlog.values())
+    def via_m(acct,t):  # M 排程 15 分鐘內才算；同帳號另一篇離那筆排程更近，就算那篇的（12-30 YI 手動發 10:35 被 10:40 的排程誤算成 M 發、標紅）
+        ts=[T(x["published_at"]) for x in snap["accounts"].get(acct,[])]
+        for s in mlog.values():
+            if s['account']!=short.get(acct): continue
+            st=T(s['publish_at']); d=abs((st-t).total_seconds())
+            if d<=900 and all(abs((st-u).total_seconds())>=d for u in ts): return True
+        return False
     # 產線紀錄：正規化文字 → 是否過擋稿、寫手、時間
     made={}
     lp=os.path.join(L,'產線紀錄.jsonl')
