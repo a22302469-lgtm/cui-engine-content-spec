@@ -1,16 +1,94 @@
 {
- "抓取時間": "2026-12-30T03:40:00+08:00",
+ "抓取時間": "2026-12-30T10:46:00+08:00",
  "待發數": {
-  "柚子": 2,
-  "KP": 2,
-  "CE": 2,
-  "YI": 3,
-  "李欣妍": 0,
-  "昔峻": 0
+  "柚子": 5,
+  "KP": 4,
+  "CE": 4,
+  "YI": 4,
+  "李欣妍": 1,
+  "昔峻": 1
  },
  "說明": "12-30 02:50 重讀 M：YI 12:40 撤（水準檢視重測沒過）、柚子 15:40／21:20 換 V08-2／V07-3（PR 130）；12/31 兩篇舊網頁稿 12-29 已撤；冷帳號 12/30 稿由當天例行排；03:4x YI 改成 12/30 12:40 X05-2、18:40 X05-3，W09-1 移 12/31 12:40",
  "備註": "KP 12/30 導購由導購串之後排，需隔 17:40 至少 90 分鐘",
  "schedules": [
+  {
+   "id": "eTORqVVPD98B0ULViDrm",
+   "account": "YI",
+   "publish_at": "2026-12-31T10:40:00.000Z",
+   "開頭": "我家狗很兇，有人按門鈴"
+  },
+  {
+   "id": "YCCzE6HsTvMDNgGpXWCU",
+   "account": "CE",
+   "publish_at": "2026-12-31T13:40:00.000Z",
+   "開頭": "今年跨年約好去小琪家"
+  },
+  {
+   "id": "0WWYpuhLE5S0ELVPsXoD",
+   "account": "CE",
+   "publish_at": "2026-12-31T04:40:00.000Z",
+   "開頭": "公司訂飲料會看到的人"
+  },
+  {
+   "id": "BtNqD0NOKjs8UGNrFqQw",
+   "account": "KP",
+   "publish_at": "2026-12-31T09:40:00.000Z",
+   "開頭": "老公說兒子都大班了"
+  },
+  {
+   "id": "OCgUBQyCeGEtvRFBpCmn",
+   "account": "KP",
+   "publish_at": "2026-12-31T04:20:00.000Z",
+   "開頭": "小孩在車上幾點睡著"
+  },
+  {
+   "id": "vOBEaq4WJnAA8Hw7SMxD",
+   "account": "柚子",
+   "publish_at": "2026-12-31T13:20:00.000Z",
+   "開頭": "社區群組現在有一則我的語音"
+  },
+  {
+   "id": "AdH5D1dK41HN82j0O4SD",
+   "account": "柚子",
+   "publish_at": "2026-12-31T07:40:00.000Z",
+   "開頭": "出差的時候請我媽來幫我顧狗"
+  },
+  {
+   "id": "qfNXEKUjXxrVIx08xZPl",
+   "account": "柚子",
+   "publish_at": "2026-12-31T04:40:00.000Z",
+   "開頭": "閨蜜說合照她修好再發"
+  },
+  {
+   "id": "hGjLatIAc5VrdC4QoMcp",
+   "account": "李欣妍",
+   "publish_at": "2026-12-30T12:20:00.000Z",
+   "開頭": "我在租屋處裝了可以用手機開關的燈泡"
+  },
+  {
+   "id": "bAnKNNMbaSKAqKGdPUuX",
+   "account": "昔峻",
+   "publish_at": "2026-12-30T04:10:00.000Z",
+   "開頭": "幫我爸換新手機"
+  },
+  {
+   "id": "2A6idfKnYCNpsDC9snw0",
+   "account": "YI",
+   "publish_at": "2026-12-31T04:40:00.000Z",
+   "開頭": "老闆說茶水間冰箱一直有人偷吃"
+  },
+  {
+   "id": "QPghMM6dEEn9r2rUkrpM",
+   "account": "YI",
+   "publish_at": "2026-12-30T10:40:00.000Z",
+   "開頭": "我爸說去倒垃圾"
+  },
+  {
+   "id": "LlcHbWOSaSRRbG3L7m0w",
+   "account": "YI",
+   "publish_at": "2026-12-30T04:40:00.000Z",
+   "開頭": "主管開車載我們三個去找客戶"
+  },
   {
    "id": "dAAA8wae4ZZd9k6LTnMc",
    "account": "柚子",
@@ -27,7 +105,7 @@
    "id": "FkcT3pkpCEgv1HLRWwxj",
    "account": "CE",
    "publish_at": "2026-12-30T13:40:00.000Z",
-   "開頭": "約會完要跟閨蜜說今天好無聊，結果傳給他本人"
+   "開頭": "約會完要跟閨蜜說今天好無聊"
   },
   {
    "id": "upRgWtZJx2PFyZHot9hM",
@@ -39,31 +117,13 @@
    "id": "NP9Ep0XJKwskvV51jkVl",
    "account": "KP",
    "publish_at": "2026-12-30T09:40:00.000Z",
-   "開頭": "「生氣可以，但是要用講的，不可以摔東西」"
+   "開頭": "「生氣可以，但是要用講的"
   },
   {
    "id": "BqGgt0k2fYRGaiHxWjcf",
    "account": "KP",
    "publish_at": "2026-12-30T04:20:00.000Z",
-   "開頭": "我媽上禮拜來住三天，走之前說廚房幫我整理好了"
-  },
-  {
-   "id": "LlcHbWOSaSRRbG3L7m0w",
-   "account": "YI",
-   "publish_at": "2026-12-30T04:40:00.000Z",
-   "開頭": "主管開車載我們三個去找客戶"
-  },
-  {
-   "id": "QPghMM6dEEn9r2rUkrpM",
-   "account": "YI",
-   "publish_at": "2026-12-30T10:40:00.000Z",
-   "開頭": "我爸說去倒垃圾，半小時了還沒上來"
-  },
-  {
-   "id": "2A6idfKnYCNpsDC9snw0",
-   "account": "YI",
-   "publish_at": "2026-12-31T04:40:00.000Z",
-   "開頭": "老闆說茶水間冰箱一直有人偷吃"
+   "開頭": "我媽上禮拜來住三天"
   }
  ]
 }
