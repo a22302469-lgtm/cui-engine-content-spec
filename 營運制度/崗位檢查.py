@@ -28,17 +28,49 @@ def batch(f,N):
     few=[x['寫手'] for x in t if len(js(f"{d}/梗/{x['寫手']}.json",[]))<30]
     if few: out.append(f"{f} 想過的梗沒存滿 30 個：{'、'.join(few)}")
     return out
+def topic(f):
+    """一批的題目：題目.json 加上之後另存的 題目_第二輪.json 等（題目檔存好就不准再改，要加題就另存）"""
+    return {x['寫手']:x for g in sorted(glob.glob(f'{L}/評分原始/{f}/題目*.json')) for x in js(g,[])}
+def drafts_of(f): return {x['id']:x for g in sorted(glob.glob(f'{L}/評分原始/{f}/寫手/*.json')) for x in js(g,[]) if isinstance(x,dict) and 'id' in x}
+def critics(f):
+    """每篇稿有幾位互批寫了毛病和改法"""
+    n={}
+    for g in glob.glob(f'{L}/評分原始/{f}/互批*/*編號對照*.json'):
+        no=js(g,{})
+        for c in glob.glob(os.path.dirname(g)+'/C*.json'):
+            for k,v in js(c,{}).get('每篇',{}).items():
+                if v.get('毛病') and v.get('改法'): n[no.get(k)]=n.get(no.get(k),0)+1
+    return n
+def flow(f):
+    """排進 M 以前：初稿全部小測過、每篇 2 位互批、沒過的都有重寫（驗收表第 7 站，重驗結果_第六次_2026-12-30.md）"""
+    W=drafts_of(f); res={}
+    for g in sorted(glob.glob(f'{L}/評分原始/{f}/小測/*_結果.txt')): res.update({i:a for a,i in re.findall(r'^(過|重改)　(\S+)　',read(g),re.M)})
+    n=critics(f); redo=set(); late={i for g in glob.glob(f'{L}/評分原始/{f}/寫手/*第*輪.json') for i in (x['id'] for x in js(g,[]))}
+    for x in W.values(): v=x.get('重寫自') or []; redo|={v} if isinstance(v,str) else set(v)
+    why=js(f'{L}/評分原始/{f}/不再重寫.json',{}); lack=lambda t,q:[f"{f} {t} {len(q)} 篇：{'、'.join(sorted(q))}"] if q else []
+    return ([] if W else [f'{f} 沒有寫手檔'])+lack('沒小測',[i for i in W if i not in res])+lack('互批不到 2 位',[i for i in W if n.get(i,0)<2])+lack('第一輪沒過又沒重寫（重寫稿要填「重寫自」）',[i for i in W if res.get(i)=='重改' and i not in redo and i not in late])+lack('第二輪以後沒過，沒重寫也沒寫原因（不再重寫.json）',[i for i in late if res.get(i)=='重改' and i not in redo and not why.get(i)])
+def origin(P,fs,N):
+    """要發的每一篇，不管新寫或備稿，原本那一批都要先有六題、有 2 位互批"""
+    out=[]; text=read(f'{L}/送終審/{N}.md')
+    for p in P:
+        part=next((x for x in re.split(r'^## ',text,flags=re.M) if p['M編號'] in x.split('\n')[0]),''); m=re.search(r'^來源批：(\S+)',part,re.M); i=p['備註'].split('，')[0]; name=f"{p['帳號']} {p['預定'][-5:]} {i}"
+        F=[m[1]] if m else fs; f=next((f for f in F if i in drafts_of(f)),None)
+        if not f: out.append(f'{name} 在 {"、".join(F)} 找不到寫手檔（備稿要寫「來源批：」）'); continue
+        if not topic(f).get(i.split('-')[0],{}).get('六題') and not topic(f).get(i,{}).get('六題'): out.append(f'{name} 動筆前沒答六題')
+        if critics(f).get(i,0)<2: out.append(f'{name} 沒有 2 位互批')
+    return out
 def source(P,fs,N):
     """送終審寫的原型，要和寫手檔真正用的、題目.json 派的一樣；不一樣就要在那一段寫「原型改了」和原因。不是寫手寫的稿（臨時換題）也要先補題目.json。有圖的稿，看意思要連圖上的字一起看（重驗結果_2026-12-28.md 第 5 站、漏洞 1）"""
     out=[]; T={}; W={}; seen={}
     for f in fs:
-        T.update({x['寫手']:x for x in js(f'{L}/評分原始/{f}/題目.json',[])})
-        for w in glob.glob(f'{L}/評分原始/{f}/寫手/*.json'): W.update({x['id']:x for x in js(w,[]) if isinstance(x,dict) and 'id' in x})
+        T.update(topic(f)); W.update(drafts_of(f))
     for g in glob.glob(f'{L}/評分原始/*/看意思*.json'): seen.update({words(v['看過的文字']):v for v in js(g,{}).values() if isinstance(v,dict) and v.get('看過的文字')})
-    text=read(f'{L}/送終審/{N}.md')
+    text=read(f'{L}/送終審/{N}.md'); T0,W0=T,W
     for p in P:
         part=next((x for x in re.split(r'^## ',text,flags=re.M) if p['M編號'] in x.split('\n')[0]),''); name=f"{p['帳號']} {p['預定'][-5:]}"
-        i=re.match(r'(W\d+)-\d',p['備註']); img=re.search(r'^圖：(.*)$',part,re.M)
+        if m:=re.search(r'^來源批：(\S+)',part,re.M): T,W=topic(m[1]),drafts_of(m[1])
+        else: T,W=T0,W0
+        i=re.match(r'([A-Z]\d+)-\d',p['備註']); img=re.search(r'^圖：(.*)$',part,re.M)
         if img and not img[1].startswith('無') and not (seen.get(words(p['主文'])) or {}).get('圖上的字','').strip(): out.append(f'{name} 看意思沒看圖上的字')
         if i and i[0] in W:
             used=set(re.findall(r'(?<![\w-])D[\w-]{10}(?![\w-])',W[i[0]].get('proto','')))
@@ -82,8 +114,10 @@ def check(D):
     add=lambda job,c,t:out.append((job,c,t))
     pool=rows_('每日爆文池.jsonl'); kb=rows_('爆文知識庫.jsonl'); code={e['貼文代碼'] for e in kb}
     n=sum(e['蒐集日']==D for e in pool); add('爆文研究','✅' if n>=40 else '🟡' if n>=20 or d.get('爆文') else '🔴',f'今天蒐集 {n} 篇（目標 40）'+(f"；{d['爆文']}" if n<40 and d.get('爆文') else ''))
-    raw_=rows_('爆文原文庫.jsonl'); read_={e['貼文代碼'] for e in rows_('讀意思紀錄.jsonl') if e['結果']=='留'}; old={e['貼文代碼'] for e in raw_+kb if e['蒐集日']<D}; n=len({e['貼文代碼'] for e in raw_+kb if e['蒐集日']==D}&read_-old); T=len(({e['貼文代碼'] for e in raw_}|code)&read_); add('爆文研究','✅' if n>=200 or T>=10000 else '🟡' if n else '🔴',f'爆文合計 {T}／10000（Josh 12-25 03:17），今天知識庫＋原文庫加 {n} 篇（每天至少 200，同一篇只算一次）；只算有人讀過意思的')
+    raw_=rows_('爆文原文庫.jsonl'); read_={e['貼文代碼'] for e in rows_('讀意思紀錄.jsonl') if e['結果']=='留'}; old_={e['貼文代碼'] for e in raw_+kb if e['蒐集日']<D}; n=len({e['貼文代碼'] for e in raw_+kb if e['蒐集日']==D}&read_-old_); T=len(({e['貼文代碼'] for e in raw_}|code)&read_); add('爆文研究','✅' if n>=200 or T>=10000 else '🟡' if n else '🔴',f'爆文合計 {T}／10000（Josh 12-25 03:17），今天知識庫＋原文庫加 {n} 篇（每天至少 200，同一篇只算一次）；只算有人讀過意思的')
     n=len(({e['貼文代碼'] for e in raw_+rows_('對照案例庫.jsonl')}|code)-read_); add('知識庫管理','🔴' if n else '✅',f'還沒有人讀過意思的貼文 {n} 篇（字表擋不到政治暗語和悲劇，讀完才算數）')
+    if D>'2026-12-30':
+        seen={c for g in glob.glob(f'{L}/讀意思/{D}_串文*.json') for c in js(g,{}).get('串文',{})}; n=len({e['貼文代碼'] for e in raw_+kb if e['蒐集日']==D}&read_-old_-seen); add('知識庫管理','🔴' if n else '✅',f'今天收的貼文，沒看作者自己串文的 {n} 篇（賣東西的連結多半在串文）')
     W=str(dt.date.fromisoformat(D)-dt.timedelta(days=6)); n=sum(W<=e['蒐集日']<=D and e.get('語言','中文')!='中文' for e in kb); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天外語爆文進知識庫 {n} 篇（至少 5，Josh 12-20）')
     n=sum(W<=e['蒐集日']<=D for e in rows_('導購範例庫.jsonl')); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天導購成功範例 {n} 篇（至少 5，S-19）')
     n=sum(r['date']==D for r in js(os.path.join(B,'策略資料收件紀錄.json'),{'records':[]})['records']); add('策略研究','✅' if n else '🟡' if d.get('策略') else '🔴',f'今天新增策略 {n} 條'+(f"；{d['策略']}" if not n and d.get('策略') else ''))
@@ -122,6 +156,9 @@ def check(D):
             got={words(v.get('看過的文字','')) for f in glob.glob(f'{L}/評分原始/*/看意思*.json') for v in js(f,{}).values() if isinstance(v,dict)}
             miss=[p for p in P if words(p['主文']) not in got]; add('寫手','🔴' if miss else '✅','看意思看過的文字和要發的一字不差：'+('、'.join(f"{p['帳號']} {p['預定'][-5:]}" for p in miss)+' 對不上，要重看' if miss else '都對得上'))
             if N>'2026-12-29': w=source(P,fs,N); add('內容策略總監','🔴' if w else '✅','原型、題目、圖上的字對得上：'+('、'.join(w) or '有做到'))
+            if N>'2026-12-31':
+                w=[x for f in fs for x in flow(f)] if fs else [f'找不到 {N} 那批的評分原始']; add('寫手','🔴' if w else '✅','全部小測、每篇 2 位互批、沒過的有重寫：'+('；'.join(w) or '有做到'))
+                w=origin(P,fs,N) if P else [f'{N} 沒有稿']; add('內容策略總監','🔴' if w else '✅','要發的每篇（含備稿）原本就先答六題、有互批：'+('、'.join(w) or '有做到'))
             w=spread(N,P); add('內容策略總監','🔴' if w else '✅','主角和題材分散（看實際排的稿）：'+('、'.join(w) or '有做到'))
         add('寫手','🔴' if lack else '✅','題目與看意思：'+('、'.join(lack) or '六題各寫各的、有心理學角色、13 題都答了'))
     for job,w in (('評審','評審'),('模擬觀眾','模擬')):
@@ -157,6 +194,10 @@ def quality():
 def main():
     if sys.argv[1:2]==['題目']:
         bad=topics(sys.argv[2])+grades(sys.argv[2]); print('🔴 先補好再派寫手：'+'、'.join(bad) if bad else '✅ 題目可以派'); sys.exit(bool(bad))
+    if sys.argv[1:2]==['排稿']:
+        f=sys.argv[2]; bad=flow(f); t=f'{L}/評分原始/{f}/題目.json'; old=[os.path.basename(g) for g in glob.glob(f'{L}/評分原始/{f}/寫手/*.json') if os.path.exists(t) and os.path.getmtime(g)<os.path.getmtime(t)]
+        if old: bad.append('題目.json 比寫手稿晚存：'+'、'.join(sorted(old))+'（寫手開工後不准再動題目.json，加題另存 題目_第二輪.json）')
+        print('🔴 先補好再排進 M：\n'+'\n'.join(bad) if bad else '✅ 可以排'); sys.exit(bool(bad))
     now=dt.datetime.now(TPE); D=sys.argv[1] if len(sys.argv)>1 else str((now-dt.timedelta(hours=11,minutes=53)).date()); R=check(D); red=sum(c=='🔴' for _,c,_ in R)
     o=[f'# 崗位日報 {D}（程式產生，不要手改）',f'🔴 {red}、🟡 {sum(c=="🟡" for _,c,_ in R)}、✅ {sum(c=="✅" for _,c,_ in R)}','','| 崗位 | 結果 | 看到什麼 |','|---|---|---|']+[f'| {a} | {c} | {t} |' for a,c,t in R]+['']+quality()
     os.makedirs(f'{L}/崗位日報',exist_ok=True); open(f'{L}/崗位日報/{D}.md','w',encoding='utf-8').write('\n'.join(o)+'\n'); print('\n'.join(o)); sys.exit(red>0)
