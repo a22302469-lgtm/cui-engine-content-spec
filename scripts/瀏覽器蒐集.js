@@ -69,7 +69,7 @@ window.查留言 = async (posts) => {
         帳號: user, 讚: page[code].讚, 留言數: page[code].留言, 原文: page[code].原文.slice(0, 40),
         // 讀者回讀者的也收（12-28 重驗：炸雞文 13 讚的那則漏掉）
         別人留言: all.filter((p) => p.作者 !== user).map((p) => ({ 留言: p.原文, 讚: p.讚 })),
-        看不到: Math.max(0, page[code].留言 - all.filter((p) => p.回覆給 === user).length), // 未登入只給一部分留言（12-28 炸雞文 9 則只看得到 5 則）
+        看不到: Math.max(0, page[code].留言 - all.length), // 未登入只給一部分留言（12-28 炸雞文 9 則只看得到 5 則）；留言數含回覆的回覆，所以減全部抓到的（12-30 巡查：老鼠文 2＝讀者 1＋我們回 1，舊算法把我們的回覆當看不到）
         我們回覆: all.filter((p) => p.作者 === user && p.回覆給 !== user).map((p) => p.原文),
       };
     } catch (e) { 結果.失敗.push(code); }
