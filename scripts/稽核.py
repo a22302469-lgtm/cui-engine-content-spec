@@ -146,11 +146,12 @@ def main():
     def week(es,a,b):
         v=[e["24h"]["views"] for e in es if "24h" in e and a<=(now-T(e["published_at"])).days<b]
         return f"{len(v)} 篇／{statistics.median(v):.0f}／{max(v)}" if v else "—"
+    def total(es): return sum((e.get("最新") or {}).get("views") or 0 for e in es if 0<=(now-T(e["published_at"])).days<7)  # 瀏覽有沒有換到粉絲：和左邊的粉絲變化一起看
     past=[d for d in sorted(fans) if d<=(dt.date.fromisoformat(day)-dt.timedelta(days=7)).isoformat()]; first=past[-1] if past else min(fans,default=None)
-    out.append("\n## 帳號近況（篇數／瀏覽中位／最高（滿 24 小時那一刻），滿 24 小時的文）\n| 帳號 | 最近 7 天 | 再前 7 天 | 粉絲 | 粉絲變化 |\n|---|---|---|---|---|")
+    out.append("\n## 帳號近況（篇數／瀏覽中位／最高（滿 24 小時那一刻），滿 24 小時的文）\n| 帳號 | 最近 7 天 | 再前 7 天 | 粉絲 | 粉絲變化 | 最近 7 天總瀏覽 |\n|---|---|---|---|---|---|")
     for a in sorted(by,key=lambda a:-(fans.get(day,{}).get(a) or 0)):
         f=fans.get(day,{}).get(a); f0=fans.get(first,{}).get(a) if first else None
-        out.append(f"| {a} | {week(by[a],0,7)} | {week(by[a],7,14)} | {'—' if f is None else f} | {'—' if f is None or f0 is None or first==day else f'{f-f0:+d}（從 {first}）'} |")
+        out.append(f"| {a} | {week(by[a],0,7)} | {week(by[a],7,14)} | {'—' if f is None else f} | {'—' if f is None or f0 is None or first==day else f'{f-f0:+d}（從 {first}）'} | {total(by[a])} |")
     open(os.path.join(L,'日報',f'{day}.md'),'w',encoding='utf-8').write("\n".join(out)+"\n")
     print("\n".join(out))
 if __name__=="__main__": main()
