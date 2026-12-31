@@ -79,7 +79,7 @@ window.查留言 = async (posts) => {
   結果.完成 = true;
 };
 // 作者在自己貼文底下接的串文和連結（12-30 第六次驗收：217 篇有 7 篇主文正常、串文在賣東西）
-window.賣 = /團購|開團|私訊|下單|折扣|優惠|工商|蝦皮|shopee|分潤|賣場|預購|傳送門|https?:/i;  // 回讀者的話裡只留這些，自己接自己的全留
+// 作者寫的全部留下，不用字表篩（12-31 第七次驗收：字表沒有「課程、報名、出售」漏掉 2 篇）；「回讀者」「引用自己」標在前面，每則最多 200 字
 window.真連結 = (u) => { try { return (new URL(u).searchParams.get('u') || u).split('?')[0]; } catch (e) { return u; } };
 window.看串文 = async (posts) => {
   結果.完成 = false; 結果.串文 = 結果.串文 || {};
@@ -87,7 +87,7 @@ window.看串文 = async (posts) => {
     try {
       const page = await 讀頁(`/@${user}/post/${code}`);
       if (!page[code]) 結果.失敗.push(`${user}:${code}`);
-      else 結果.串文[code] = Object.entries(page).filter(([c, p]) => p.作者 === user && (p.連結 || (c !== code && p.回覆給 && (p.回覆給 === user || 賣.test(p.原文))))).map(([c, p]) => ((c === code ? '' : p.原文) + (p.連結 ? ' ' + 真連結(p.連結) : '')).trim());
+      else 結果.串文[code] = Object.entries(page).filter(([c, p]) => p.作者 === user && (p.連結 || c !== code)).map(([c, p]) => ((c === code ? '' : (!p.回覆給 ? '［引用或推薦自己另一篇］' : p.回覆給 === user ? '' : '［回讀者］') + p.原文.slice(0, 200)) + (p.連結 ? ' ' + 真連結(p.連結) : '')).trim());
     } catch (e) { 結果.失敗.push(`${user}:${code}`); }
     await 停(300);
   }
