@@ -32,6 +32,22 @@ def topic(f):
     """一批的題目：題目.json 加上之後另存的 題目_第二輪.json 等（題目檔存好就不准再改，要加題就另存）"""
     return {x['寫手']:x for g in sorted(glob.glob(f'{L}/評分原始/{f}/題目*.json')) for x in js(g,[])}
 def drafts_of(f): return {x['id']:x for g in sorted(glob.glob(f'{L}/評分原始/{f}/寫手/*.json')) for x in js(g,[]) if isinstance(x,dict) and 'id' in x}
+def sixq(f):
+    """一篇一份的六題：<批>/六題/<和寫手檔同名>.json，寫手挑好梗、動筆前先存（重驗結果_第七次_2026-12-31.md 第 5 站）"""
+    return {x['id']:x for g in sorted(glob.glob(f'{L}/評分原始/{f}/六題/*.json')) for x in js(g,[]) if isinstance(x,dict) and 'id' in x}
+base=lambda i:re.sub(r'(?<=\d)v\d+$','',i)   # W04-3v2 是 W04-3 的改稿，故事一樣，六題用原稿那份
+def same6(Q):
+    """六題一篇一份：整份一樣，或五格裡有三格一字不差，就是照抄"""
+    part={i:{words(x) for x in q.split('｜') if words(x)} for i,q in Q.items() if q}; k=sorted(part)
+    return [f'{a} 和 {b}' for n,a in enumerate(k) for b in k[n+1:] if len(part[a]&part[b])>=3]
+def late_topic(f):
+    """題目、六題要比同一輪的稿早存。只在寫稿的資料夾準，複製過的檔時間會變"""
+    A=f'{L}/評分原始/{f}'; out=[]; at=os.path.getmtime
+    for w in sorted(glob.glob(f'{A}/寫手/*.json')):
+        n=os.path.basename(w); six=f'{A}/六題/{n}'; r=re.search(r'_(第.輪)\.json$',n); who=n.split('.')[0].split('_')[0]
+        T=[g for g in glob.glob(f'{A}/題目*.json') if who in {x['寫手'] for x in js(g,[])} and (os.path.basename(g)=='題目.json' or not re.search('第.輪',g) or r and r[1] in g)]
+        out+=[f'{os.path.basename(g)} 比 {n} 晚存' for g in T+([six] if os.path.exists(six) else []) if at(g)>at(w)]
+    return out
 def critics(f):
     """每篇稿有幾位互批寫了毛病和改法"""
     n={}
@@ -45,18 +61,23 @@ def flow(f):
     """排進 M 以前：初稿全部小測過、每篇 2 位互批、沒過的都有重寫（驗收表第 7 站，重驗結果_第六次_2026-12-30.md）"""
     W=drafts_of(f); res={}
     for g in sorted(glob.glob(f'{L}/評分原始/{f}/小測/*_結果.txt')): res.update({i:a for a,i in re.findall(r'^(過|重改)　(\S+)　',read(g),re.M)})
+    pair=[set(re.findall(r'"N_([^"]+)"',read(g))) for g in glob.glob(f'{L}/評分原始/{f}/小測/*_答案勿給助手.json')+glob.glob(f'{L}/評分原始/{f}/模擬/*_答案勿給助手.json')]
+    alone=[i for i in W if base(i)!=i and not any(i in s and s&{base(i),i+'舊',base(i)+'舊'} for s in pair)]
     n=critics(f); redo=set(); late={i for g in glob.glob(f'{L}/評分原始/{f}/寫手/*第*輪.json') for i in (x['id'] for x in js(g,[]))}
     for x in W.values(): v=x.get('重寫自') or []; redo|={v} if isinstance(v,str) else set(v)
     why=js(f'{L}/評分原始/{f}/不再重寫.json',{}); lack=lambda t,q:[f"{f} {t} {len(q)} 篇：{'、'.join(sorted(q))}"] if q else []
-    return ([] if W else [f'{f} 沒有寫手檔'])+lack('沒小測',[i for i in W if i not in res])+lack('互批不到 2 位',[i for i in W if n.get(i,0)<2])+lack('第一輪沒過又沒重寫（重寫稿要填「重寫自」）',[i for i in W if res.get(i)=='重改' and i not in redo and i not in late])+lack('第二輪以後沒過，沒重寫也沒寫原因（不再重寫.json）',[i for i in late if res.get(i)=='重改' and i not in redo and not why.get(i)])
+    return ([] if W else [f'{f} 沒有寫手檔'])+lack('沒小測',[i for i in W if i not in res])+lack('互批不到 2 位',[i for i in W if n.get(i,0)<2])+lack('第一輪沒過又沒重寫（重寫稿要填「重寫自」）',[i for i in W if res.get(i)=='重改' and i not in redo and i not in late])+lack('改稿沒有和舊版同場比',alone)+lack('第二輪以後沒過，沒重寫也沒寫原因（不再重寫.json）',[i for i in late if res.get(i)=='重改' and i not in redo and not why.get(i)])
 def origin(P,fs,N):
     """要發的每一篇，不管新寫或備稿，原本那一批都要先有六題、有 2 位互批"""
-    out=[]; text=read(f'{L}/送終審/{N}.md')
+    out=[]; text=read(f'{L}/送終審/{N}.md'); out+=[x+' 六題照抄' for x in same6({f"{p['帳號']} {p['備註'].split('，')[0]}":p['六題'] or '' for p in P})]
     for p in P:
         part=next((x for x in re.split(r'^## ',text,flags=re.M) if p['M編號'] in x.split('\n')[0]),''); m=re.search(r'^來源批：(\S+)',part,re.M); i=p['備註'].split('，')[0]; name=f"{p['帳號']} {p['預定'][-5:]} {i}"
         F=[m[1]] if m else fs; f=next((f for f in F if i in drafts_of(f)),None)
         if not f: out.append(f'{name} 在 {"、".join(F)} 找不到寫手檔（備稿要寫「來源批：」）'); continue
-        if not topic(f).get(i.split('-')[0],{}).get('六題') and not topic(f).get(i,{}).get('六題'): out.append(f'{name} 動筆前沒答六題')
+        if f>='2027-01-02':
+            q=sixq(f).get(i) or sixq(f).get(base(i)) or {}
+            if words(q.get('六題',''))!=words(p['六題'] or '') or not q: out.append(f'{name} 送終審的六題，和動筆前存在 六題/ 的那份不同或沒有')
+        elif not topic(f).get(i.split('-')[0],{}).get('六題') and not topic(f).get(i,{}).get('六題'): out.append(f'{name} 動筆前沒答六題')
         if critics(f).get(i,0)<2: out.append(f'{name} 沒有 2 位互批')
     return out
 def source(P,fs,N):
@@ -195,8 +216,8 @@ def main():
     if sys.argv[1:2]==['題目']:
         bad=topics(sys.argv[2])+grades(sys.argv[2]); print('🔴 先補好再派寫手：'+'、'.join(bad) if bad else '✅ 題目可以派'); sys.exit(bool(bad))
     if sys.argv[1:2]==['排稿']:
-        f=sys.argv[2]; bad=flow(f); t=f'{L}/評分原始/{f}/題目.json'; old=[os.path.basename(g) for g in glob.glob(f'{L}/評分原始/{f}/寫手/*.json') if os.path.exists(t) and os.path.getmtime(g)<os.path.getmtime(t)]
-        if old: bad.append('題目.json 比寫手稿晚存：'+'、'.join(sorted(old))+'（寫手開工後不准再動題目.json，加題另存 題目_第二輪.json）')
+        f=sys.argv[2]; bad=flow(f)+late_topic(f)
+        if f>='2027-01-02': Q=sixq(f); W=drafts_of(f); bad+=[f'沒有一篇一份的六題：{"、".join(m)}' for m in [[i for i in W if not (Q.get(i) or Q.get(base(i)))]] if m]+[x+' 六題照抄' for x in same6({i:q.get('六題','') for i,q in Q.items() if i in W})]
         print('🔴 先補好再排進 M：\n'+'\n'.join(bad) if bad else '✅ 可以排'); sys.exit(bool(bad))
     now=dt.datetime.now(TPE); D=sys.argv[1] if len(sys.argv)>1 else str((now-dt.timedelta(hours=11,minutes=53)).date()); R=check(D); red=sum(c=='🔴' for _,c,_ in R)
     o=[f'# 崗位日報 {D}（程式產生，不要手改）',f'🔴 {red}、🟡 {sum(c=="🟡" for _,c,_ in R)}、✅ {sum(c=="✅" for _,c,_ in R)}','','| 崗位 | 結果 | 看到什麼 |','|---|---|---|']+[f'| {a} | {c} | {t} |' for a,c,t in R]+['']+quality()
