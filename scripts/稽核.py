@@ -59,15 +59,15 @@ def main():
     made={}
     lp=os.path.join(L,'產線紀錄.jsonl')
     if os.path.exists(lp):
-        for r in sorted(map(json.loads,open(lp,encoding='utf-8')),key=lambda r:r["time"]):  # 同一篇以最近一次為準；檔案會被合併，順序不可靠
+        for r in sorted(map(json.loads,open(lp,encoding='utf-8')),key=lambda r:r["time"]):  # 同一篇以發出前最近一次為準（發出後又被拿去測，會因為跟自己重複而不過，12-31 冒出 3 個假紅燈）；檔案會被合併，順序不可靠
             for x in r.get("results",[]):
-                if x.get("post"): made[norm(x["post"])]={"pass":x.get("pass"),"writer":x.get("writer"),"time":r["time"],"source":r.get("source","")[:60]}
+                if x.get("post"): made.setdefault(norm(x["post"]),[]).append({"pass":x.get("pass"),"writer":x.get("writer"),"time":r["time"],"source":r.get("source","")[:60]})
     alarms=[]; rows=[]
     for acct,posts in snap["accounts"].items():
         for p in posts:
             pid=p["post_id"]; age=(now-T(p["published_at"])).total_seconds()/3600
             e=ledger.setdefault(pid,{"account":acct,"published_at":p["published_at"],"text":p["text"]})
-            m=made.get(norm(p["text"]))
+            ms=made.get(norm(p["text"]),[]); m=([x for x in ms if T(x["time"])<=T(p["published_at"])] or ms or [None])[-1]
             e["產線"]= "過擋稿" if m and m["pass"] else ("沒過擋稿" if m else "沒走產線")
             if m: e["寫手"]=m["writer"]
             elif any(a==short.get(acct) and abs((T(p["published_at"])-w).total_seconds())<=900 for a,w in web): e["產線"]="網頁排程稿"
