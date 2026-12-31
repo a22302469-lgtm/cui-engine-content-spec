@@ -59,15 +59,15 @@ def main():
     made={}
     lp=os.path.join(L,'產線紀錄.jsonl')
     if os.path.exists(lp):
-        for r in sorted(map(json.loads,open(lp,encoding='utf-8')),key=lambda r:r["time"]):  # 同一篇以最近一次為準；檔案會被合併，順序不可靠
+        for r in sorted(map(json.loads,open(lp,encoding='utf-8')),key=lambda r:r["time"]):  # 同一篇以發出前最近一次為準（發出後又被拿去測，會因為跟自己重複而不過，12-31 冒出 3 個假紅燈）；檔案會被合併，順序不可靠
             for x in r.get("results",[]):
-                if x.get("post"): made[norm(x["post"])]={"pass":x.get("pass"),"writer":x.get("writer"),"time":r["time"],"source":r.get("source","")[:60]}
+                if x.get("post"): made.setdefault(norm(x["post"]),[]).append({"pass":x.get("pass"),"writer":x.get("writer"),"time":r["time"],"source":r.get("source","")[:60]})
     alarms=[]; rows=[]
     for acct,posts in snap["accounts"].items():
         for p in posts:
             pid=p["post_id"]; age=(now-T(p["published_at"])).total_seconds()/3600
             e=ledger.setdefault(pid,{"account":acct,"published_at":p["published_at"],"text":p["text"]})
-            m=made.get(norm(p["text"]))
+            ms=made.get(norm(p["text"]),[]); m=([x for x in ms if T(x["time"])<=T(p["published_at"])] or ms or [None])[-1]
             e["產線"]= "過擋稿" if m and m["pass"] else ("沒過擋稿" if m else "沒走產線")
             if m: e["寫手"]=m["writer"]
             elif any(a==short.get(acct) and abs((T(p["published_at"])-w).total_seconds())<=900 for a,w in web): e["產線"]="網頁排程稿"
@@ -146,11 +146,12 @@ def main():
     def week(es,a,b):
         v=[e["24h"]["views"] for e in es if "24h" in e and a<=(now-T(e["published_at"])).days<b]
         return f"{len(v)} 篇／{statistics.median(v):.0f}／{max(v)}" if v else "—"
+    def total(es): return sum((e.get("最新") or {}).get("views") or 0 for e in es if 0<=(now-T(e["published_at"])).days<7)  # 瀏覽有沒有換到粉絲：和左邊的粉絲變化一起看
     past=[d for d in sorted(fans) if d<=(dt.date.fromisoformat(day)-dt.timedelta(days=7)).isoformat()]; first=past[-1] if past else min(fans,default=None)
-    out.append("\n## 帳號近況（篇數／瀏覽中位／最高（滿 24 小時那一刻），滿 24 小時的文）\n| 帳號 | 最近 7 天 | 再前 7 天 | 粉絲 | 粉絲變化 |\n|---|---|---|---|---|")
+    out.append("\n## 帳號近況（篇數／瀏覽中位／最高（滿 24 小時那一刻），滿 24 小時的文）\n| 帳號 | 最近 7 天 | 再前 7 天 | 粉絲 | 粉絲變化 | 最近 7 天總瀏覽 |\n|---|---|---|---|---|---|")
     for a in sorted(by,key=lambda a:-(fans.get(day,{}).get(a) or 0)):
         f=fans.get(day,{}).get(a); f0=fans.get(first,{}).get(a) if first else None
-        out.append(f"| {a} | {week(by[a],0,7)} | {week(by[a],7,14)} | {'—' if f is None else f} | {'—' if f is None or f0 is None or first==day else f'{f-f0:+d}（從 {first}）'} |")
+        out.append(f"| {a} | {week(by[a],0,7)} | {week(by[a],7,14)} | {'—' if f is None else f} | {'—' if f is None or f0 is None or first==day else f'{f-f0:+d}（從 {first}）'} | {total(by[a])} |")
     open(os.path.join(L,'日報',f'{day}.md'),'w',encoding='utf-8').write("\n".join(out)+"\n")
     print("\n".join(out))
 if __name__=="__main__": main()
