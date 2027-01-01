@@ -6,7 +6,7 @@
 #   python3 -I scripts/爆文庫.py 收原文 <檔案> <日期>    瀏覽器蒐集.js 的結果檔（工具自動存的那個檔直接給路徑就行），篩選去重加進 素材庫/爆文原文庫.jsonl（還沒標註的第二層）
 #   python3 -I scripts/爆文庫.py 待讀 [篇數]             印出還沒有人讀過意思的貼文作者和全文（知識庫、原文庫、對照案例庫）
 #   python3 -I scripts/爆文庫.py 串文清單 <日期>      那天收的「作者:代碼」，給 雲端蒐集.js 看串文 用
-#   python3 -I scripts/爆文庫.py 讀完 <檔案> <日期>      檔案是 {"貼文代碼":"留" 或 "政治"／"刑案"／"死亡或失蹤"／"重病"／"廣告"／"自拍露臉"／"成人"／"醫療偏方"／"其他"}（自拍露臉＝重點是看本人的臉或身材；醫療偏方＝沒根據的治病、瘦身、養生說法；廣告＝廣告、業配、抽獎、接案、店家推銷、活動宣傳、叫人追蹤或湊讚；政治含政治人物和政府機關發的日常文），每篇都要自己讀過才寫；不是「留」的從庫裡拿掉，全文和原因存到 BACK
+#   python3 -I scripts/爆文庫.py 讀完 <檔案> <日期>      檔案是 {"貼文代碼":"留"、"留：理由"（作者串文有招攬、連結、政治字眼的一定要寫理由，不然不給存） 或 "政治"／"刑案"／"死亡或失蹤"／"重病"／"廣告"／"自拍露臉"／"成人"／"醫療偏方"／"其他"}（自拍露臉＝重點是看本人的臉或身材；醫療偏方＝沒根據的治病、瘦身、養生說法；廣告＝廣告、業配、抽獎、接案、店家推銷、活動宣傳、叫人追蹤或湊讚；政治含政治人物和政府機關發的日常文），每篇都要自己讀過才寫；不是「留」的從庫裡拿掉，全文和原因存到 BACK
 #   python3 -I scripts/爆文庫.py 原文 <字詞> [篇數]       在原文庫找含這個詞的真爆文，讚多的在前
 # 目標（Josh 12-25 03:17）：知識庫＋原文庫合計一萬則，不花錢、每天加（他按卡）。原文庫只保證真的爆過、有全文；寫稿引用原型仍以標註過的知識庫為準。
 # 檔案 素材庫/爆文知識庫.jsonl，一行一篇。必填欄位見 MUST；最高讚留言和同作者沒爆的文拿得到就填，拿不到留空，不准編；貼文網址＝https://www.threads.com/t/代碼。
@@ -24,10 +24,21 @@ rows=lambda p:[json.loads(l) for l in open(p,encoding='utf-8').read().split('\n'
 SKIP=re.compile(r'[\u3040-\u30ff\uac00-\ud7af]|[这们说买觉给让谁钱妈爱发现孩儿]|[嘅喺咗唔冇佢哋啲嗰]|過世|往生|離世|告別式|靈骨塔|頭七|安寧病房|化療|中風|截肢|加護病房|癌|安樂死|自殺|性侵|家暴|撞死|罷免|選輸|選完|立委|議員|市長|總統|選舉|候選|沈伯洋|賴瑞隆|賴清德|蔣萬安|柯文哲|韓國瑜|盧秀燕|陳其邁|謝龍介|民進黨|國民黨|民眾黨|共產黨|綠營|藍營|中共|統戰|政治|政見|政府|政黨|市政|衛福|選務|前瞻|移工|殉職|抗議|死刑|闢謠|致死|害死|疫情|主委|小水滴|青鳥|飄帶|洋流|李四川|世堅|盧嬤|朝方|噗馬|撲馬|競總|謝票|選務|外勞|兇嫌|石虎|開幕|約砲|裸照|色情|情色|偏方|下單|團購|抽獎|抽\d+位|免費入場|快閃店|追蹤我|歡迎追蹤|先追蹤|\d+ ?個?讚|[Ll]ine ?[Ii][Dd]|09\d{2}[- ]?\d{3}[- ]?\d{3}|https?://')
 def unread():
     seen={e['貼文代碼'] for e in rows(SEEN)}; return [e for p in LIBS for e in rows(p) if e['貼文代碼'] not in seen]
+SELL=re.compile(r'諮詢|服務|規劃|課程|報名|付費|出售|販售|團購|開團|私訊|下單|折扣|優惠|工商|分潤|賣場|預購|訂購|預約|抽獎|追蹤|逛逛|免運|現貨|連結|報價|營業|地址|歡迎前往|https?://|政治|政府|選舉|投票|立委|議員|總統|藍綠|藍色綠色|中共|台灣國',re.I)
+def asks(day):
+    """那天看過的作者自己串文裡，有招攬、連結或政治字眼的貼文：代碼→那幾句。要留就得寫理由（重驗結果_第八次_2027-01-01.md：「歡迎諮詢」有抓到，讀的人還是填留）"""
+    return {c:h for c,v in threads(day).items() if (h:=[x for x in v if SELL.search(x)])}
+def threads(day):
+    import glob
+    return {c:v for g in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(P)),'紀錄','讀意思',day+'_串文*.json'))) for c,v in json.load(open(g,encoding='utf-8')).get('串文',{}).items()}
 def judged(f,day):
-    ans=json.load(open(f,encoding='utf-8')); have={e['貼文代碼'] for p in LIBS for e in rows(p)}
+    ans=json.load(open(f,encoding='utf-8')); why={c:v[2:].strip() for c,v in ans.items() if v.startswith('留：')}; ans={c:'留' if c in why else v for c,v in ans.items()}; have={e['貼文代碼'] for p in LIBS for e in rows(p)}
     bad=[c for c,v in ans.items() if v not in ('留',)+WHY or c not in have]
     if bad: sys.exit(f'沒有存：這些代碼不在庫裡，或原因不是 留／{"／".join(WHY)}：{bad}')
+    miss=sorted({e['貼文代碼'] for p in LIBS[:2] for e in rows(p) if e['蒐集日']==day}&{c for c,v in ans.items() if v=='留'}-set(threads(day)))
+    if miss: sys.exit(f'沒有存：這 {len(miss)} 篇還沒看作者自己的串文，先跑 雲端蒐集.js 看串文：{miss[:10]}')
+    lack={c:h for c,h in asks(day).items() if ans.get(c)=='留' and not why.get(c)}
+    if lack: sys.exit('沒有存：這幾篇作者在自己串文裡寫了像招攬、連結或政治的話。是就填「廣告」或「政治」，不是就填「留：為什麼不算」，拿不準就剔除：\n'+'\n'.join(f'{c}　'+' ◆ '.join(x.replace('\n',' ')[:150] for x in h[:4]) for c,h in lack.items()))
     own={e['貼文代碼'] for e in rows(LIBS[2]) if e['類別'].startswith('自家')}  # 自家貼文是成績紀錄，看不懂也要留（12-26 有 2 篇被當「其他」剔掉）
     ans={c:'留' if c in own else v for c,v in ans.items()}
     out={c for c,v in ans.items() if v!='留'}
@@ -41,7 +52,7 @@ def judged(f,day):
         for e in L:
             if e.get('貼文代碼') in out: e['不收原因']='讀過意思後剔除：'+ans[e['貼文代碼']]
         open(pool,'w',encoding='utf-8').write(''.join(json.dumps(e,ensure_ascii=False)+'\n' for e in L))
-    with open(SEEN,'a',encoding='utf-8') as o: o.writelines(json.dumps({'貼文代碼':c,'結果':v,'日期':day},ensure_ascii=False)+'\n' for c,v in ans.items())
+    with open(SEEN,'a',encoding='utf-8') as o: o.writelines(json.dumps({'貼文代碼':c,'結果':v,'日期':day,**({'理由':why[c]} if why.get(c) else {})},ensure_ascii=False)+'\n' for c,v in ans.items())
     print(f'讀完 {len(ans)} 篇，剔除 {len(out)} 篇；還沒讀 {len(unread())} 篇')
 def take(f,day):
     """讚 300 以上、10 字以上（有圖或影片的要 20 字，字太少多半要看圖才懂）、300 字以內、繁體中文、沒有政治刑案悲劇、廣告和電話、兩個庫都沒有的才收"""
@@ -88,4 +99,4 @@ def main():
     hit=[e for e in L if k in (e['題材'],e['寫法'],e['讀者反應'])] or [e for e in L if k in e['原文']]
     for e in today(hit)[:n]: print(json.dumps(e,ensure_ascii=False))
     if not hit: print('找不到。題材：'+'、'.join(sorted({e['題材'] for e in L}))+'；寫法：'+'、'.join(sorted({e['寫法'] for e in L})))
-main()
+if __name__=='__main__': main()
