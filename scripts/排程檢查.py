@@ -108,6 +108,9 @@ def main():
     day={}
     for p in posts:
         if p['text'] and p['acct'] in MAIN and str(p['when'].astimezone(TPE).date())>='2026-12-31': day.setdefault(p['when'].astimezone(TPE).date(),[]).append(p['text'])
+    for f in F.values():  # 當天已發的也算進分母，不然發掉沒對話的那篇，剩下的比例會假超標（1/1 12:15 誤報）
+        d=f['when'].astimezone(TPE).date()
+        if d in day and f['when']<=now and f['acct'] in MAIN: day[d].append(f['text'])
     for d,X in sorted(day.items()):
         a=sum('「' in x.strip().split('\n')[-1] for x in X); b=sum('「' in x for x in X)
         if len(X)>=4 and a>len(X)/2: red.append(f'{d:%m-%d} 有 {a}／{len(X)} 篇最後一行是別人講一句話，超過一半，換寫法（W-31）')
