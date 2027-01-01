@@ -13,6 +13,7 @@ js=lambda p,d:json.loads(read(p) or json.dumps(d))
 rows_=lambda n:[json.loads(l) for l in read(os.path.join(B,'素材庫',n)).split('\n') if l.strip()]
 _s=importlib.util.spec_from_file_location('full',os.path.join(B,'scripts/全程紀錄.py')); full=importlib.util.module_from_spec(_s); _s.loader.exec_module(full)
 _s=importlib.util.spec_from_file_location('tui',os.path.join(B,'scripts/退稿.py')); tui=importlib.util.module_from_spec(_s); _s.loader.exec_module(tui)
+_s=importlib.util.spec_from_file_location('lib',os.path.join(B,'scripts/爆文庫.py')); lib=importlib.util.module_from_spec(_s); _s.loader.exec_module(lib)
 OLD=('2026-12-26至28','2026-12-27至28補','2026-12-27至27補','2026-12-26時事寒流')  # 12-26 重驗前做的，重驗結果已經判過，下面新加的欄位不回頭查
 def topics(f):
     """題目.json 本身合不合格：派寫手以前（用法二）和每天檢查用同一套"""
@@ -43,6 +44,9 @@ def same6(Q):
 def late_topic(f):
     """題目、六題要比同一輪的稿早存。只在寫稿的資料夾準，複製過的檔時間會變"""
     A=f'{L}/評分原始/{f}'; out=[]; at=os.path.getmtime
+    for q in sorted(glob.glob(f'{A}/六題/*.json')) if f>'2027-01-02' else []:  # 1/2 批的加派差 0.04～0.09 秒，正常的差 6 秒以上
+        n=os.path.basename(q); z=f"{A}/八選三/{n.replace('_第一輪','')}"
+        if os.path.exists(z) and at(z)-at(q)<3: out.append(f'{n} 的六題和 8 篇完整稿同時存，看不出先答題才動筆')
     for w in sorted(glob.glob(f'{A}/寫手/*.json')):
         n=os.path.basename(w); six=f'{A}/六題/{n}'; r=re.search(r'_(第.輪)\.json$',n); who=n.split('.')[0].split('_')[0]
         T=[g for g in glob.glob(f'{A}/題目*.json') if who in {x['寫手'] for x in js(g,[])} and (os.path.basename(g)=='題目.json' or not re.search('第.輪',g) or r and r[1] in g)]
@@ -72,9 +76,10 @@ def origin(P,fs,N):
     out=[]; text=read(f'{L}/送終審/{N}.md'); out+=[x+' 六題照抄' for x in same6({f"{p['帳號']} {p['備註'].split('，')[0]}":p['六題'] or '' for p in P})]
     for p in P:
         part=next((x for x in re.split(r'^## ',text,flags=re.M) if p['M編號'] in x.split('\n')[0]),''); m=re.search(r'^來源批：(\S+)',part,re.M); i=p['備註'].split('，')[0]; name=f"{p['帳號']} {p['預定'][-5:]} {i}"
+        if any(i in read(f'{L}/評分原始/{g}/改字稿.json') and i not in drafts_of(g) for g in ([m[1]] if m else fs)): i=base(i)  # 擋稿只擋一個詞、改字後存在 改字稿.json 的，六題和互批看原稿
         F=[m[1]] if m else fs; f=next((f for f in F if i in drafts_of(f)),None)
         if not f: out.append(f'{name} 在 {"、".join(F)} 找不到寫手檔（備稿要寫「來源批：」）'); continue
-        if f>='2027-01-02':
+        if f>='2027-01-02' or N>='2027-01-03':  # 1/3 起連舊批的備稿也要一篇一份（重驗結果_第八次_2027-01-01.md 第 5 站）
             q=sixq(f).get(i) or sixq(f).get(base(i)) or {}
             if words(q.get('六題',''))!=words(p['六題'] or '') or not q: out.append(f'{name} 送終審的六題，和動筆前存在 六題/ 的那份不同或沒有')
         elif not topic(f).get(i.split('-')[0],{}).get('六題') and not topic(f).get(i,{}).get('六題'): out.append(f'{name} 動筆前沒答六題')
@@ -139,6 +144,8 @@ def check(D):
     n=len(({e['貼文代碼'] for e in raw_+rows_('對照案例庫.jsonl')}|code)-read_); add('知識庫管理','🔴' if n else '✅',f'還沒有人讀過意思的貼文 {n} 篇（字表擋不到政治暗語和悲劇，讀完才算數）')
     if D>'2026-12-30':
         seen={c for g in glob.glob(f'{L}/讀意思/{D}_串文*.json') for c in js(g,{}).get('串文',{})}; n=len({e['貼文代碼'] for e in raw_+kb if e['蒐集日']==D}&read_-old_-seen); add('知識庫管理','🔴' if n else '✅',f'今天收的貼文，沒看作者自己串文的 {n} 篇（賣東西的連結多半在串文）')
+    if D>='2027-01-01':
+        ok={e['貼文代碼'] for e in rows_('讀意思紀錄.jsonl') if e.get('理由')}; n=sorted(({e['貼文代碼'] for e in raw_+kb if e['蒐集日']==D}&read_-old_&set(lib.asks(D)))-ok); add('知識庫管理','🔴' if n else '✅',f'作者串文有招攬、連結或政治字眼，留下卻沒寫理由的 {len(n)} 篇'+(f"：{'、'.join(n[:8])}" if n else ''))
     W=str(dt.date.fromisoformat(D)-dt.timedelta(days=6)); n=sum(W<=e['蒐集日']<=D and e.get('語言','中文')!='中文' for e in kb); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天外語爆文進知識庫 {n} 篇（至少 5，Josh 12-20）')
     n=sum(W<=e['蒐集日']<=D for e in rows_('導購範例庫.jsonl')); add('爆文研究','✅' if n>=5 else '🔴',f'近 7 天導購成功範例 {n} 篇（至少 5，S-19）')
     n=sum(r['date']==D for r in js(os.path.join(B,'策略資料收件紀錄.json'),{'records':[]})['records']); add('策略研究','✅' if n else '🟡' if d.get('策略') else '🔴',f'今天新增策略 {n} 條'+(f"；{d['策略']}" if not n and d.get('策略') else ''))
