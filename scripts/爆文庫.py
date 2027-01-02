@@ -1,12 +1,13 @@
 # 爆文知識庫的欄位檢查與查詢。
 #   python3 -I scripts/爆文庫.py 檢查                 檢查欄位，印出篇數
-#   python3 -I scripts/爆文庫.py 找 <題材、寫法或讀者反應> [篇數]   給寫手和評審找同題材的真爆文
+#   python3 -I scripts/爆文庫.py 找 <題材、寫法、讀者反應或貼文代碼> [篇數]   給寫手和評審找同題材的真爆文
 #   python3 -I scripts/爆文庫.py 對照 <類別或原文字詞> [篇數]   對照案例庫：普通、低互動、小帳號爆文、自家低曝光、自家高曝光低互動、自家評審高分低曝光、自家表現好
 #   python3 -I scripts/爆文庫.py 留言 <貼文代碼、題材或寫法> [則數]   真實留言（真人寫的，跟知識庫的「推測留言」分開）
 #   python3 -I scripts/爆文庫.py 收原文 <檔案> <日期>    瀏覽器蒐集.js 的結果檔（工具自動存的那個檔直接給路徑就行），篩選去重加進 素材庫/爆文原文庫.jsonl（還沒標註的第二層）
 #   python3 -I scripts/爆文庫.py 待讀 [篇數]             印出還沒有人讀過意思的貼文作者和全文（知識庫、原文庫、對照案例庫）
+#   python3 -I scripts/爆文庫.py 複看 <讀完用的檔案> <日期>   印出第一個人要留的貼文，給另一個助手重看（作者介紹、串文一起印），結果存 紀錄/讀意思/<日期>_複看.json：{"代碼":"可以" 或 "政治：為什麼"、"廣告：為什麼"…}。沒有這個檔，讀完 不給存
 #   python3 -I scripts/爆文庫.py 串文清單 <日期>      那天收的「作者:代碼」，給 雲端蒐集.js 看串文 用
-#   python3 -I scripts/爆文庫.py 讀完 <檔案> <日期>      檔案是 {"貼文代碼":"留"、"留：理由"（作者串文有招攬、連結、政治字眼的一定要寫理由，不然不給存） 或 "政治"／"刑案"／"死亡或失蹤"／"重病"／"廣告"／"自拍露臉"／"成人"／"醫療偏方"／"其他"}（自拍露臉＝重點是看本人的臉或身材；醫療偏方＝沒根據的治病、瘦身、養生說法；廣告＝廣告、業配、抽獎、接案、店家推銷、活動宣傳、叫人追蹤或湊讚；政治含政治人物和政府機關發的日常文），每篇都要自己讀過才寫；不是「留」的從庫裡拿掉，全文和原因存到 BACK
+#   python3 -I scripts/爆文庫.py 讀完 <檔案> <日期>      檔案是 {"貼文代碼":"留"、"留：理由"（主文、作者串文或個人頁介紹有招攬、連結、政治字眼的一定要寫理由，不然不給存） 或 "政治"／"刑案"／"死亡或失蹤"／"重病"／"廣告"／"自拍露臉"／"成人"／"醫療偏方"／"其他"}（自拍露臉＝重點是看本人的臉或身材；醫療偏方＝沒根據的治病、瘦身、養生說法；廣告＝廣告、業配、抽獎、接案、店家推銷、活動宣傳、叫人追蹤或湊讚；政治含政治人物和政府機關發的日常文），每篇都要自己讀過才寫；不是「留」的從庫裡拿掉，全文和原因存到 BACK
 #   python3 -I scripts/爆文庫.py 原文 <字詞> [篇數]       在原文庫找含這個詞的真爆文，讚多的在前
 # 目標（Josh 12-25 03:17）：知識庫＋原文庫合計一萬則，不花錢、每天加（他按卡）。原文庫只保證真的爆過、有全文；寫稿引用原型仍以標註過的知識庫為準。
 # 檔案 素材庫/爆文知識庫.jsonl，一行一篇。必填欄位見 MUST；最高讚留言和同作者沒爆的文拿得到就填，拿不到留空，不准編；貼文網址＝https://www.threads.com/t/代碼。
@@ -25,20 +26,44 @@ SKIP=re.compile(r'[\u3040-\u30ff\uac00-\ud7af]|[这们说买觉给让谁钱妈�
 def unread():
     seen={e['貼文代碼'] for e in rows(SEEN)}; return [e for p in LIBS for e in rows(p) if e['貼文代碼'] not in seen]
 SELL=re.compile(r'諮詢|服務|規劃|課程|報名|付費|出售|販售|團購|開團|私訊|下單|折扣|優惠|工商|分潤|賣場|預購|訂購|預約|抽獎|追蹤|逛逛|免運|現貨|連結|報價|營業|地址|歡迎前往|https?://|政治|政府|選舉|投票|立委|議員|總統|藍綠|藍色綠色|中共|台灣國',re.I)
+OWNER=re.compile(r'立委|立法委員|議員|市長|縣長|里長|政黨|黨部|發言人|候選|理事長|官方|本店|門市|專賣|專門|茶行|工作室|品牌|賣貨便|蝦皮|團購|合作|邀約|業配|廠商|下單|訂購|購買|代購|報名|課程|諮詢|預約|服務|變現|副業|創業|自媒體|APP|Line|官網|https?://|保護台灣|台獨|統一',re.I)
+PITCH=re.compile(r'關注我|追蹤|按讚|上線|開賣|預購|團購|優惠|折扣|賣貨便|下單|訂購|報名|抽獎|私訊|新歌|新書|我是一家|我們家的|[發傳留]\s*\S{1,4}\s*[給到]我|教你|快來|一起玩|加好友|加粉|國台灣|國家|主體意識|政治|政府|選舉|https?://',re.I)
 def asks(day):
-    """那天看過的作者自己串文裡，有招攬、連結或政治字眼的貼文：代碼→那幾句。要留就得寫理由（重驗結果_第八次_2027-01-01.md：「歡迎諮詢」有抓到，讀的人還是填留）"""
-    return {c:h for c,v in threads(day).items() if (h:=[x for x in v if SELL.search(x)])}
-def threads(day):
+    """那天看過的貼文，主文、作者自己的串文、個人頁介紹裡有招攬、連結或政治字眼的：代碼→那幾句。要留就得寫理由（第八、第九次驗收：只查串文漏掉 5 篇問題在主文或作者身分的）"""
+    T,B=threads(day),bios(day); out={}
+    for e in (e for p in LIBS[:2] for e in rows(p) if e['貼文代碼'] in T):
+        c=e['貼文代碼']; h=[x for x in T[c] if SELL.search(x) or PITCH.search(x)]
+        if day>='2027-01-02':
+            b=B.get((e.get('作者') or '').lstrip('@'),''); h+=['［主文］'+e['原文']]*bool(SELL.search(e['原文']) or PITCH.search(e['原文']))+['［作者介紹］'+b]*bool(OWNER.search(b))
+        if h: out[c]=h
+    return out
+def saved(day,key):
     import glob
-    return {c:v for g in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(P)),'紀錄','讀意思',day+'_串文*.json'))) for c,v in json.load(open(g,encoding='utf-8')).get('串文',{}).items()}
+    return {c:v for g in sorted(glob.glob(os.path.join(os.path.dirname(os.path.dirname(P)),'紀錄','讀意思',day+'_串文*.json'))) for c,v in json.load(open(g,encoding='utf-8')).get(key,{}).items()}
+threads=lambda day:saved(day,'串文')
+bios=lambda day:saved(day,'介紹')
+def show(e):
+    """一篇貼文連作者介紹、作者自己的串文一起印，讀的人不用另外翻檔"""
+    day=e.get('蒐集日') or ''; b=bios(day).get((e.get('作者') or '').lstrip('@')); t=threads(day).get(e['貼文代碼'])
+    return ' | '.join([e['貼文代碼'],str(e.get('作者')),e['原文'].replace('\n','/')]+(['作者介紹：'+b.replace('\n','/')] if b else [])+(['作者串文：'+' ◆ '.join(x.replace('\n','/') for x in t)] if t else []))
+def second(day):
+    """另一個助手重看過的結果：代碼→可以／原因"""
+    f=os.path.join(os.path.dirname(os.path.dirname(P)),'紀錄','讀意思',day+'_複看.json'); return json.load(open(f,encoding='utf-8')) if os.path.exists(f) else {}
 def judged(f,day):
     ans=json.load(open(f,encoding='utf-8')); why={c:v[2:].strip() for c,v in ans.items() if v.startswith('留：')}; ans={c:'留' if c in why else v for c,v in ans.items()}; have={e['貼文代碼'] for p in LIBS for e in rows(p)}
     bad=[c for c,v in ans.items() if v not in ('留',)+WHY or c not in have]
     if bad: sys.exit(f'沒有存：這些代碼不在庫裡，或原因不是 留／{"／".join(WHY)}：{bad}')
     miss=sorted({e['貼文代碼'] for p in LIBS[:2] for e in rows(p) if e['蒐集日']==day}&{c for c,v in ans.items() if v=='留'}-set(threads(day)))
     if miss: sys.exit(f'沒有存：這 {len(miss)} 篇還沒看作者自己的串文，先跑 雲端蒐集.js 看串文：{miss[:10]}')
+    if day>='2027-01-03':
+        fresh={e['貼文代碼'] for p in LIBS[:2] for e in rows(p) if e['蒐集日']==day}&{c for c,v in ans.items() if v=='留'}; B=bios(day); S=second(day)
+        nobio=[e['貼文代碼'] for p in LIBS[:2] for e in rows(p) if e['貼文代碼'] in fresh and e['作者'].lstrip('@') not in B]
+        if nobio: sys.exit(f'沒有存：這 {len(nobio)} 篇沒有作者的個人頁介紹，重跑 看串文：{nobio[:10]}')
+        gap=sorted(fresh-set(S)); no={c:S[c] for c in fresh if c in S and S[c]!='可以' and not why.get(c)}
+        if gap: sys.exit(f'沒有存：這 {len(gap)} 篇還沒有第二個人看過，先跑 爆文庫.py 複看 <這個檔> {day}：{gap[:10]}')
+        if no: sys.exit('沒有存：第二個人說不該留。照他的原因剔除，真的要留就寫「留：理由」：\n'+'\n'.join(f'{c}　{v}' for c,v in no.items()))
     lack={c:h for c,h in asks(day).items() if ans.get(c)=='留' and not why.get(c)}
-    if lack: sys.exit('沒有存：這幾篇作者在自己串文裡寫了像招攬、連結或政治的話。是就填「廣告」或「政治」，不是就填「留：為什麼不算」，拿不準就剔除：\n'+'\n'.join(f'{c}　'+' ◆ '.join(x.replace('\n',' ')[:150] for x in h[:4]) for c,h in lack.items()))
+    if lack: sys.exit('沒有存：這幾篇主文、作者串文或作者介紹裡有像招攬、連結、政治的話。是就填「廣告」或「政治」，不是就填「留：為什麼不算」，拿不準就剔除：\n'+'\n'.join(f'{c}　'+' ◆ '.join(x.replace('\n',' ')[:150] for x in h[:4]) for c,h in lack.items()))
     own={e['貼文代碼'] for e in rows(LIBS[2]) if e['類別'].startswith('自家')}  # 自家貼文是成績紀錄，看不懂也要留（12-26 有 2 篇被當「其他」剔掉）
     ans={c:'留' if c in own else v for c,v in ans.items()}
     out={c for c,v in ans.items() if v!='留'}
@@ -70,11 +95,15 @@ def take(f,day):
 def main():
     if sys.argv[1]=='收原文': return take(sys.argv[2],sys.argv[3])
     if sys.argv[1]=='讀完': return judged(sys.argv[2],sys.argv[3])
+    if sys.argv[1]=='複看':
+        keep={c for c,v in json.load(open(sys.argv[2],encoding='utf-8')).items() if v.startswith('留')}
+        for e in (e for p in LIBS[:2] for e in rows(p) if e['貼文代碼'] in keep and e['蒐集日']==sys.argv[3]): print(show(e))
+        return
     if sys.argv[1]=='串文清單':
         return print(' '.join(dict.fromkeys(f"{e['作者'].lstrip('@')}:{e['貼文代碼']}" for p in LIBS[:2] for e in rows(p) if e['蒐集日']==sys.argv[2])))
     if sys.argv[1]=='待讀':
         L=unread(); n=int(sys.argv[2]) if len(sys.argv)>2 else len(L)
-        for e in L[:n]: print(e['貼文代碼'],'|',e.get('作者'),'|',e['原文'].replace('\n','/'))
+        for e in L[:n]: print(show(e))
         return print(f'還沒讀 {len(L)} 篇，印出 {min(n,len(L))} 篇')
     if sys.argv[1]=='原文':
         new={e['貼文代碼'] for e in unread()}; hit=sorted((e for e in rows(RAW) if sys.argv[2] in e['原文'] and e['貼文代碼'] not in new),key=lambda e:-e['讚數']); n=int(sys.argv[3]) if len(sys.argv)>3 else 8
@@ -96,7 +125,8 @@ def main():
         print('讀者反應',collections.Counter(e['讀者反應'] for e in L).most_common()); print('題材',collections.Counter(e['題材'] for e in L).most_common()); print('寫法',collections.Counter(e['寫法'] for e in L).most_common())
         print('缺欄位',bad or '無','重複',dup or '無','還沒讀過意思',len(unread())); sys.exit(bool(bad or dup or unread()))
     k=sys.argv[2]; n=int(sys.argv[3]) if len(sys.argv)>3 else 8
-    hit=[e for e in L if k in (e['題材'],e['寫法'],e['讀者反應'])] or [e for e in L if k in e['原文']]
+    hit=[e for e in L if k in (e['貼文代碼'],e['題材'],e['寫法'],e['讀者反應'])] or [e for e in L if k in e['原文']]
     for e in today(hit)[:n]: print(json.dumps(e,ensure_ascii=False))
+    if not hit and re.fullmatch(r'D[\w-]{10}',k): return print('這個代碼不在知識庫，不能當原型。'+('它在原文庫，要先照 S-15 標註搬進知識庫，或換一篇' if any(e['貼文代碼']==k for e in rows(RAW)) else '換一篇'))
     if not hit: print('找不到。題材：'+'、'.join(sorted({e['題材'] for e in L}))+'；寫法：'+'、'.join(sorted({e['寫法'] for e in L})))
 if __name__=='__main__': main()
