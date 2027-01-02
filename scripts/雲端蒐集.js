@@ -2,7 +2,7 @@
 //   node scripts/雲端蒐集.js 蒐集 <輸出檔> 我媽說 同事說 …          輸出檔直接給 爆文庫.py 收原文
 //   node scripts/雲端蒐集.js 查留言 <輸出檔> hange440:代碼 kp888168:代碼 …
 //   node scripts/雲端蒐集.js 查自家 <輸出檔> <日期>                輸出檔一行一篇，追加到 紀錄/自家互動.jsonl
-//   node scripts/雲端蒐集.js 看串文 紀錄/讀意思/<日期>_串文.json $(python3 -I scripts/爆文庫.py 串文清單 <日期>)   作者接在自己貼文底下的文字和連結，讀意思時一起看
+//   node scripts/雲端蒐集.js 看串文 紀錄/讀意思/<日期>_串文.json $(python3 -I scripts/爆文庫.py 串文清單 <日期>)   作者接在自己貼文底下的文字和連結、個人頁自我介紹，爆文庫.py 待讀會一起印出來
 // 沒抓到的詞會自動再試一次，還是沒有就列在「失敗」。
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -28,7 +28,7 @@ const [mode, out, ...args] = process.argv.slice(2);
         await 看串文(list);
         const again = 結果.失敗; 結果.失敗 = [];
         if (again.length) { await 停(5000); await 看串文(again.map((a) => a.split(':'))); }
-        return JSON.stringify({ 串文: 結果.串文, 失敗: 結果.失敗 });
+        return JSON.stringify({ 串文: 結果.串文, 介紹: 結果.介紹, 失敗: 結果.失敗 });
       }
       const posts = {};
       for (const a of args) { const [u, c] = a.split(':'); (posts[u] = posts[u] || []).push(c); }

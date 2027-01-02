@@ -81,16 +81,25 @@ window.查留言 = async (posts) => {
 // 作者在自己貼文底下接的串文和連結（12-30 第六次驗收：217 篇有 7 篇主文正常、串文在賣東西）
 // 作者寫的全部留下，不用字表篩（12-31 第七次驗收：字表沒有「課程、報名、出售」漏掉 2 篇）；「回讀者」「引用自己」標在前面，每則最多 200 字
 window.真連結 = (u) => { try { return (new URL(u).searchParams.get('u') || u).split('?')[0]; } catch (e) { return u; } };
+// 也抓作者個人頁的自我介紹（1/2 第九次驗收：8 篇不該留的有 6 篇光看介紹就知道：立委、茶行、甜點店、賣貨便、app 官方）
+window.看介紹 = async (user) => {
+  const html = await (await fetch('/@' + user, { headers: { accept: 'text/html' } })).text();
+  const m = new DOMParser().parseFromString(html, 'text/html').querySelector('meta[name=description],meta[property="og:description"]');
+  if (!m) throw new Error('沒有介紹');
+  return m.content.replace(/\.? ?See the latest conver.*$/s, '').replace(/^[^•]*Followers • [^•]*?Threads( • )?/, '');
+};
 window.看串文 = async (posts) => {
-  結果.完成 = false; 結果.串文 = 結果.串文 || {};
+  結果.完成 = false; 結果.串文 = 結果.串文 || {}; 結果.介紹 = 結果.介紹 || {};
   for (const [user, code] of posts) {
     try {
       const page = await 讀頁(`/@${user}/post/${code}`);
       if (!page[code]) 結果.失敗.push(`${user}:${code}`);
       else 結果.串文[code] = Object.entries(page).filter(([c, p]) => p.作者 === user && (p.連結 || c !== code)).map(([c, p]) => ((c === code ? '' : (!p.回覆給 ? '［引用或推薦自己另一篇］' : p.回覆給 === user ? '' : '［回讀者］') + p.原文.slice(0, 200)) + (p.連結 ? ' ' + 真連結(p.連結) : '')).trim());
+      if (!(user in 結果.介紹)) 結果.介紹[user] = await 看介紹(user);
     } catch (e) { 結果.失敗.push(`${user}:${code}`); }
     await 停(300);
   }
+  結果.失敗 = [...new Set(結果.失敗)];
   結果.完成 = true;
 };
 window.主力 = ['hange440', 'kp888168', 'threadsengine01', 'yingwei.security'];
