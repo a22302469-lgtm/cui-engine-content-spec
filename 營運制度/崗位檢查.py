@@ -96,7 +96,7 @@ def source(P,fs,N):
         part=next((x for x in re.split(r'^## ',text,flags=re.M) if p['M編號'] in x.split('\n')[0]),''); name=f"{p['帳號']} {p['預定'][-5:]}"
         if m:=re.search(r'^來源批：(\S+)',part,re.M): T,W=topic(m[1]),drafts_of(m[1])
         else: T,W=T0,W0
-        i=re.match(r'([A-Z]\d+)-[A-Z]?\d',p['備註']); img=re.search(r'^圖：(.*)$',part,re.M)
+        i=re.match(r'([A-Z]\d+加?)-[A-Z]?\d',p['備註']); img=re.search(r'^圖：(.*)$',part,re.M)
         if img and not img[1].startswith('無') and not (seen.get(words(p['主文'])) or {}).get('圖上的字','').strip(): out.append(f'{name} 看意思沒看圖上的字')
         if i and i[0] in W:
             used=set(re.findall(r'(?<![\w-])D[\w-]{10}(?![\w-])',W[i[0]].get('proto','')))
