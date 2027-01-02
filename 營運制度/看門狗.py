@@ -23,12 +23,17 @@ def last_due(r,now):
 def fill(s,t):
     n=t+dt.timedelta(days=1)
     return s.replace('{D+1}',f'{n:%Y-%m-%d}').replace('{D}',f'{t:%Y-%m-%d}').replace('{md}',f'{t:%m-%d}').replace('{m/d}',f'{t:%m/%d}')
+def hits(s,t,text):
+    """text 裡有幾筆 s；月日有沒有補 0 都算（01-01 也可以寫 1-1，但 1-1 不會算到 1-12）"""
+    s=re.escape(fill(s.replace('{md}','\0').replace('{m/d}','\1'),t))
+    for k,c in (('\0','-'),('\1','/')): s=s.replace(re.escape(k),rf'(?<!\d)0?{t.month}{c}0?{t.day}(?!\d)')
+    return len(re.findall(s,text))
 def proof(e,t,snap):
     """回傳 (狀態, 說明)；狀態 ok／缺／查不到"""
     if '檔案' in e:
         p=os.path.join(R,fill(e['檔案'],t)); name=os.path.basename(p)
         if not os.path.exists(p): return '缺',f'沒有 {name}'
-        n=open(p,encoding='utf-8').read().count(fill(e['含'],t)) if e['含'] else 1; need=e.get('至少',1)
+        n=hits(e['含'],t,open(p,encoding='utf-8').read()) if e['含'] else 1; need=e.get('至少',1)
         if n>=need: return 'ok',f"{e['報數']} {n} 則" if '報數' in e else ''
         if e.get('可晚一天') and proof({k:v for k,v in e.items() if k!='可晚一天'},t-dt.timedelta(days=1),snap)[0]=='ok':   # 報表還沒出、照指示隔天補：第一天黃，連兩天沒有才紅
             return '查不到',f'{name} 沒有 {t:%m-%d} 的數字，前一天有，隔天要補；連兩天沒有就算缺'
@@ -36,7 +41,7 @@ def proof(e,t,snap):
     v=snap.get(e['快照'])
     if not v: return '查不到',f'快照沒有「{e["快照"]}」'
     if e.get('晚於排定'): return ('ok','') if T(v)>=t-dt.timedelta(minutes=5) else ('缺',f'最後一次是 {T(v):%m-%d %H:%M}')
-    return ('ok','') if fill(e['含'],t) in v else ('查不到' if '可以沒有' in e else '缺',f'{e["快照"]} 找不到「{fill(e["含"],t)}」'+('，'+e['可以沒有'] if '可以沒有' in e else ''))
+    return ('ok','') if hits(e['含'],t,v) else ('查不到' if '可以沒有' in e else '缺',f'{e["快照"]} 找不到「{fill(e["含"],t)}」'+('，'+e['可以沒有'] if '可以沒有' in e else ''))
 def routines(snap,now):
     out=[]; cfg=json.load(open(os.path.join(H,'例行清單.json'),encoding='utf-8'))['例行']; trig=snap.get('排程')
     for r in cfg:
